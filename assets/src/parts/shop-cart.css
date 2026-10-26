@@ -1,0 +1,99 @@
+@layer components {
+    :is(.mall-shop, .mall-modal) .mall-cart__table th:first-child,
+    :is(.mall-shop, .mall-modal) .mall-cart__table td:first-child { width: 88px; }
+    :is(.mall-shop, .mall-modal) .mall-cart__product img { width: 72px; height: 72px; object-fit: contain; border-radius: 8px; background: var(--mall-tint); }
+    :is(.mall-shop, .mall-modal) .mall-cart__product a { color: var(--dusk-ink); font-weight: 600; text-decoration: none; }
+    :is(.mall-shop, .mall-modal) .mall-cart__product a:hover { color: var(--dusk-primary-ui); }
+    :is(.mall-shop, .mall-modal) .mall-cart__product .js-mall-remove-product { display: inline-block; margin-top: .35rem; font-size: .85rem; font-weight: 500; color: var(--dusk-muted); text-decoration: underline; }
+    :is(.mall-shop, .mall-modal) .mall-cart__table tfoot td { border-bottom: 0; padding-top: .5rem; padding-bottom: .5rem; }
+    :is(.mall-shop, .mall-modal) .mall-cart__table tfoot tr:first-child td { padding-top: 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-cart__grand-total td { padding-top: .75rem; border-top: 2px solid var(--dusk-ink); font-size: 1.15rem; font-weight: 700; }
+    :is(.mall-shop, .mall-modal) .mall-cart__taxes td { font-size: .85rem; color: var(--dusk-muted); }
+    :is(.mall-shop, .mall-modal) .mall-cart__noShippingMethod { color: var(--mall-err); }
+    :is(.mall-shop, .mall-modal) .mall-discount-applier { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; margin-top: 1.25rem; }
+    :is(.mall-shop, .mall-modal) .mall-discount-applier .mall-form-control { flex: 1 1 14rem; margin-bottom: 0; }
+
+    :is(.mall-shop, .mall-modal) .mall-quick-checkout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
+    :is(.mall-shop, .mall-modal) .mall-cart-summary,
+    :is(.mall-shop, .mall-modal) .mall-cart-form { padding: 1.5rem; }
+    :is(.mall-shop, .mall-modal) .mall-cart-summary__heading,
+    :is(.mall-shop, .mall-modal) .mall-signup__heading,
+    :is(.mall-shop, .mall-modal) .mall-quick-checkout__heading { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 700; }
+    :is(.mall-shop, .mall-modal) .mall-cart-summary__info { display: grid; gap: 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-cart-summary__info--two-columns { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    :is(.mall-shop, .mall-modal) .mall-cart-summary__action { margin-top: .5rem; }
+    :is(.mall-shop, .mall-modal) .mall-cart-summary__method-logo { max-height: 28px; }
+    :is(.mall-shop, .mall-modal) .mall-shipping-selector,
+    :is(.mall-shop, .mall-modal) .mall-payment-method-selector,
+    :is(.mall-shop, .mall-modal) .mall-address-selector { display: grid; gap: .75rem; }
+    :is(.mall-shop, .mall-modal) .mall-shipping-method,
+    :is(.mall-shop, .mall-modal) .mall-payment-method { display: grid; gap: .75rem; }
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__entry,
+    :is(.mall-shop, .mall-modal) .mall-payment-method__entry,
+    :is(.mall-shop, .mall-modal) .mall-address {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: .25rem 1rem;
+        align-items: center;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--dusk-line);
+        border-radius: var(--dusk-r-card);
+        background: var(--mall-surface);
+    }
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__entry--active,
+    :is(.mall-shop, .mall-modal) .mall-payment-method__entry--active,
+    :is(.mall-shop, .mall-modal) .mall-address--active { border-color: var(--dusk-primary-ui); box-shadow: inset 0 0 0 1px var(--dusk-primary-ui); }
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__logo:not(:has(img)),
+    :is(.mall-shop, .mall-modal) .mall-payment-method__logo:not(:has(img)) { display: none; }
+    :is(.mall-shop, .mall-modal) :is(.mall-shipping-method__entry, .mall-payment-method__entry):not(:has(img)) { grid-template-columns: minmax(0, 1fr) auto; }
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__heading,
+    :is(.mall-shop, .mall-modal) .mall-payment-method__heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__toggle,
+    :is(.mall-shop, .mall-modal) .mall-payment-method__toggle { margin-top: .75rem; }
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__logo img,
+    :is(.mall-shop, .mall-modal) .mall-payment-method__logo img { max-height: 32px; width: auto; }
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__name,
+    :is(.mall-shop, .mall-modal) .mall-payment-method__name { font-weight: 600; }
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__description,
+    :is(.mall-shop, .mall-modal) .mall-payment-method__description,
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__delivery-days,
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__meta,
+    :is(.mall-shop, .mall-modal) .mall-payment-method__instructions { font-size: .875rem; color: var(--dusk-muted); }
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__price { font-weight: 700; white-space: nowrap; }
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__submit,
+    :is(.mall-shop, .mall-modal) .mall-payment-method__submit,
+    :is(.mall-shop, .mall-modal) .mall-address__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem; }
+    :is(.mall-shop, .mall-modal) .mall-payment-method__data { grid-column: 1 / -1; margin-top: .5rem; }
+    :is(.mall-shop, .mall-modal) .mall-checkout__notes { margin-top: 1.5rem; }
+    :is(.mall-shop, .mall-modal) .mall-checkout-result { padding: 2rem; text-align: center; border-radius: var(--dusk-r-card); background: var(--mall-tint); }
+    :is(.mall-shop, .mall-modal) .mall-checkout-result--successful { background: var(--mall-ok-bg); }
+    :is(.mall-shop, .mall-modal) .mall-checkout-result--failed,
+    :is(.mall-shop, .mall-modal) .mall-checkout-result--cancelled { background: var(--mall-err-bg); }
+    :is(.mall-shop, .mall-modal) .mall-checkout-result__heading { margin-bottom: .75rem; }
+    :is(.mall-shop, .mall-modal) .mall-checkout-result__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.25rem; }
+    :is(.mall-shop, .mall-modal) .mall-quick-checkout__heading { padding-bottom: .5rem; border-bottom: 3px solid var(--dusk-primary-ui); }
+    :is(.mall-shop, .mall-modal) .mall-cart-summary__heading { margin-bottom: .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--dusk-primary-ui); }
+    @media (max-width: 767.98px) {
+        /* Cart rows become label/value pairs; the header is kept for screen readers only */
+        :is(.mall-shop, .mall-modal) .mall-cart__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+        :is(.mall-shop, .mall-modal) .mall-cart__table,
+        :is(.mall-shop, .mall-modal) .mall-cart__table tbody,
+        :is(.mall-shop, .mall-modal) .mall-cart__table tfoot,
+        :is(.mall-shop, .mall-modal) .mall-cart__table tr,
+        :is(.mall-shop, .mall-modal) .mall-cart__table td { display: block; width: auto; }
+        :is(.mall-shop, .mall-modal) tr.mall-cart__product { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: .35rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--dusk-line); }
+        :is(.mall-shop, .mall-modal) tr.mall-cart__product td { padding: 0; border: 0; text-align: left; }
+        :is(.mall-shop, .mall-modal) tr.mall-cart__product td:first-child { grid-row: 1 / span 4; }
+        :is(.mall-shop, .mall-modal) tr.mall-cart__product td[data-label]::before { content: attr(data-label) ": "; color: var(--dusk-muted); font-size: .85rem; }
+        :is(.mall-shop, .mall-modal) .mall-cart__table tfoot tr { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; }
+        :is(.mall-shop, .mall-modal) .mall-cart__table tfoot td { padding: 0; border: 0; }
+        :is(.mall-shop, .mall-modal) .mall-cart__table tfoot td:empty { display: none; }
+        :is(.mall-shop, .mall-modal) .mall-cart__grand-total { border-top: 2px solid var(--dusk-ink); margin-top: .5rem; padding-top: .75rem; }
+        :is(.mall-shop, .mall-modal) .mall-cart__grand-total td { border-top: 0; }
+    }
+    @media (min-width: 64rem) {
+        :is(.mall-shop, .mall-modal) .mall-quick-checkout { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+        :is(.mall-shop, .mall-modal) .mall-quick-checkout .mall-cart-summary { position: sticky; top: calc(var(--mall-nav-h) + 1rem); }
+    }
+}

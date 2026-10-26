@@ -1,0 +1,16 @@
+url = "/shop/address/:address?/:redirect?/:set?"
+layout = "shop"
+title = "Address"
+
+[session]
+security = "user"
+redirect = "shop-login"
+
+[addressForm]
+address = "{{ :address }}"
+redirect = "{{ :redirect }}"
+set = "{{ :set }}"
+==
+{% partial 'site/mall-page' page='address' narrow=true body %}
+    {% component 'addressForm' %}
+{% endpartial %}

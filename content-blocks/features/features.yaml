@@ -1,0 +1,29 @@
+handle: features
+name: 'Features'
+icon: icon-th-large
+group: Dusk
+version: 1
+settings: true
+fields:
+  columns:
+    label: 'Columns'
+    type: dropdown
+    options:
+      '2': '2 per row'
+      '3': '3 per row'
+      '4': '4 per row'
+    default: '3'
+  items:
+    label: 'Features'
+    type: repeater
+    fields:
+      icon:
+        label: 'Icon'
+        type: iconpicker
+      title:
+        label: 'Title'
+        type: text
+      text:
+        label: 'Text'
+        type: textarea
+        size: small

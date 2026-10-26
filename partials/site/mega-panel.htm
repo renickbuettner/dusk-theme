@@ -1,0 +1,32 @@
+<div id="{{ panelId }}" class="[.js_&]:not-data-open:hidden nojs:static! nojs:p-0! lg:absolute lg:inset-x-0 lg:top-full lg:pt-2" data-dusk-mega-panel>
+    <div class="dusk-container nojs:p-0">
+        <div class="grid nojs:flex gap-6 rounded-card border-line bg-surface py-3 nojs:border-0 nojs:bg-transparent nojs:p-0 nojs:shadow-none lg:border lg:p-6 lg:shadow-lift {{ item.content ? 'lg:grid-cols-[1fr_minmax(0,20rem)]' }} {{ item.content and item.side == 'left' ? 'lg:[&>*:first-child]:order-2' }}">
+            <ul class="grid content-start gap-1 sm:grid-cols-2 nojs:flex nojs:flex-wrap lg:content-center lg:gap-2">
+                {% for child in item.children %}
+                    <li>
+                        <a class="group flex gap-3.5 rounded-2xl p-3 no-underline nojs:px-3.5 nojs:py-2 nojs:lg:px-2 lg:p-4 transition-colors hover:bg-sunken" href="{{ child.url|rc_url }}">
+                            {% if child.icon %}<span class="dusk-icon-bubble size-10 nojs:hidden">{{ rc_icon(child.icon, 18)|raw }}</span>{% endif %}
+                            <span class="flex flex-col">
+                                <span class="font-semibold text-ink">{{ child.label }}</span>
+                                {% if child.description %}<span class="text-sm text-muted nojs:hidden">{{ child.description }}</span>{% endif %}
+                            </span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% if item.content %}
+                <div class="flex flex-col gap-3 rounded-media bg-sunken p-4 nojs:hidden">
+                    {% if item.content.image %}
+                        <img class="aspect-[16/6.5] w-full rounded-[calc(var(--radius-media)*0.7)] object-cover" src="{{ item.content.image|media|resize(640, 300, { mode: 'crop' }) }}" alt="" loading="lazy" width="640" height="300">
+                    {% endif %}
+                    {% if item.content.html %}
+                        <div class="dusk-prose text-[0.95rem]">{{ item.content.html|raw }}</div>
+                    {% endif %}
+                    {% if item.content.button_label and item.content.button_url %}
+                        <a class="dusk-btn dusk-btn-primary dusk-btn-sm self-start" href="{{ item.content.button_url|rc_url }}">{{ item.content.button_label }}</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+handle: newsletter
+name: 'Newsletter sign-up'
+icon: icon-envelope-o
+group: Dusk
+version: 1
+settings: true
+fields:
+  layout:
+    label: 'Layout'
+    type: dropdown
+    options:
+      split: 'Split (text left, form right)'
+      centered: 'Centered'
+    default: split
+  heading:
+    label: 'Heading'
+    type: text
+  text:
+    label: 'Text'
+    type: textarea
+    size: small
+  action_url:
+    label: 'Form action URL'
+    type: text
+    translatable: false
+    commentAbove: 'The provider''s form endpoint, e.g. Mailchimp "https://xyz.us1.list-manage.com/subscribe/post?u=…&id=…" or a Brevo form URL. Required: without it the form stays hidden on the live site.'
+  email_field:
+    label: 'Email field name'
+    type: text
+    translatable: false
+    default: EMAIL
+    commentAbove: 'Name the provider expects for the email input (Mailchimp and Brevo: EMAIL).'
+  hidden_fields:
+    label: 'Hidden fields'
+    type: textarea
+    size: small
+    translatable: false
+    commentAbove: 'Optional, one name=value per line, e.g. the Mailchimp bot field or a Brevo "locale=en".'
+  placeholder:
+    label: 'Email placeholder'
+    type: text
+    default: 'Your email address'
+  button_label:
+    label: 'Button label'
+    type: text
+    default: 'Subscribe'
+  consent_label:
+    label: 'Consent checkbox'
+    type: text
+    commentAbove: 'When set, a required checkbox with this label must be ticked before sending (optional).'
+  privacy_note:
+    label: 'Privacy note'
+    type: text
+    commentAbove: 'Small print under the form, e.g. "No spam. Unsubscribe at any time."'
+  new_tab:
+    label: 'Open the provider''s confirmation in a new tab'
+    type: switch
+    default: false

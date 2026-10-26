@@ -1,0 +1,59 @@
+description = "Shop — Dusk chrome for OFFLINE.Mall pages (scaffolded by Renick.Content)"
+
+[renickContent]
+includeAssets = 0
+
+[mallDependencies]
+[session]
+==
+function onStart()
+{
+    $duskTheme = $this->controller->getTheme();
+    while ($parentTheme = $duskTheme->getParentTheme()) {
+        $duskTheme = $parentTheme;
+    }
+    require_once $duskTheme->getPath() . '/partials/site/paths.php';
+    dusk_layout_boot($this, $duskTheme);
+
+    $this['duskShopScripts'] = \System\Classes\CombineAssets::combine([
+        '$/renick/content/assets/frontend/renick-content.js',
+        dusk_asset('js/dusk.js'),
+        dusk_asset('js/mall-filter.js'),
+        dusk_asset('js/mall-signup.js'),
+        dusk_asset('js/mall-product.js'),
+    ]);
+}
+==
+<!DOCTYPE html>
+<html lang="{{ this.site.locale|default('en') }}" {% partial 'site/html-attrs' %}>
+<head>
+    {% partial 'site/head' turbo=false %}
+    {% component 'mallDependencies' %}
+    {% styles %}
+</head>
+<body class="bg-bg text-ink">
+    {% partial 'site/body-start' %}
+
+    <div class="border-b border-line">
+        <nav class="dusk-container flex min-h-12 flex-wrap items-center justify-end gap-x-5 gap-y-1 py-2 text-sm font-semibold" aria-label="Shop">
+            <a class="inline-flex items-center gap-1.5 text-muted no-underline hover:text-primary" href="{{ 'shop-account'|page }}">Account</a>
+            <a class="inline-flex items-center gap-1.5 text-muted no-underline hover:text-primary" href="{{ 'shop-cart'|page }}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                Cart
+            </a>
+        </nav>
+    </div>
+
+    <main id="main" tabindex="-1" class="mall-shop">
+        {% page %}
+    </main>
+
+    {% partial 'site/footer' %}
+
+    {# Mall's inline scripts call $ while parsing (also in AJAX-rendered partials), so jQuery cannot be deferred; Turbo stays off on shop pages #}
+    <script src="{{ ['@jquery']|theme }}"></script>
+    <script src="{{ duskShopScripts }}" defer></script>
+    {% framework extras %}
+    {% scripts %}
+</body>
+</html>

@@ -1,0 +1,180 @@
+uuid: duskjobpos00085a1b8c2d9e3f00000008
+handle: Dusk\JobsPosition
+type: stream
+name: Position
+drafts: true
+multisite: all
+
+# Pagefinder: resolves against pages/job.htm ([section]), :slug from the record.
+pagefinder:
+    replacements:
+        slug: slug
+
+navigation:
+    parent: Dusk\Page
+    label: 'Positions'
+    icon: icon-id-badge
+    order: 320
+
+fields:
+    content:
+        label: 'Content'
+        type: contenteditor
+        tab: 'Content'
+        span: adaptive
+        column: false
+        # Must mirror the page's frontend wrapper, or preview blocks render edge-to-edge.
+        previewWrapClass: 'dusk-section dusk-container-narrow dusk-article'
+        # The page renders title, cover and the article column itself; AI drafts skip heroes and full-bleed sections.
+        draftContext: article
+        previewVar: position
+
+    title:
+        label: 'Title'
+        type: text
+        tab: 'Details'
+        required: true
+        span: left
+
+    department:
+        label: 'Department'
+        type: text
+        tab: 'Details'
+        span: right
+        comment: 'e.g. Engineering, Design, Support. Shown as the card kicker.'
+
+    excerpt:
+        label: 'Summary'
+        type: textarea
+        size: small
+        tab: 'Details'
+        span: full
+        comment: 'One or two sentences shown on the listing card and used as the JobPosting description.'
+
+    cover:
+        label: 'Preview image'
+        type: mediafinder
+        mode: image
+        maxItems: 1
+        tab: 'Details'
+        span: left
+        comment: 'Optional. Shown on the listing when the block has preview images enabled.'
+
+    employment_type:
+        label: 'Employment type'
+        type: dropdown
+        tab: 'Details'
+        span: right
+        default: FULL_TIME
+        options:
+            FULL_TIME: 'Full-time'
+            PART_TIME: 'Part-time'
+            CONTRACTOR: 'Contractor'
+            TEMPORARY: 'Temporary'
+            INTERN: 'Internship'
+
+    valid_through:
+        label: 'Apply by'
+        type: datepicker
+        mode: date
+        tab: 'Details'
+        span: left
+        comment: 'Last day the posting is active. After this date it drops off the listing and the JobPosting validThrough.'
+
+    workplace_type:
+        label: 'Workplace'
+        type: dropdown
+        tab: 'Location'
+        span: left
+        default: onsite
+        options:
+            onsite: 'On-site'
+            hybrid: 'Hybrid'
+            remote: 'Remote'
+
+    applicant_location:
+        label: 'Applicant location'
+        type: text
+        tab: 'Location'
+        span: right
+        comment: 'For remote/hybrid roles: where applicants may be based, e.g. "EU" or "Germany".'
+
+    job_city:
+        label: 'City'
+        type: text
+        tab: 'Location'
+        span: left
+
+    job_region:
+        label: 'Region / state'
+        type: text
+        tab: 'Location'
+        span: right
+
+    job_country:
+        label: 'Country'
+        type: text
+        tab: 'Location'
+        span: left
+        comment: 'Two-letter ISO country code, e.g. DE.'
+
+    salary_min:
+        label: 'Salary from'
+        type: number
+        tab: 'Compensation'
+        span: left
+
+    salary_max:
+        label: 'Salary to'
+        type: number
+        tab: 'Compensation'
+        span: right
+
+    salary_currency:
+        label: 'Currency'
+        type: text
+        tab: 'Compensation'
+        span: left
+        comment: 'ISO 4217 code, e.g. EUR. Salary only appears in schema.org when a currency is set.'
+
+    salary_unit:
+        label: 'Salary per'
+        type: dropdown
+        tab: 'Compensation'
+        span: right
+        default: YEAR
+        options:
+            HOUR: 'Hour'
+            DAY: 'Day'
+            WEEK: 'Week'
+            MONTH: 'Month'
+            YEAR: 'Year'
+
+    hiring_org_name:
+        label: 'Hiring organization'
+        type: text
+        tab: 'Organization'
+        span: left
+        comment: 'Defaults to the brand name when empty.'
+
+    apply_url:
+        label: 'Apply URL'
+        type: text
+        tab: 'Organization'
+        span: right
+        comment: 'Where the Apply button links. Leave empty to hide the button.'
+
+    meta_title:
+        label: 'Meta title'
+        type: text
+        tab: 'SEO'
+        span: left
+        column: false
+
+    meta_description:
+        label: 'Meta description'
+        type: textarea
+        size: small
+        tab: 'SEO'
+        span: full
+        column: false

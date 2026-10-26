@@ -1,0 +1,8 @@
+{# data.html is emitted with |raw by design (trusted editors only); do not add sanitization #}
+{% set boxed = data.variant|default('') == 'boxed' %}
+{% if boxed %}
+{# The box sits inside the root so the block's spacing settings stay outside it #}
+<div {{ attributes|raw }}><div class="rc-richtext--boxed dusk-prose dusk-card-soft px-6 py-6 sm:px-9 sm:py-8">{{ data.html|default('')|raw }}</div></div>
+{% else %}
+<div {{ rc_partial('_attrs', {attributes: attributes, cls: 'dusk-prose '}) }}>{{ data.html|default('')|raw }}</div>
+{% endif %}

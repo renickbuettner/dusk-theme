@@ -1,0 +1,1 @@
+{# Root attributes with classes put in front of the block's own: rc_partial('_attrs', {attributes: attributes, cls: 'a b '}) #}{{- attributes|replace({'class="': 'class="' ~ cls})|raw -}}

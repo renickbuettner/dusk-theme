@@ -1,0 +1,25 @@
+{% set aspect = data.aspect|default('') in ['1x1', '4x3', '16x9', '21x9'] ? data.aspect : '' %}
+{% set fit = data.fit|default('cover') in ['cover', 'contain'] ? data.fit|default('cover') : 'cover' %}
+{% set focus = data.focus|default('') in ['top', 'bottom', 'left', 'right', 'top-left', 'top-right', 'bottom-left', 'bottom-right'] ? data.focus : '' %}
+{# rc-frame/rc-aspect/rc-fit/rc-focus come from renick-content.css, which also sizes the img inside the frame #}
+{% set frameCls = aspect ? ' rc-frame rc-aspect-' ~ aspect ~ ' rc-fit-' ~ fit ~ (focus ? ' rc-focus-' ~ focus : '') ~ (fit == 'contain' ? ' bg-sunken' : '') : '' %}
+<figure {{ attributes|raw }}>
+    {% if data.image %}
+        {# AI-generated images arrive as absolute or /storage URLs and are used verbatim #}
+        {% set is_absolute = data.image starts with 'http://' or data.image starts with 'https://' or data.image starts with '/storage/' %}
+        {# Capped at 1600px wide; the resizer scales up, so smaller originals keep their own size #}
+        {% set dims = is_absolute ? null : rc_image_size(data.image) %}
+        {% set width = dims and dims[0] > 1600 ? 1600 : null %}
+        {% set src = is_absolute ? data.image : (width ? data.image|rc_resize(width, null, {mode: 'auto'}) : data.image|media) %}
+        {% set src_webp = is_absolute ? null : data.image|rc_resize(width, null, {mode: 'auto', extension: 'webp', quality: 80}) %}
+        {% set srcset = is_absolute ? '' : rc_srcset(data.image) %}
+        {% set srcset_webp = is_absolute ? '' : rc_srcset(data.image, null, {extension: 'webp'}) %}
+        {% set sizes = (priority|default(false) ? '' : 'auto, ') ~ '(min-width: 1400px) 1320px, 100vw' %}
+        {% set attrW = dims ? (width ?: dims[0]) : null %}
+        <picture class="overflow-hidden rounded-media {{ aspect ? 'block' : 'inline-block max-w-full align-top' }}{{ frameCls }}">
+            {% if srcset_webp and srcset_webp != srcset %}<source srcset="{{ srcset_webp }}" sizes="{{ sizes }}" type="image/webp">{% elseif not srcset and src_webp and src_webp != src %}<source srcset="{{ src_webp }}" type="image/webp">{% endif %}
+            <img src="{{ src }}"{% if srcset %} srcset="{{ srcset }}" sizes="{{ sizes }}"{% endif %} alt="{{ data.alt|default('') }}"{% if not priority|default(false) %} loading="lazy" fetchpriority="low"{% endif %} class="block"{% if attrW %} width="{{ attrW }}" height="{{ (dims[1] * attrW / dims[0])|round }}"{% endif %}>
+        </picture>
+    {% endif %}
+    {% if data.caption %}<figcaption class="mt-3 text-sm text-muted">{{ data.caption }}</figcaption>{% endif %}
+</figure>

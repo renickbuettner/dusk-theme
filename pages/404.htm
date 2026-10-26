@@ -1,0 +1,27 @@
+url = "/404"
+layout = "default"
+title = "Page not found"
+is_hidden = 0
+==
+function onStart()
+{
+    // Error pages carry no canonical and must stay out of the index.
+    $this['seoNoindex'] = true;
+}
+==
+{# Literal /404 route: page.htm and blog-post.htm hand unresolved slugs to controller->run('404'). #}
+<section class="dusk-container dusk-section flex flex-col items-center text-center">
+    <div class="relative mb-8 grid size-40 place-items-center rounded-full bg-primary-soft text-primary">
+        <svg class="size-20" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 35c0-10 3-18 12-25-11 1-17 7-18 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18.5 33C11 31 7 24 9 14c6 3 10 8 9.5 19Z" fill="currentColor" opacity=".85"/>
+        </svg>
+        <span class="absolute -bottom-3 rounded-full bg-surface px-4 py-1 font-display text-lg font-semibold text-ink shadow-soft">404</span>
+    </div>
+    <h1 class="dusk-display mb-4 max-w-2xl">This path leads nowhere.</h1>
+    <p class="dusk-lead mb-8 max-w-xl">The page may have moved or never existed. Start again from the home page or browse the latest articles.</p>
+    <div class="flex flex-wrap justify-center gap-3">
+        <a class="dusk-btn dusk-btn-primary" href="{{ 'index'|page }}">Back to home</a>
+        <a class="dusk-btn dusk-btn-outline" href="{{ 'blog'|page }}">Read the blog</a>
+    </div>
+</section>

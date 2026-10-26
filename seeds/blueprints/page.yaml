@@ -1,0 +1,311 @@
+uuid: duskpage00005a1b8c2d9e3f00000005
+handle: Dusk\Page
+type: structure
+name: Page
+drafts: true
+multisite: all
+
+# `slug`/`fullslug` come from StructureRecord; the theme routes on `fullslug`
+# (pages/page.htm) so nested pages get path-style URLs.
+structure:
+    maxDepth: 2
+
+# Pagefinder: resolves against pages/page.htm ([section]); the wildcard :path
+# param is filled from the record's fullslug.
+pagefinder:
+    replacements:
+        path: fullslug
+
+# Font icon only: an `iconSvg` path would hardcode the theme folder, which is `renick-dusk` on a Marketplace install.
+primaryNavigation:
+    label: 'Pages'
+    icon: icon-copy
+    order: 500
+
+navigation:
+    label: 'Pages'
+    icon: icon-file-o
+    order: 100
+
+fields:
+    content:
+        label: 'Content'
+        type: contenteditor
+        tab: 'Content'
+        span: adaptive
+        column: false
+
+    title:
+        label: 'Title'
+        type: text
+        tab: 'Details'
+        required: true
+        span: left
+
+    hide_from_nav:
+        label: 'Hide from navigation'
+        type: switch
+        tab: 'Details'
+        span: left
+        comment: 'When on, this page still has its own URL but is not listed in the site''s main navigation.'
+        column: false
+
+    show_in_footer:
+        label: 'Show in footer'
+        type: switch
+        tab: 'Details'
+        span: left
+        comment: 'Lists the page in the footer''s legal row (next to the copyright) once it is published — ideal for imprint and privacy pages.'
+        column: false
+
+    meta_title:
+        label: 'Meta title'
+        type: text
+        tab: 'SEO'
+        span: left
+        column: false
+
+    meta_description:
+        label: 'Meta description'
+        type: textarea
+        size: small
+        tab: 'SEO'
+        span: full
+        column: false
+
+    og_image:
+        label: 'Social share image'
+        type: mediafinder
+        mode: image
+        maxItems: 1
+        tab: 'SEO'
+        span: left
+        comment: 'Shown when the page is shared on social networks. Empty: uses the theme''s default image.'
+        column: false
+
+    canonical_url:
+        label: 'Canonical URL'
+        type: text
+        tab: 'SEO'
+        span: right
+        comment: 'Overrides the canonical link when this page duplicates content that lives at another address. Empty: uses this page''s own URL.'
+        column: false
+
+    seo_noindex:
+        label: 'Hide from search engines'
+        type: switch
+        tab: 'SEO'
+        span: full
+        comment: 'When on, search engines are asked not to index this page (noindex, nofollow).'
+        column: false
+
+    schema_type:
+        label: 'Structured data type'
+        type: dropdown
+        tab: 'SEO'
+        span: left
+        default: WebPage
+        comment: 'The schema.org type emitted as JSON-LD for rich results. Extra fields appear below for the chosen type.'
+        column: false
+        options:
+            WebPage: 'Web page'
+            AboutPage: 'About page'
+            ContactPage: 'Contact page'
+            BlogPosting: 'Blog posting'
+            Organization: 'Organization'
+            LocalBusiness: 'Local business'
+
+    # ── BlogPosting (schema_type = BlogPosting) ──────────────────────
+    article_author:
+        label: 'Author name'
+        type: text
+        tab: 'SEO'
+        span: left
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[BlogPosting]
+
+    article_author_url:
+        label: 'Author URL'
+        type: text
+        tab: 'SEO'
+        span: right
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[BlogPosting]
+
+    # ── Organization (schema_type = Organization) ────────────────────
+    org_name:
+        label: 'Organization name'
+        type: text
+        tab: 'SEO'
+        span: left
+        comment: 'Empty: uses the brand name.'
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[Organization]
+
+    org_logo:
+        label: 'Logo'
+        type: mediafinder
+        mode: image
+        maxItems: 1
+        tab: 'SEO'
+        span: right
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[Organization]
+
+    org_email:
+        label: 'Email'
+        type: text
+        tab: 'SEO'
+        span: left
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[Organization]
+
+    org_phone:
+        label: 'Phone'
+        type: text
+        tab: 'SEO'
+        span: right
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[Organization]
+
+    org_same_as:
+        label: 'Social profiles'
+        type: textarea
+        size: small
+        tab: 'SEO'
+        span: full
+        commentAbove: 'One URL per line (sameAs) — e.g. LinkedIn, X, Facebook.'
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[Organization]
+
+    # ── LocalBusiness (schema_type = LocalBusiness) ──────────────────
+    lb_street:
+        label: 'Street address'
+        type: text
+        tab: 'SEO'
+        span: left
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[LocalBusiness]
+
+    lb_city:
+        label: 'City'
+        type: text
+        tab: 'SEO'
+        span: right
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[LocalBusiness]
+
+    lb_zip:
+        label: 'Postal code'
+        type: text
+        tab: 'SEO'
+        span: left
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[LocalBusiness]
+
+    lb_country:
+        label: 'Country'
+        type: text
+        tab: 'SEO'
+        span: right
+        comment: '2-letter code (e.g. DE, US).'
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[LocalBusiness]
+
+    lb_phone:
+        label: 'Phone'
+        type: text
+        tab: 'SEO'
+        span: left
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[LocalBusiness]
+
+    lb_price_range:
+        label: 'Price range'
+        type: dropdown
+        tab: 'SEO'
+        span: right
+        emptyOption: '— not specified —'
+        column: false
+        options:
+            '$': '$'
+            '$$': '$$'
+            '$$$': '$$$'
+            '$$$$': '$$$$'
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[LocalBusiness]
+
+    lb_lat:
+        label: 'Latitude'
+        type: text
+        tab: 'SEO'
+        span: left
+        comment: 'Decimal degrees, up to 5 places.'
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[LocalBusiness]
+
+    lb_lng:
+        label: 'Longitude'
+        type: text
+        tab: 'SEO'
+        span: right
+        comment: 'Decimal degrees, up to 5 places.'
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[LocalBusiness]
+
+    lb_hours:
+        label: 'Opening hours'
+        type: textarea
+        size: small
+        tab: 'SEO'
+        span: full
+        commentAbove: 'One rule per line, e.g. Mo-Fr 09:00-18:00 or Sa 10:00-14:00. Days: Mo, Tu, We, Th, Fr, Sa, Su.'
+        column: false
+        trigger:
+            action: show
+            field: schema_type
+            condition: value[LocalBusiness]

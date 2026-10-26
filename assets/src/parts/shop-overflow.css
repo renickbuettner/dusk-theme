@@ -1,0 +1,22 @@
+@layer components {
+    @media print {
+        :is(.mall-shop, .mall-modal) .mall-btn, :is(.mall-shop, .mall-modal) .mall-cart-actions, :is(.mall-shop, .mall-modal) .mall-filter-offcanvas, :is(.mall-shop, .mall-modal) .mall-filter-toggle { display: none !important; }
+    }
+
+    /* Inherited: long product names, e-mails and URLs break instead of pushing past the viewport */
+    .mall-shop, .mall-modal { overflow-wrap: anywhere; }
+    :is(.mall-shop, .mall-modal) :is(iframe, video, embed, object, svg:not(.mall-star)) { max-width: 100%; }
+    :is(.mall-shop, .mall-modal) :is(select, input, textarea, .mall-selectbox-sm) { max-width: 100%; }
+    :is(.mall-shop, .mall-modal) .mall-product__variant { min-width: 0; max-width: 100%; }
+    :is(.mall-shop, .mall-modal) .mall-product__variant a { max-width: 100%; }
+    :is(.mall-shop, .mall-modal) .mall-product__variant img { flex: 0 0 auto; }
+    :is(.mall-shop, .mall-modal) .mall-product-service,
+    :is(.mall-shop, .mall-modal) .mall-product-service-option,
+    :is(.mall-shop, .mall-modal) .mall-products-item__info > *,
+    :is(.mall-shop, .mall-modal) .mall-cart__product td,
+    :is(.mall-shop, .mall-modal) .mall-order-details__row > * { min-width: 0; }
+    :is(.mall-shop, .mall-modal) .mall-product-service-option > * { min-width: 0; }
+    /* Order-details product list and address list ship without Mall's .mall-table-overflow wrapper */
+    :is(.mall-shop, .mall-modal) .mall-table { max-width: 100%; }
+    :is(.mall-shop, .mall-modal) .mall-product__description table { display: block; max-width: 100%; overflow-x: auto; }
+}

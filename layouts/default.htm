@@ -1,0 +1,31 @@
+description = "Default — site chrome, SEO head, Renick.Content assets"
+
+[renickContent]
+includeAssets = 0
+==
+function onStart()
+{
+    $duskTheme = $this->controller->getTheme();
+    while ($parentTheme = $duskTheme->getParentTheme()) {
+        $duskTheme = $parentTheme;
+    }
+    require_once $duskTheme->getPath() . '/partials/site/paths.php';
+    dusk_layout_boot($this, $duskTheme);
+}
+==
+<!DOCTYPE html>
+<html lang="{{ this.site.locale|default('en') }}" {% partial 'site/html-attrs' %}>
+<head>
+    {% partial 'site/head' %}
+    {% styles %}
+</head>
+<body class="bg-bg text-ink">
+    {% partial 'site/body-start' %}
+
+    <main id="main" tabindex="-1">
+        {% page %}
+    </main>
+
+    {% partial 'site/body-end' %}
+</body>
+</html>

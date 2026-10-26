@@ -1,0 +1,18 @@
+handle: hero-numbers
+name: 'Hero numbers'
+icon: icon-line-chart
+group: Dusk
+version: 1
+settings: true
+fields:
+  items:
+    label: 'Numbers'
+    type: repeater
+    fields:
+      number:
+        label: 'Number'
+        type: text
+        commentAbove: 'The big figure, e.g. "20+" or "100%".'
+      label:
+        label: 'Label'
+        type: text

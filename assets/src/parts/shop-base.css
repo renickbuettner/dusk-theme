@@ -1,0 +1,235 @@
+@layer components {
+    .mall-shop, .mall-modal {
+        --mall-gap: 1.25rem;
+        --mall-radius: var(--dusk-r-field);
+        --mall-nav-h: 5rem;
+        --mall-surface: var(--dusk-surface);
+        --mall-tint: color-mix(in oklab, var(--dusk-sunken) 70%, var(--dusk-surface));
+        --mall-ok: var(--dusk-success);
+        --mall-ok-bg: color-mix(in oklab, var(--dusk-success) 14%, var(--dusk-surface));
+        --mall-err: var(--dusk-danger);
+        --mall-err-bg: color-mix(in oklab, var(--dusk-danger) 12%, var(--dusk-surface));
+        --mall-warn: var(--dusk-warning);
+        --mall-warn-bg: color-mix(in oklab, var(--dusk-warning) 14%, var(--dusk-surface));
+        --mall-focus: 0 0 0 4px color-mix(in oklab, var(--dusk-primary-ui) 18%, transparent);
+    }
+
+    .mall-page h1:not(.mall-product__name) { font-size: clamp(2rem, 4vw, 2.75rem); }
+
+    :is(.mall-shop, .mall-modal) a:focus-visible,
+    :is(.mall-shop, .mall-modal) button:focus-visible,
+    :is(.mall-shop, .mall-modal) input:focus-visible,
+    :is(.mall-shop, .mall-modal) select:focus-visible,
+    :is(.mall-shop, .mall-modal) textarea:focus-visible,
+    :is(.mall-shop, .mall-modal) [tabindex]:focus-visible {
+        outline: 2px solid var(--dusk-primary-ui);
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+    :is(.mall-shop, .mall-modal) img { max-width: 100%; height: auto; }
+
+    :is(.mall-shop, .mall-modal) .mall-btn,
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__select-button,
+    :is(.mall-shop, .mall-modal) .mall-payment-method__select-button,
+    :is(.mall-shop, .mall-modal) .mall-add-to-cart-button,
+    :is(.mall-shop, .mall-modal) .mall-add-to-wishlist-button,
+    :is(.mall-shop, .mall-modal) .mall-btn-checkout,
+    :is(.mall-shop, .mall-modal) .mall-btn-signup {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        min-height: 44px;
+        padding: .6rem 1.25rem;
+        border: 1px solid var(--dusk-line);
+        border-radius: var(--dusk-r-btn);
+        background: var(--mall-surface);
+        color: var(--dusk-ink);
+        font: inherit;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        cursor: pointer;
+        transition: border-color .15s ease, color .15s ease, box-shadow .18s ease, background-color .15s ease;
+    }
+    :is(.mall-shop, .mall-modal) .mall-btn:hover,
+    :is(.mall-shop, .mall-modal) .mall-shipping-method__select-button:hover,
+    :is(.mall-shop, .mall-modal) .mall-payment-method__select-button:hover { border-color: var(--dusk-primary-ui); color: var(--dusk-primary-ui); text-decoration: none; }
+    :is(.mall-shop, .mall-modal) .mall-btn--primary,
+    :is(.mall-shop, .mall-modal) .mall-add-to-cart-button,
+    :is(.mall-shop, .mall-modal) .mall-btn-checkout,
+    :is(.mall-shop, .mall-modal) .mall-btn-signup {
+        border: 0;
+        background: var(--dusk-primary-ui);
+        color: var(--dusk-on-primary);
+        box-shadow: none;
+    }
+    :is(.mall-shop, .mall-modal) .mall-btn--primary:hover,
+    :is(.mall-shop, .mall-modal) .mall-add-to-cart-button:hover,
+    :is(.mall-shop, .mall-modal) .mall-btn-checkout:hover,
+    :is(.mall-shop, .mall-modal) .mall-btn-signup:hover {
+        color: var(--dusk-on-primary);
+        box-shadow: var(--shadow-soft);
+    }
+    :is(.mall-shop, .mall-modal) .mall-btn--secondary { border-color: var(--dusk-primary-ui); color: var(--dusk-primary-ui); }
+    :is(.mall-shop, .mall-modal) .mall-btn--secondary:hover { background: var(--mall-tint); }
+    :is(.mall-shop, .mall-modal) .mall-btn--link,
+    :is(.mall-shop, .mall-modal) .mall-btn--text {
+        min-height: 0;
+        padding: .25rem 0;
+        border: 0;
+        background: none;
+        color: var(--dusk-primary-ui);
+        text-decoration: underline;
+        text-underline-offset: .2em;
+        box-shadow: none;
+    }
+    :is(.mall-shop, .mall-modal) .mall-btn--sm { min-height: 36px; padding: .35rem .85rem; font-size: .9rem; border-radius: var(--dusk-r-btn); }
+    :is(.mall-shop, .mall-modal) .mall-btn--full { width: 100%; }
+    :is(.mall-shop, .mall-modal) .mall-btn[disabled],
+    :is(.mall-shop, .mall-modal) .mall-btn.disabled,
+    :is(.mall-shop, .mall-modal) .mall-add-to-cart-button[disabled] { opacity: .55; pointer-events: none; }
+    :is(.mall-shop, .mall-modal) .mall-trash-icon { color: var(--mall-err); }
+
+    :is(.mall-shop, .mall-modal) .mall-form-control { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-form-control > label,
+    :is(.mall-shop, .mall-modal) .mall-label { font-size: .92rem; font-weight: 600; color: var(--dusk-ink); }
+    :is(.mall-shop, .mall-modal) .mall-form-control input:not([type="checkbox"]):not([type="radio"]),
+    :is(.mall-shop, .mall-modal) .mall-form-control select,
+    :is(.mall-shop, .mall-modal) .mall-form-control textarea,
+    :is(.mall-shop, .mall-modal) .mall-input,
+    :is(.mall-shop, .mall-modal) .mall-selectbox,
+    :is(.mall-shop, .mall-modal) .mall-selectbox-sm,
+    :is(.mall-shop, .mall-modal) .mall-wishlists-manager__input {
+        width: 100%;
+        min-height: 44px;
+        padding: .55rem .85rem;
+        border: 1px solid var(--dusk-line);
+        border-radius: var(--dusk-r-field);
+        background: var(--mall-surface);
+        color: var(--dusk-ink);
+        font: inherit;
+        line-height: 1.3;
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    :is(.mall-shop, .mall-modal) .mall-form-control textarea { min-height: 7rem; resize: vertical; }
+    :is(.mall-shop, .mall-modal) .mall-form-control input:focus,
+    :is(.mall-shop, .mall-modal) .mall-form-control select:focus,
+    :is(.mall-shop, .mall-modal) .mall-form-control textarea:focus,
+    :is(.mall-shop, .mall-modal) .mall-input:focus,
+    :is(.mall-shop, .mall-modal) .mall-selectbox:focus,
+    :is(.mall-shop, .mall-modal) .mall-selectbox-sm:focus { border-color: var(--dusk-primary-ui); box-shadow: var(--mall-focus); outline: none; }
+    :is(.mall-shop, .mall-modal) .mall-selectbox-sm { width: auto; min-width: 5.5rem; }
+    :is(.mall-shop, .mall-modal) input[type="number"].mall-input { max-width: 7rem; }
+    :is(.mall-shop, .mall-modal) .mall-two-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--mall-gap); }
+    :is(.mall-shop, .mall-modal) .mall-checkbox,
+    :is(.mall-shop, .mall-modal) .mall-form-checkbox,
+    :is(.mall-shop, .mall-modal) .mall-label--checkbox {
+        display: flex;
+        align-items: flex-start;
+        gap: .6rem;
+        margin-bottom: .75rem;
+        font-weight: 500;
+        cursor: pointer;
+    }
+    :is(.mall-shop, .mall-modal) input[type="checkbox"],
+    :is(.mall-shop, .mall-modal) input[type="radio"],
+    :is(.mall-shop, .mall-modal) .mall-input-checkbox { width: 1.15rem; height: 1.15rem; margin-top: .15rem; accent-color: var(--dusk-primary-ui); flex: 0 0 auto; }
+    :is(.mall-shop, .mall-modal) .mall-form-checkbox .mall-label { display: flex; align-items: flex-start; gap: .6rem; }
+    :is(.mall-shop, .mall-modal) .mall-form-comment { font-size: .875rem; color: var(--dusk-muted); }
+    :is(.mall-shop, .mall-modal) [data-validate-for]:not(:empty),
+    :is(.mall-shop, .mall-modal) [data-validate-for].visible { display: block; margin-top: .25rem; font-size: .875rem; color: var(--mall-err); }
+    :is(.mall-shop, .mall-modal) .mall-form-actions,
+    :is(.mall-shop, .mall-modal) .mall-address-form__actions,
+    :is(.mall-shop, .mall-modal) .mall-quick-checkout__actions,
+    :is(.mall-shop, .mall-modal) .mall-wishlists-manager__actions,
+    :is(.mall-shop, .mall-modal) .mall-address-list__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+    :is(.mall-shop, .mall-modal) .mall-cart-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; margin-top: 1.5rem; }
+
+    :is(.mall-shop, .mall-modal) :is(.mall-product__cart, .mall-review, .mall-cart-summary, .mall-cart-form, .mall-signup__signin, .mall-signup__signup, .mall-orders-list__details, .mall-order-details, .mall-wishlist-item, .mall-wishlist-button__popup) { border: 1px solid var(--dusk-line); border-radius: var(--dusk-r-card); }
+    :is(.mall-shop, .mall-modal) :is(.mall-product__cart, .mall-review, .mall-cart-summary, .mall-cart-form, .mall-signup__signin, .mall-signup__signup, .mall-wishlist-button__popup) { background: var(--mall-surface); }
+    :is(.mall-shop, .mall-modal) :is(.mall-products-empty, .mall-cart__empty, .mall-wishlist-empty) { padding: 2.5rem 1rem; text-align: center; color: var(--dusk-muted); border: 1px dashed color-mix(in oklab, var(--dusk-muted) 45%, var(--dusk-bg)); border-radius: var(--dusk-r-card); }
+
+    :is(.mall-shop, .mall-modal) .mall-callout {
+        padding: 1rem 1.25rem;
+        border-left: 4px solid var(--dusk-primary-ui);
+        border-radius: 0 var(--mall-radius) var(--mall-radius) 0;
+        background: var(--mall-tint);
+        margin: 1rem 0;
+    }
+    :is(.mall-shop, .mall-modal) .mall-callout--neutral { border-color: var(--dusk-muted); }
+    :is(.mall-shop, .mall-modal) .mall-callout--success { border-color: var(--mall-ok); background: var(--mall-ok-bg); }
+    :is(.mall-shop, .mall-modal) .mall-callout--error { border-color: var(--mall-err); background: var(--mall-err-bg); }
+    :is(.mall-shop, .mall-modal) .mall-callout--warning { border-color: var(--mall-warn); background: var(--mall-warn-bg); }
+    :is(.mall-shop, .mall-modal) .mall-table,
+    :is(.mall-shop, .mall-modal) .mall-cart__table,
+    :is(.mall-shop, .mall-modal) .mall-orders-list__table,
+    :is(.mall-shop, .mall-modal) .mall-address-list__table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    :is(.mall-shop, .mall-modal) .mall-table th,
+    :is(.mall-shop, .mall-modal) .mall-table td,
+    :is(.mall-shop, .mall-modal) .mall-cart__table th,
+    :is(.mall-shop, .mall-modal) .mall-cart__table td,
+    :is(.mall-shop, .mall-modal) .mall-orders-list__table th,
+    :is(.mall-shop, .mall-modal) .mall-orders-list__table td,
+    :is(.mall-shop, .mall-modal) .mall-address-list__table th,
+    :is(.mall-shop, .mall-modal) .mall-address-list__table td { padding: .8rem .6rem; border-bottom: 1px solid var(--dusk-line); vertical-align: middle; text-align: left; }
+    :is(.mall-shop, .mall-modal) th { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dusk-muted); }
+    :is(.mall-shop, .mall-modal) .text-right { text-align: right; }
+    :is(.mall-shop, .mall-modal) .text-muted { color: var(--dusk-muted); }
+    :is(.mall-shop, .mall-modal) .text-green { color: var(--mall-ok); font-weight: 600; }
+    :is(.mall-shop, .mall-modal) .text-red { color: var(--mall-err); font-weight: 600; }
+    :is(.mall-shop, .mall-modal) .mall-table-overflow { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    :is(.mall-shop, .mall-modal) .mall-pagination { margin: 2rem 0 0; }
+    :is(.mall-shop, .mall-modal) .pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+    :is(.mall-shop, .mall-modal) .page-link {
+        display: grid;
+        place-items: center;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 .75rem;
+        border: 1px solid var(--dusk-line);
+        border-radius: var(--dusk-r-field);
+        background: var(--mall-surface);
+        color: var(--dusk-ink);
+        text-decoration: none;
+        font-weight: 600;
+    }
+    :is(.mall-shop, .mall-modal) a.page-link:hover { border-color: var(--dusk-primary-ui); color: var(--dusk-primary-ui); }
+    :is(.mall-shop, .mall-modal) .page-item.active .page-link { background: var(--dusk-primary-ui); border-color: var(--dusk-primary-ui); color: var(--dusk-on-primary); }
+    :is(.mall-shop, .mall-modal) .page-item.disabled .page-link { color: var(--dusk-muted); background: var(--mall-tint); }
+    /* Mall reveals the loader inline while filtering; overlay the grid instead of reserving a blank band */
+    :is(.mall-shop, .mall-modal) .mall-loader { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; align-content: start; padding: 2rem 1rem; background: color-mix(in oklab, var(--dusk-bg) 60%, transparent); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease; }
+    :is(.mall-shop, .mall-modal) .mall-loader svg { stroke: var(--dusk-primary-ui); }
+    :is(.mall-shop, .mall-modal) .mall-overlay { position: fixed; inset: 0; display: grid; place-items: center; background: color-mix(in oklab, var(--dusk-bg) 80%, transparent); }
+    .mall-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgb(16 19 15 / .55);
+    }
+    .mall-modal--visible { display: flex; }
+    .mall-modal__inner {
+        /* the modal form is a <form class="mall-modal__inner"> */
+        width: min(100%, 34rem);
+        margin: 0;
+        max-height: 90vh;
+        overflow: auto;
+        padding: 1.5rem;
+        border-radius: var(--dusk-r-card);
+        background: var(--mall-surface);
+        box-shadow: var(--shadow-lift);
+    }
+    .mall-modal__inner h3 { margin: 0 0 1rem; font-size: 1.25rem; }
+    .mall-modal__inner h4 { margin: 1rem 0 .5rem; font-size: 1rem; }
+    .mall-modal__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; margin-top: 1.25rem; }
+    @media (max-width: 575.98px) {
+        :is(.mall-shop, .mall-modal) .mall-two-fields { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .mall-shop *, .mall-shop *::before, .mall-shop *::after { transition: none !important; animation: none !important; }
+    }
+}

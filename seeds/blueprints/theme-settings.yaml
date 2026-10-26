@@ -1,0 +1,81 @@
+# Content-level settings; branding and look live in the theme customizer (theme.yaml).
+# Every field needs a template-side fallback — the record may not exist yet.
+uuid: dusktheme00065a1b8c2d9e3f00000006
+handle: Dusk\Theme
+type: global
+name: Theme
+multisite: all
+
+navigation:
+    parent: Dusk\Page
+    label: 'Theme'
+    icon: icon-paint-brush
+    order: 300
+
+fields:
+    # ── Header ───────────────────────────────────────────────────────────
+    show_header_cta:
+        label: 'Show header button'
+        type: switch
+        default: true
+        tab: 'Header'
+        span: left
+        comment: 'The call-to-action button in the top navigation.'
+
+
+    header_cta_label:
+        label: 'Header button label'
+        type: text
+        tab: 'Header'
+        span: left
+        comment: 'Empty: uses the default ("Book a visit").'
+
+    header_cta_url:
+        label: 'Header button link'
+        type: text
+        tab: 'Header'
+        span: right
+        comment: 'Empty: links to the contact page.'
+
+    # ── Blog ─────────────────────────────────────────────────────────────
+    blog_layout:
+        label: 'Blog layout'
+        type: dropdown
+        options:
+            grid: 'Grid (cards)'
+            list: 'List (rows)'
+        default: grid
+        tab: 'Blog'
+        span: left
+        comment: 'How the blog overview presents posts.'
+
+    blog_per_page:
+        label: 'Posts per page'
+        type: dropdown
+        options:
+            3: '3'
+            6: '6'
+            9: '9'
+            12: '12'
+        default: 6
+        tab: 'Blog'
+        span: right
+        comment: 'Number of posts before pagination kicks in.'
+
+    # ── Footer ───────────────────────────────────────────────────────────
+    footer_links:
+        label: 'Footer links'
+        type: repeater
+        tab: 'Footer'
+        span: full
+        commentAbove: 'Extra links shown in the footer''s "More" column below the Blog link.'
+        form:
+            fields:
+                label:
+                    label: 'Label'
+                    type: text
+                    span: left
+                url:
+                    label: 'URL'
+                    type: text
+                    span: right

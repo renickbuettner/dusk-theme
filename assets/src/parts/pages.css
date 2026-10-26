@@ -1,0 +1,6 @@
+@layer components {
+    /* Article column of blog posts and job positions; the blueprints' previewWrapClass uses it too. */
+    .dusk-article > * + * {
+        margin-top: 1.25rem;
+    }
+}
