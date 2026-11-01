@@ -1,0 +1,61 @@
+handle: team
+name: 'Team'
+icon: icon-users
+group: Dusk
+version: 1
+settings: true
+fields:
+  heading:
+    label: 'Heading'
+    type: text
+  lead:
+    label: 'Lead text'
+    type: textarea
+    size: small
+  layout:
+    label: 'Layout'
+    type: dropdown
+    options:
+      grid: 'Grid (round photos)'
+      cards: 'Cards (portrait photos)'
+    default: grid
+  columns:
+    label: 'Columns'
+    type: dropdown
+    options:
+      '2': '2 per row'
+      '3': '3 per row'
+      '4': '4 per row'
+    default: '3'
+  members:
+    label: 'Members'
+    type: repeater
+    titleFrom: name
+    fields:
+      photo:
+        label: 'Photo'
+        type: mediafinder
+        mode: image
+        maxItems: 1
+      name:
+        label: 'Name'
+        type: text
+      role:
+        label: 'Role'
+        type: text
+      bio:
+        label: 'Short bio'
+        type: textarea
+        size: small
+      email:
+        label: 'Email'
+        type: text
+        translatable: false
+      linkedin:
+        label: 'LinkedIn URL'
+        type: text
+        translatable: false
+      website:
+        label: 'Website URL'
+        type: text
+        translatable: false

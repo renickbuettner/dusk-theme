@@ -1,0 +1,14 @@
+url = "/shop/account/:page?"
+layout = "shop"
+title = "Account"
+
+[session]
+security = "user"
+redirect = "shop-login"
+
+[myAccount]
+page = "{{ :page }}"
+==
+{% partial 'site/mall-page' page='account' body %}
+    {% component 'myAccount' %}
+{% endpartial %}

@@ -1,0 +1,30 @@
+{# Root is a wrapper div: the alignment/spacing classes in attributes only work on a block element #}
+{% set url = data.url|rc_url|default('#') %}
+{% set variants = {
+    'primary': 'dusk-btn-primary',
+    'secondary': 'dusk-btn-soft',
+    'success': 'bg-success text-bg hover:bg-success/85',
+    'danger': 'bg-danger text-bg hover:bg-danger/85',
+    'warning': 'bg-warning text-bg hover:bg-warning/85',
+    'info': 'bg-info text-bg hover:bg-info/85',
+    'light': 'dusk-btn-light',
+    'dark': 'bg-ink text-bg hover:bg-ink/85',
+    'link': 'text-primary underline decoration-1 underline-offset-[0.25em] decoration-current/40 hover:decoration-current',
+    'outline-primary': 'border-primary text-primary hover:bg-primary-soft',
+    'outline-secondary': 'dusk-btn-outline',
+    'outline-success': 'border-success text-success hover:bg-success/10',
+    'outline-danger': 'border-danger text-danger hover:bg-danger/10',
+    'outline-warning': 'border-warning text-warning hover:bg-warning/10',
+    'outline-info': 'border-info text-info hover:bg-info/10',
+    'outline-light': 'border-white/70 text-white hover:border-white hover:bg-white/10',
+    'outline-dark': 'border-ink text-ink hover:bg-ink hover:text-bg'
+} %}
+{% set style = data.style|default('primary') %}
+{% if style not in variants|keys %}{% set style = 'primary' %}{% endif %}
+{% set sizeCls = {'sm': ' dusk-btn-sm', 'lg': ' dusk-btn-lg'}[data.size|default('')]|default('') %}
+{% set target = data.target|default('_self') == '_blank' ? '_blank' : '_self' %}
+{% set btnIcon = rc_icon(data.icon|default(''), 16, 'rc-btn-icon') %}
+{% set iconBack = data.icon_position|default('front') == 'back' %}
+<div {{ attributes|raw }}>
+    <a class="rc-btn rc-btn--{{ style }} dusk-btn {{ variants[style] }}{{ sizeCls }}" href="{{ url }}" target="{{ target }}"{% if target == '_blank' %} rel="noopener"{% endif %}>{% if btnIcon and not iconBack %}{{ btnIcon|raw }}{% endif %}<span>{{ data.label|default('') }}</span>{% if btnIcon and iconBack %}{{ btnIcon|raw }}{% endif %}</a>
+</div>

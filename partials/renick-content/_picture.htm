@@ -1,0 +1,6 @@
+{# path, widths, opts (+ webpOpts) build the srcsets; src, sizes, alt, cls, picCls and raw extra attributes shape the markup #}{%- set plain = rc_srcset(path, widths|default(null), opts|default({})) -%}
+{%- set webp = rc_srcset(path, widths|default(null), webpOpts|default(opts|default({})|merge({extension: 'webp'}))) -%}
+<picture{% if picCls|default('') %} class="{{ picCls }}"{% endif %}>
+{%- if webp and webp != plain %}<source srcset="{{ webp }}" sizes="{{ sizes }}" type="image/webp">{% endif -%}
+<img src="{{ src }}"{% if plain %} srcset="{{ plain }}" sizes="{{ sizes }}"{% endif %} alt="{{ alt|default('') }}"{% if cls|default('') %} class="{{ cls }}"{% endif %}{{ extra|default('')|raw }}>
+</picture>

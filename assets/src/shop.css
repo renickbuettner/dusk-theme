@@ -1,0 +1,8 @@
+@import "./parts/shop-base.css";
+@import "./parts/shop-listing.css";
+@import "./parts/shop-filter.css";
+@import "./parts/shop-product.css";
+@import "./parts/shop-cart.css";
+@import "./parts/shop-account.css";
+@import "./parts/shop-overflow.css";
+@import "./parts/shop-range.css";

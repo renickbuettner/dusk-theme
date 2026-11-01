@@ -1,0 +1,10 @@
+{% if preview %}
+    <div {{ attributes|raw }} data-rc-placeholder="{{ blockId }}">
+        <div class="rc-placeholder-preview flex flex-wrap items-center justify-between gap-3 rounded-card border border-dashed border-line bg-sunken/60 px-6 py-5 text-muted">
+            <span class="rc-placeholder-preview-name font-semibold text-ink">{{ data.label|default(rc_t('block.front.placeholder', {}, locale)) }}</span>
+            <code class="rc-placeholder-preview-id rounded-chip bg-surface px-2.5 py-1 font-mono text-xs">{{ blockId }}</code>
+        </div>
+    </div>
+{% else %}
+    <div {{ attributes|raw }} data-rc-placeholder="{{ blockId }}">{{ data.fallback|default('') }}</div>
+{% endif %}

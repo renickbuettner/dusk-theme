@@ -1,0 +1,3938 @@
+[
+    {
+        "id": 19,
+        "title": "Home",
+        "slug": "home",
+        "is_enabled": 1,
+        "hide_from_nav": 0,
+        "show_in_footer": 0,
+        "meta_title": null,
+        "meta_description": "Dusk is a calm showcase theme for the Renick.Content block editor on October CMS. Compose pages from blocks, preview live and publish with confidence.",
+        "schema_type": "WebPage",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_hm01",
+                    "type": "hero",
+                    "enabled": true,
+                    "data": {
+                        "layout": "split",
+                        "eyebrow": "Block editor for October CMS",
+                        "title": "Build pages that feel",
+                        "title_accent": "calm and clear.",
+                        "lead": "Dusk shows the Renick.Content editor at its gentlest: compose a page from blocks, preview every change live and publish when it feels right.",
+                        "primary_label": "Explore pricing",
+                        "primary_url": "october://cms-page@link/page?path=pricing",
+                        "secondary_label": "Read the journal",
+                        "secondary_url": "october://cms-page@link/blog",
+                        "highlights": [
+                            {
+                                "icon": "leaf",
+                                "label": "Block-based"
+                            },
+                            {
+                                "icon": "heart",
+                                "label": "Made for editors"
+                            },
+                            {
+                                "icon": "eye",
+                                "label": "Live preview"
+                            }
+                        ],
+                        "media": "image",
+                        "image": "dusk/dunes.jpg",
+                        "image_alt": "Grassy sand dunes leading down to a quiet beach at golden hour",
+                        "video": "",
+                        "video_poster": "",
+                        "slides": []
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_hm02",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "sm",
+                        "spacing_bottom": "md"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_hm03",
+                            "type": "features",
+                            "enabled": true,
+                            "data": {
+                                "columns": "4",
+                                "items": [
+                                    {
+                                        "icon": "sprout",
+                                        "title": "Composable blocks",
+                                        "text": "Thirty-odd blocks that nest into sections, grids and cards."
+                                    },
+                                    {
+                                        "icon": "hand",
+                                        "title": "Hands-on editing",
+                                        "text": "Drag, drop and rearrange without touching a line of markup."
+                                    },
+                                    {
+                                        "icon": "monitor-smartphone",
+                                        "title": "Responsive by default",
+                                        "text": "Every block adapts from a wide desktop to a small phone."
+                                    },
+                                    {
+                                        "icon": "calendar-check",
+                                        "title": "Publish on time",
+                                        "text": "Drafts, previews and visibility windows for every block."
+                                    }
+                                ]
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_hm04",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "sm",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_hm05",
+                            "type": "grid",
+                            "enabled": true,
+                            "data": {
+                                "equal_height": "yes"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_hm06",
+                                    "type": "column",
+                                    "enabled": true,
+                                    "data": {
+                                        "width": "6"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_hm07",
+                                            "type": "testimonials",
+                                            "enabled": true,
+                                            "data": {
+                                                "columns": "1",
+                                                "variant": "cards",
+                                                "items": [
+                                                    {
+                                                        "quote": "Our editors finally enjoy updating the site. Pages go live the same afternoon.",
+                                                        "author": "Maya Lindqvist",
+                                                        "role": "Head of Content, Linnea Ceramics",
+                                                        "avatar": "dusk/portrait-maya.jpg",
+                                                        "rating": "5"
+                                                    }
+                                                ]
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_hm08",
+                                    "type": "column",
+                                    "enabled": true,
+                                    "data": {
+                                        "width": "6"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_hm09",
+                                            "type": "cta",
+                                            "enabled": true,
+                                            "data": {
+                                                "variant": "panel",
+                                                "title": "Start free, grow calmly",
+                                                "text": "One site and every block are free forever. Upgrade when your team grows.",
+                                                "image": "dusk/stillife.jpg",
+                                                "footnote": "",
+                                                "button_label": "View all pricing",
+                                                "button_url": "october://cms-page@link/page?path=pricing",
+                                                "button_style": "outline-primary",
+                                                "second_label": "",
+                                                "second_url": ""
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "b_hm10",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_hm11",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "From the journal",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_hm12",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">Guides, release notes and design thoughts, written with the same blocks you are looking at.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_hm13",
+                            "type": "blog-slider",
+                            "enabled": true,
+                            "data": {
+                                "count": "6",
+                                "show_excerpt": true,
+                                "empty_text": ""
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_hm14",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "md",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_hm15",
+                            "type": "logo-cloud",
+                            "enabled": true,
+                            "data": {
+                                "heading": "Trusted by calm teams at",
+                                "layout": "row",
+                                "dark_style": "mono",
+                                "logos": [
+                                    {
+                                        "image": "dusk/logos/fernwood.svg",
+                                        "name": "Fernwood",
+                                        "url": ""
+                                    },
+                                    {
+                                        "image": "dusk/logos/linnea.svg",
+                                        "name": "Linnea",
+                                        "url": ""
+                                    },
+                                    {
+                                        "image": "dusk/logos/northlight.svg",
+                                        "name": "Northlight",
+                                        "url": ""
+                                    },
+                                    {
+                                        "image": "dusk/logos/oakhaven.svg",
+                                        "name": "Oakhaven",
+                                        "url": ""
+                                    },
+                                    {
+                                        "image": "dusk/logos/quietworks.svg",
+                                        "name": "Quietworks",
+                                        "url": ""
+                                    },
+                                    {
+                                        "image": "dusk/logos/saltmarsh.svg",
+                                        "name": "Saltmarsh",
+                                        "url": ""
+                                    }
+                                ]
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_hm16",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "md",
+                        "spacing_bottom": "xl"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_hm17",
+                            "type": "cta",
+                            "enabled": true,
+                            "data": {
+                                "variant": "hero",
+                                "title": "Start composing today",
+                                "text": "Open the editor, drop your first block into place and publish in minutes. Your future self will thank you for the tidy pages.",
+                                "image": "dusk/forest.jpg",
+                                "footnote": "",
+                                "button_label": "See pricing",
+                                "button_url": "october://cms-page@link/page?path=pricing",
+                                "button_style": "light",
+                                "second_label": "Book a walkthrough",
+                                "second_url": "october://cms-page@link/page?path=appointment"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "id": 20,
+        "title": "About",
+        "slug": "about",
+        "is_enabled": 1,
+        "hide_from_nav": 0,
+        "show_in_footer": 0,
+        "meta_title": "About Dusk",
+        "meta_description": "The small Lisbon studio behind Dusk, a calm showcase of the Renick.Content block editor for October CMS.",
+        "schema_type": "AboutPage",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_ab01",
+                    "type": "hero",
+                    "enabled": true,
+                    "data": {
+                        "layout": "split",
+                        "eyebrow": "Our story",
+                        "title": "A quieter way to",
+                        "title_accent": "build websites",
+                        "lead": "We are a small studio in Lisbon. We believe a website should be easy to care for, so we build every page from blocks that editors understand.",
+                        "primary_label": "Meet the team",
+                        "primary_url": "october://cms-page@link/page?path=about#team",
+                        "secondary_label": "Open roles",
+                        "secondary_url": "october://cms-page@link/page?path=jobs",
+                        "highlights": [],
+                        "media": "slider",
+                        "image": "",
+                        "image_alt": "",
+                        "video": "",
+                        "video_poster": "",
+                        "slides": [
+                            {
+                                "image": "dusk/studio.jpg",
+                                "alt": "A sunlit desk with a laptop, notebooks and dried flowers"
+                            },
+                            {
+                                "image": "dusk/team.jpg",
+                                "alt": "Four people discussing printouts around a large wooden table"
+                            },
+                            {
+                                "image": "dusk/hands.jpg",
+                                "alt": "Hands shaping a clay pot on a potter’s wheel"
+                            }
+                        ]
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_ab02",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "sm",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_ab03",
+                            "type": "hero-numbers",
+                            "enabled": true,
+                            "data": {
+                                "items": [
+                                    {
+                                        "number": "30+",
+                                        "label": "Content blocks"
+                                    },
+                                    {
+                                        "number": "11",
+                                        "label": "Dusk theme blocks"
+                                    },
+                                    {
+                                        "number": "0",
+                                        "label": "Shortcodes"
+                                    },
+                                    {
+                                        "number": "1",
+                                        "label": "Editor for every page"
+                                    }
+                                ]
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_ab04",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_ab05",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "How we got here",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_ab06",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">From a tangle of shortcodes to an editor people enjoy opening on a Monday morning.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_ab07",
+                            "type": "timeline",
+                            "enabled": true,
+                            "data": {
+                                "layout": "alternate"
+                            },
+                            "settings": {
+                                "spacing_top": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_ab08",
+                                    "type": "timeline-item",
+                                    "enabled": true,
+                                    "data": {
+                                        "title": "A blank notebook",
+                                        "meta": "2023",
+                                        "icon": "notebook-pen"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_ab09",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<p>We sketched the pages our clients kept asking for and noticed they were always the same dozen shapes. Those shapes became the first blocks.</p>"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_ab10",
+                                    "type": "timeline-item",
+                                    "enabled": true,
+                                    "data": {
+                                        "title": "The first editor",
+                                        "meta": "2024",
+                                        "icon": "pencil"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_ab11",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<p>Heading, rich text, image and grid shipped first. Editors could rearrange a page for the first time without filing a ticket.</p>"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_ab12",
+                                    "type": "timeline-item",
+                                    "enabled": true,
+                                    "data": {
+                                        "title": "Live preview",
+                                        "meta": "2025",
+                                        "icon": "eye"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_ab13",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<p>Every change now renders in the real theme while you type. Reviews got shorter and launch days got quieter.</p>"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_ab14",
+                                    "type": "timeline-item",
+                                    "enabled": true,
+                                    "data": {
+                                        "title": "Dusk",
+                                        "meta": "2026",
+                                        "icon": "sun"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_ab15",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<p>A second showcase theme in sand and sage, built on Tailwind. Same blocks, a calmer mood.</p>"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "b_ab16",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "narrow",
+                        "spacing_top": "md",
+                        "spacing_bottom": "md"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_ab17",
+                            "type": "quote",
+                            "enabled": true,
+                            "data": {
+                                "variant": "centered",
+                                "text": "Good tools fade into the background. You think about the page, not the plumbing.",
+                                "author": "Maya Lindqvist",
+                                "role": "Co-founder"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_ab18",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_ab19",
+                            "type": "team",
+                            "enabled": true,
+                            "data": {
+                                "heading": "The people behind the blocks",
+                                "lead": "Three of us, one shared table and a strong opinion about whitespace.",
+                                "layout": "grid",
+                                "columns": "3",
+                                "members": [
+                                    {
+                                        "photo": "dusk/portrait-maya.jpg",
+                                        "name": "Maya Lindqvist",
+                                        "role": "Co-founder, content design",
+                                        "bio": "Shapes the block presets and writes most of what you read here.",
+                                        "email": "maya@dusk.example",
+                                        "linkedin": "",
+                                        "website": ""
+                                    },
+                                    {
+                                        "photo": "dusk/portrait-jonas.jpg",
+                                        "name": "Jonas Weber",
+                                        "role": "Co-founder, engineering",
+                                        "bio": "Keeps the editor fast and the block documents honest.",
+                                        "email": "jonas@dusk.example",
+                                        "linkedin": "https://www.linkedin.com/",
+                                        "website": ""
+                                    },
+                                    {
+                                        "photo": "",
+                                        "name": "Ines Carvalho",
+                                        "role": "Customer care",
+                                        "bio": "Answers your questions and turns every one of them into a better default.",
+                                        "email": "ines@dusk.example",
+                                        "linkedin": "",
+                                        "website": ""
+                                    }
+                                ]
+                            },
+                            "settings": {
+                                "anchor": "team"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_ab20",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "narrow",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_ab21",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "What we care about",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_ab22",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">Three principles decide what ships, what waits and what we politely leave out.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_ab23",
+                            "type": "accordion",
+                            "enabled": true,
+                            "data": {
+                                "variant": "",
+                                "first_expanded": "yes"
+                            },
+                            "settings": {
+                                "spacing_top": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_ab24",
+                                    "type": "accordion-item",
+                                    "enabled": true,
+                                    "data": {
+                                        "title": "Content that stays editable",
+                                        "title_icon": "blocks",
+                                        "heading_level": "h3"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_ab25",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<p>Every block stays a block. Reopen a page a year later and rearrange it without a developer.</p>"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_ab26",
+                                    "type": "accordion-item",
+                                    "enabled": true,
+                                    "data": {
+                                        "title": "Clean, accessible HTML",
+                                        "title_icon": "shield-check",
+                                        "heading_level": "h3"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_ab27",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<p>Semantic markup, real headings, responsive images and visible focus states. No div soup.</p>"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_ab28",
+                                    "type": "accordion-item",
+                                    "enabled": true,
+                                    "data": {
+                                        "title": "Made for October CMS",
+                                        "title_icon": "layers",
+                                        "heading_level": "h3"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_ab29",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<p>Tailor entries, Static Pages and CMS pages all render the same block document.</p>"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "b_ab30",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_ab31",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "Inside the studio",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_ab32",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">A bento grid of what fills our days: tiles of any size, with or without a photo.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_ab33",
+                            "type": "bento-grid",
+                            "enabled": true,
+                            "data": {
+                                "tiles": [
+                                    {
+                                        "size": "wide",
+                                        "tone": "surface",
+                                        "icon": "",
+                                        "title": "Made by hand",
+                                        "text": "Every preset starts as a sketch on paper before it becomes a block.",
+                                        "image": "dusk/hands.jpg",
+                                        "image_alt": "Hands shaping a clay pot",
+                                        "link_label": "Read the customer story",
+                                        "link_url": "october://cms-page@link/page?path=customer-story"
+                                    },
+                                    {
+                                        "size": "tall",
+                                        "tone": "soft",
+                                        "icon": "",
+                                        "title": "A reading corner",
+                                        "text": "Where we review pages on paper, away from the screen.",
+                                        "image": "dusk/room.jpg",
+                                        "image_alt": "A linen armchair beside a floor lamp and an olive tree",
+                                        "link_label": "",
+                                        "link_url": ""
+                                    },
+                                    {
+                                        "size": "small",
+                                        "tone": "primary",
+                                        "icon": "coffee",
+                                        "title": "Slow Fridays",
+                                        "text": "No meetings. Just writing, reading and tidying up.",
+                                        "image": "",
+                                        "image_alt": "",
+                                        "link_label": "",
+                                        "link_url": ""
+                                    },
+                                    {
+                                        "size": "small",
+                                        "tone": "surface",
+                                        "icon": "briefcase",
+                                        "title": "We are hiring",
+                                        "text": "Remote-friendly roles in engineering and content.",
+                                        "image": "",
+                                        "image_alt": "",
+                                        "link_label": "See open roles",
+                                        "link_url": "october://cms-page@link/page?path=jobs"
+                                    }
+                                ]
+                            },
+                            "settings": {
+                                "spacing_top": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_ab34",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_ab35",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "See it in motion",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_ab36",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">A short tour of the editor. The video only loads after you press play, so nothing reaches a third party before you choose.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_ab37",
+                            "type": "grid",
+                            "enabled": true,
+                            "data": {
+                                "centering": "yes"
+                            },
+                            "settings": {
+                                "spacing_top": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_ab38",
+                                    "type": "column",
+                                    "enabled": true,
+                                    "data": {
+                                        "width": "8"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_ab39",
+                                            "type": "video",
+                                            "enabled": true,
+                                            "data": {
+                                                "source": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+                                                "title": "A tour of the block editor",
+                                                "poster": "dusk/meadow.jpg",
+                                                "consent_note": "",
+                                                "autoplay": "no",
+                                                "controls": "",
+                                                "muted": "",
+                                                "loop": "",
+                                                "preload": ""
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "b_ab40",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "md",
+                        "spacing_bottom": "xl"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_ab41",
+                            "type": "cta",
+                            "enabled": true,
+                            "data": {
+                                "variant": "hero-split",
+                                "title": "Ready to build pages with blocks?",
+                                "text": "Start with the free plan, or tell us about your project and we will show you how the blocks fit.",
+                                "image": "dusk/team.jpg",
+                                "footnote": "",
+                                "button_label": "See pricing",
+                                "button_url": "october://cms-page@link/page?path=pricing",
+                                "button_style": "primary",
+                                "second_label": "Get in touch",
+                                "second_url": "october://cms-page@link/page?path=contact"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "id": 21,
+        "title": "Pricing",
+        "slug": "pricing",
+        "is_enabled": 1,
+        "hide_from_nav": 0,
+        "show_in_footer": 0,
+        "meta_title": "Pricing",
+        "meta_description": "Simple plans for the Renick.Content block editor. Every plan ships every block; start free and upgrade when your team grows.",
+        "schema_type": "WebPage",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_pr01",
+                    "type": "hero",
+                    "enabled": true,
+                    "data": {
+                        "layout": "centered",
+                        "eyebrow": "Pricing",
+                        "title": "Simple plans,",
+                        "title_accent": "no surprises",
+                        "lead": "Every plan ships every block. Pick the one that fits your team today and change it whenever you like.",
+                        "primary_label": "",
+                        "primary_url": "",
+                        "secondary_label": "",
+                        "secondary_url": "",
+                        "highlights": [],
+                        "media": "none",
+                        "image": "",
+                        "image_alt": "",
+                        "video": "",
+                        "video_poster": "",
+                        "slides": []
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_pr02",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_pr03",
+                            "type": "pricing-table",
+                            "enabled": true,
+                            "data": {
+                                "tiers": [
+                                    {
+                                        "name": "Seed",
+                                        "price": "$0",
+                                        "period": "",
+                                        "tagline": "For a personal site",
+                                        "features": "One site\nAll content blocks\nLive preview and drafts\nCommunity support",
+                                        "cta_label": "Start free",
+                                        "cta_url": "october://cms-page@link/page?path=contact",
+                                        "featured": "no"
+                                    },
+                                    {
+                                        "name": "Grow",
+                                        "price": "$19",
+                                        "period": "per month",
+                                        "tagline": "For small teams",
+                                        "features": "Three sites\nTen editors\nScheduled visibility\nShared blocks\nEmail support",
+                                        "cta_label": "Choose Grow",
+                                        "cta_url": "october://cms-page@link/page?path=contact",
+                                        "featured": "yes"
+                                    },
+                                    {
+                                        "name": "Studio",
+                                        "price": "$49",
+                                        "period": "per month",
+                                        "tagline": "For agencies",
+                                        "features": "Unlimited sites\nUnlimited editors\nPriority support\nOnboarding call",
+                                        "cta_label": "Talk to us",
+                                        "cta_url": "october://cms-page@link/page?path=appointment",
+                                        "featured": "no"
+                                    }
+                                ]
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_pr04",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_pr05",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "Compare the plans",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_pr06",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">The same editor everywhere. Plans differ in scale and support, never in blocks.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_pr07",
+                            "type": "data-table",
+                            "enabled": true,
+                            "data": {
+                                "caption": "Prices in US dollars, billed monthly. Cancel at any time.",
+                                "header": "Feature | Seed | Grow | Studio",
+                                "rows": [
+                                    {
+                                        "cells": "All content blocks | Yes | Yes | Yes"
+                                    },
+                                    {
+                                        "cells": "Sites | 1 | 3 | Unlimited"
+                                    },
+                                    {
+                                        "cells": "Editors | 2 | 10 | Unlimited"
+                                    },
+                                    {
+                                        "cells": "Live preview and drafts | Yes | Yes | Yes"
+                                    },
+                                    {
+                                        "cells": "Scheduled visibility | No | Yes | Yes"
+                                    },
+                                    {
+                                        "cells": "Shared blocks | No | Yes | Yes"
+                                    },
+                                    {
+                                        "cells": "Support | Community | Email, 2 days | Priority, same day"
+                                    }
+                                ],
+                                "striped": "yes",
+                                "first_col_header": "yes"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_pr08",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_pr09",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "Included in every plan",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_pr10",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">No feature gates on the blocks themselves.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_pr11",
+                            "type": "card-grid",
+                            "enabled": true,
+                            "data": {
+                                "equal_height": "yes",
+                                "centering": ""
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_pr12",
+                                    "type": "column",
+                                    "enabled": true,
+                                    "data": {
+                                        "width": "4"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_pr13",
+                                            "type": "card",
+                                            "enabled": true,
+                                            "data": {
+                                                "variant": "top",
+                                                "title": "Every block",
+                                                "title_icon": "blocks",
+                                                "image": "",
+                                                "alt": "",
+                                                "url": "",
+                                                "aspect": "",
+                                                "fit": "cover",
+                                                "focus": ""
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": [
+                                                {
+                                                    "id": "b_pr14",
+                                                    "type": "richtext",
+                                                    "enabled": true,
+                                                    "data": {
+                                                        "html": "<p>Headings, media, galleries, sliders, maps, forms and calls to action. No add-ons to buy.</p>"
+                                                    },
+                                                    "settings": {},
+                                                    "visibility": {
+                                                        "from": null,
+                                                        "until": null,
+                                                        "sites": null
+                                                    },
+                                                    "children": []
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_pr15",
+                                    "type": "column",
+                                    "enabled": true,
+                                    "data": {
+                                        "width": "4"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_pr16",
+                                            "type": "card",
+                                            "enabled": true,
+                                            "data": {
+                                                "variant": "top",
+                                                "title": "Responsive images",
+                                                "title_icon": "image",
+                                                "image": "",
+                                                "alt": "",
+                                                "url": "",
+                                                "aspect": "",
+                                                "fit": "cover",
+                                                "focus": ""
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": [
+                                                {
+                                                    "id": "b_pr17",
+                                                    "type": "richtext",
+                                                    "enabled": true,
+                                                    "data": {
+                                                        "html": "<p>Images are resized for every screen, so pages stay light on a phone.</p>"
+                                                    },
+                                                    "settings": {},
+                                                    "visibility": {
+                                                        "from": null,
+                                                        "until": null,
+                                                        "sites": null
+                                                    },
+                                                    "children": []
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_pr18",
+                                    "type": "column",
+                                    "enabled": true,
+                                    "data": {
+                                        "width": "4"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_pr19",
+                                            "type": "card",
+                                            "enabled": true,
+                                            "data": {
+                                                "variant": "top",
+                                                "title": "Your data, as JSON",
+                                                "title_icon": "file-text",
+                                                "image": "",
+                                                "alt": "",
+                                                "url": "",
+                                                "aspect": "",
+                                                "fit": "cover",
+                                                "focus": ""
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": [
+                                                {
+                                                    "id": "b_pr20",
+                                                    "type": "richtext",
+                                                    "enabled": true,
+                                                    "data": {
+                                                        "html": "<p>Block documents are plain JSON. Export them, version them, take them with you.</p>"
+                                                    },
+                                                    "settings": {},
+                                                    "visibility": {
+                                                        "from": null,
+                                                        "until": null,
+                                                        "sites": null
+                                                    },
+                                                    "children": []
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "b_pr21",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_pr22",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "What teams say",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_pr23",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">Two of the many teams who compose their pages with blocks.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_pr24",
+                            "type": "testimonials",
+                            "enabled": true,
+                            "data": {
+                                "columns": "2",
+                                "variant": "plain",
+                                "items": [
+                                    {
+                                        "quote": "The block documents are plain JSON, so our developers trust them and our editors never touch markup. Everyone wins.",
+                                        "author": "Jonas Weber",
+                                        "role": "Lead Developer, Northlight Studio",
+                                        "avatar": "dusk/portrait-jonas.jpg",
+                                        "rating": "5"
+                                    },
+                                    {
+                                        "quote": "Live preview changed how we write. We see the page while we shape it, so we cut half the review rounds.",
+                                        "author": "Ines Carvalho",
+                                        "role": "Editor, Saltmarsh Journal",
+                                        "avatar": "",
+                                        "rating": "5"
+                                    }
+                                ]
+                            },
+                            "settings": {
+                                "spacing_top": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_pr25",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "narrow",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_pr26",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "Frequently asked",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_pr27",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">Short answers to what teams ask before they start.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_pr28",
+                            "type": "accordion",
+                            "enabled": true,
+                            "data": {
+                                "variant": "faq",
+                                "first_expanded": ""
+                            },
+                            "settings": {
+                                "spacing_top": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_pr29",
+                                    "type": "accordion-item",
+                                    "enabled": true,
+                                    "data": {
+                                        "title": "Can I switch plans later?",
+                                        "title_icon": "",
+                                        "heading_level": "h3"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_pr30",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<p>Yes. Upgrade or downgrade at any time and your content stays exactly as it was.</p>"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_pr31",
+                                    "type": "accordion-item",
+                                    "enabled": true,
+                                    "data": {
+                                        "title": "Do blocks work in Tailor and Static Pages?",
+                                        "title_icon": "",
+                                        "heading_level": "h3"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_pr32",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<p>Both. The same block document renders in CMS pages, Tailor entries and Static Pages.</p>"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_pr33",
+                                    "type": "accordion-item",
+                                    "enabled": true,
+                                    "data": {
+                                        "title": "Is the output friendly to search engines?",
+                                        "title_icon": "",
+                                        "heading_level": "h3"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_pr34",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<p>Clean semantic HTML, responsive images, and Open Graph and JSON-LD tags from the theme layout.</p>"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_pr35",
+                                    "type": "accordion-item",
+                                    "enabled": true,
+                                    "data": {
+                                        "title": "Do you offer discounts for nonprofits?",
+                                        "title_icon": "",
+                                        "heading_level": "h3"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_pr36",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<p>We do. Write to us from your organization’s address and we will set you up with the Grow plan at no cost.</p>"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "b_pr37",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "md",
+                        "spacing_bottom": "xl"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_pr38",
+                            "type": "newsletter",
+                            "enabled": true,
+                            "data": {
+                                "layout": "split",
+                                "heading": "Not ready yet?",
+                                "text": "Get one calm letter a month with new blocks, page ideas and the occasional recipe for whitespace.",
+                                "action_url": "https://newsletter.example.com/subscribe",
+                                "email_field": "EMAIL",
+                                "hidden_fields": "",
+                                "placeholder": "Your email address",
+                                "button_label": "Subscribe",
+                                "consent_label": "",
+                                "privacy_note": "No spam. Unsubscribe at any time.",
+                                "new_tab": true
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "id": 22,
+        "title": "Contact",
+        "slug": "contact",
+        "is_enabled": 1,
+        "hide_from_nav": 0,
+        "show_in_footer": 0,
+        "meta_title": "Contact",
+        "meta_description": "Get in touch with the Dusk studio in Lisbon. Questions about blocks, plans or your next project? We reply within one working day.",
+        "schema_type": "LocalBusiness",
+        "lb_street": "Rua das Flores 28",
+        "lb_city": "Lisbon",
+        "lb_zip": "1200-195",
+        "lb_country": "PT",
+        "lb_phone": "+351 21 000 0000",
+        "lb_price_range": "$$",
+        "lb_lat": "38.7099",
+        "lb_lng": "-9.1430",
+        "lb_hours": "Mo-Fr 09:00-18:00\nSa 10:00-14:00",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_ct01",
+                    "type": "hero",
+                    "enabled": true,
+                    "data": {
+                        "layout": "left",
+                        "eyebrow": "Contact",
+                        "title": "Say",
+                        "title_accent": "hello",
+                        "lead": "Questions about blocks, plans or your next project? Send us a note and a real person replies within one working day.",
+                        "primary_label": "",
+                        "primary_url": "",
+                        "secondary_label": "",
+                        "secondary_url": "",
+                        "highlights": [],
+                        "media": "none",
+                        "image": "",
+                        "image_alt": "",
+                        "video": "",
+                        "video_poster": "",
+                        "slides": []
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_ct02",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "sm",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_ct03",
+                            "type": "grid",
+                            "enabled": true,
+                            "data": {},
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_ct04",
+                                    "type": "column",
+                                    "enabled": true,
+                                    "data": {
+                                        "width": "7"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_ct05",
+                                            "type": "form",
+                                            "enabled": true,
+                                            "data": {
+                                                "form_name": "Contact",
+                                                "submit_label": "Send message",
+                                                "success_message": "Thank you. Your message is on its way and we will reply within one working day."
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": [
+                                                {
+                                                    "id": "b_ct06",
+                                                    "type": "form-field",
+                                                    "enabled": true,
+                                                    "data": {
+                                                        "field_type": "text",
+                                                        "label": "Name",
+                                                        "name": "name",
+                                                        "placeholder": "",
+                                                        "required": true,
+                                                        "options": "",
+                                                        "is_privacy": false,
+                                                        "half_width": true
+                                                    },
+                                                    "settings": {},
+                                                    "visibility": {
+                                                        "from": null,
+                                                        "until": null,
+                                                        "sites": null
+                                                    },
+                                                    "children": []
+                                                },
+                                                {
+                                                    "id": "b_ct07",
+                                                    "type": "form-field",
+                                                    "enabled": true,
+                                                    "data": {
+                                                        "field_type": "email",
+                                                        "label": "Email",
+                                                        "name": "email",
+                                                        "placeholder": "",
+                                                        "required": true,
+                                                        "options": "",
+                                                        "is_privacy": false,
+                                                        "half_width": true
+                                                    },
+                                                    "settings": {},
+                                                    "visibility": {
+                                                        "from": null,
+                                                        "until": null,
+                                                        "sites": null
+                                                    },
+                                                    "children": []
+                                                },
+                                                {
+                                                    "id": "b_ct08",
+                                                    "type": "form-field",
+                                                    "enabled": true,
+                                                    "data": {
+                                                        "field_type": "select",
+                                                        "label": "Topic",
+                                                        "name": "topic",
+                                                        "placeholder": "",
+                                                        "required": false,
+                                                        "options": "A question about blocks\nPlans and billing\nA project inquiry\nSomething else",
+                                                        "is_privacy": false,
+                                                        "half_width": false
+                                                    },
+                                                    "settings": {},
+                                                    "visibility": {
+                                                        "from": null,
+                                                        "until": null,
+                                                        "sites": null
+                                                    },
+                                                    "children": []
+                                                },
+                                                {
+                                                    "id": "b_ct09",
+                                                    "type": "form-field",
+                                                    "enabled": true,
+                                                    "data": {
+                                                        "field_type": "textarea",
+                                                        "label": "Message",
+                                                        "name": "message",
+                                                        "placeholder": "How can we help?",
+                                                        "required": true,
+                                                        "options": "",
+                                                        "is_privacy": false,
+                                                        "half_width": false
+                                                    },
+                                                    "settings": {},
+                                                    "visibility": {
+                                                        "from": null,
+                                                        "until": null,
+                                                        "sites": null
+                                                    },
+                                                    "children": []
+                                                },
+                                                {
+                                                    "id": "b_ct10",
+                                                    "type": "form-field",
+                                                    "enabled": true,
+                                                    "data": {
+                                                        "field_type": "checkbox",
+                                                        "label": "I have read and accept the privacy policy",
+                                                        "name": "privacy",
+                                                        "placeholder": "",
+                                                        "required": true,
+                                                        "options": "",
+                                                        "is_privacy": true,
+                                                        "half_width": false
+                                                    },
+                                                    "settings": {},
+                                                    "visibility": {
+                                                        "from": null,
+                                                        "until": null,
+                                                        "sites": null
+                                                    },
+                                                    "children": []
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_ct11",
+                                    "type": "column",
+                                    "enabled": true,
+                                    "data": {
+                                        "width": "5"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_ct12",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<h2>Visit the studio</h2><p>Rua das Flores 28<br>1200-195 Lisbon, Portugal</p><h2>Write or call</h2><p><a href=\"mailto:hello@dusk.example\">hello@dusk.example</a><br>+351 21 000 0000</p><h2>Opening hours</h2><p>Monday to Friday, 9 am to 6 pm<br>Saturday, 10 am to 2 pm</p>",
+                                                "variant": "boxed"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "id": "b_ct13",
+                                            "type": "button",
+                                            "enabled": true,
+                                            "data": {
+                                                "label": "Book an appointment",
+                                                "url": "october://cms-page@link/page?path=appointment",
+                                                "style": "outline-primary",
+                                                "size": "",
+                                                "icon": "calendar-check",
+                                                "icon_position": "front",
+                                                "target": "_self"
+                                            },
+                                            "settings": {
+                                                "spacing_top": "sm"
+                                            },
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "b_ct14",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_ct15",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "Find us",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_ct16",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">Our studio sits on a quiet street in Chiado, five minutes from the river.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_ct17",
+                            "type": "map",
+                            "enabled": true,
+                            "data": {
+                                "center": "38.7099, -9.1430",
+                                "zoom": "15",
+                                "markers": [
+                                    {
+                                        "lat": "38.7099",
+                                        "lng": "-9.1430",
+                                        "label": "Dusk studio"
+                                    }
+                                ],
+                                "markers_csv": "",
+                                "fixed_view": true,
+                                "height": "md"
+                            },
+                            "settings": {
+                                "spacing_top": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_ct18",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "md",
+                        "spacing_bottom": "xl"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_ct19",
+                            "type": "cta",
+                            "enabled": true,
+                            "data": {
+                                "variant": "minimal",
+                                "title": "Prefer reading first?",
+                                "text": "The journal has guides and release notes for every block.",
+                                "image": "",
+                                "footnote": "",
+                                "button_label": "Read the journal",
+                                "button_url": "october://cms-page@link/blog",
+                                "button_style": "primary",
+                                "second_label": "",
+                                "second_url": ""
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "id": 35,
+        "title": "Book an appointment",
+        "slug": "appointment",
+        "is_enabled": 1,
+        "hide_from_nav": 1,
+        "show_in_footer": 0,
+        "meta_title": "Book an appointment",
+        "meta_description": "Request a walkthrough of the Renick.Content block editor. Pick a topic and a preferred day and we confirm by email.",
+        "schema_type": "WebPage",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_ap01",
+                    "type": "hero",
+                    "enabled": true,
+                    "data": {
+                        "layout": "left",
+                        "eyebrow": "Appointments",
+                        "title": "Book a",
+                        "title_accent": "walkthrough",
+                        "lead": "Pick a topic and a day that suits you. A person reads every request and confirms it by email.",
+                        "primary_label": "",
+                        "primary_url": "",
+                        "secondary_label": "",
+                        "secondary_url": "",
+                        "highlights": [],
+                        "media": "none",
+                        "image": "",
+                        "image_alt": "",
+                        "video": "",
+                        "video_poster": "",
+                        "slides": []
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_ap02",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "sm",
+                        "spacing_bottom": "xl"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_ap03",
+                            "type": "grid",
+                            "enabled": true,
+                            "data": {},
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_ap04",
+                                    "type": "column",
+                                    "enabled": true,
+                                    "data": {
+                                        "width": "7"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_ap05",
+                                            "type": "heading",
+                                            "enabled": true,
+                                            "data": {
+                                                "text": "Your request",
+                                                "level": "h2"
+                                            },
+                                            "settings": {
+                                                "spacing_bottom": "xs"
+                                            },
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "id": "b_ap06",
+                                            "type": "tailor-submission-form",
+                                            "enabled": true,
+                                            "data": {
+                                                "blueprint": "Dusk\\AppointmentRequest",
+                                                "fields": [
+                                                    {
+                                                        "name": "name",
+                                                        "label": ""
+                                                    },
+                                                    {
+                                                        "name": "email",
+                                                        "label": ""
+                                                    },
+                                                    {
+                                                        "name": "phone",
+                                                        "label": ""
+                                                    },
+                                                    {
+                                                        "name": "topic",
+                                                        "label": ""
+                                                    },
+                                                    {
+                                                        "name": "preferred_date",
+                                                        "label": ""
+                                                    },
+                                                    {
+                                                        "name": "message",
+                                                        "label": ""
+                                                    },
+                                                    {
+                                                        "name": "attachment",
+                                                        "label": ""
+                                                    },
+                                                    {
+                                                        "name": "privacy",
+                                                        "label": ""
+                                                    }
+                                                ],
+                                                "submit_label": "Request appointment",
+                                                "success_message": "Thank you. We have your request and will confirm the appointment by email.",
+                                                "success_icon": "circle-check",
+                                                "success_page": "",
+                                                "captcha": "default"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "b_ap07",
+                                    "type": "column",
+                                    "enabled": true,
+                                    "data": {
+                                        "width": "5"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_ap08",
+                                            "type": "info-banner",
+                                            "enabled": true,
+                                            "data": {
+                                                "level": "secondary",
+                                                "title": "What happens next",
+                                                "text": "We review every request by hand, usually within a day. You get an email with the confirmed time and a calendar invite.",
+                                                "animated": "no"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "id": "b_ap09",
+                                            "type": "info-banner",
+                                            "enabled": true,
+                                            "data": {
+                                                "level": "success",
+                                                "title": "Thirty calm minutes",
+                                                "text": "A walkthrough takes about half an hour over video. Bring a page you would like to rebuild and we will sketch it in blocks together.",
+                                                "animated": "no"
+                                            },
+                                            "settings": {
+                                                "spacing_top": "sm"
+                                            },
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "id": 32,
+        "title": "Jobs",
+        "slug": "jobs",
+        "is_enabled": 1,
+        "hide_from_nav": 0,
+        "show_in_footer": 0,
+        "meta_title": "Jobs",
+        "meta_description": "Join the Dusk studio: remote-friendly roles in engineering, design and content around the Renick.Content block editor.",
+        "schema_type": "WebPage",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_jb01",
+                    "type": "hero",
+                    "enabled": true,
+                    "data": {
+                        "layout": "centered",
+                        "eyebrow": "Jobs",
+                        "title": "Help us build the",
+                        "title_accent": "calmest editor around",
+                        "lead": "A small team with a clear focus: one block editor, many happy editors.",
+                        "primary_label": "",
+                        "primary_url": "",
+                        "secondary_label": "",
+                        "secondary_url": "",
+                        "highlights": [],
+                        "media": "none",
+                        "image": "",
+                        "image_alt": "",
+                        "video": "",
+                        "video_poster": "",
+                        "slides": []
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_jb02",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_jb03",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "Open roles",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_jb04",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">Remote-friendly, async by default. If a role fits, tell us a little about yourself.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_jb05",
+                            "type": "jobs-listing",
+                            "enabled": true,
+                            "data": {
+                                "layout": "list",
+                                "columns": "3",
+                                "count": "6",
+                                "show_image": true,
+                                "show_meta": true,
+                                "empty_text": "No open roles right now. We still read every open application."
+                            },
+                            "settings": {
+                                "spacing_top": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_jb06",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_jb07",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "Why work with us",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_jb08",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">Four honest reasons. No ping-pong table required.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_jb09",
+                            "type": "features",
+                            "enabled": true,
+                            "data": {
+                                "columns": "4",
+                                "items": [
+                                    {
+                                        "icon": "globe",
+                                        "title": "Remote-friendly",
+                                        "text": "Work from Lisbon or anywhere within three hours of it."
+                                    },
+                                    {
+                                        "icon": "clock",
+                                        "title": "Async by default",
+                                        "text": "Few meetings, clear writing and time to think."
+                                    },
+                                    {
+                                        "icon": "sprout",
+                                        "title": "Room to grow",
+                                        "text": "A yearly learning budget and a mentor from day one."
+                                    },
+                                    {
+                                        "icon": "heart-handshake",
+                                        "title": "Kind reviews",
+                                        "text": "We critique the work, never the person."
+                                    }
+                                ]
+                            },
+                            "settings": {
+                                "spacing_top": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_jb10",
+                            "type": "image",
+                            "enabled": true,
+                            "data": {
+                                "image": "dusk/forest.jpg",
+                                "alt": "A sunlit forest path lined with ferns",
+                                "caption": "Friday walks in Sintra, our favorite meeting room.",
+                                "aspect": "21x9",
+                                "fit": "cover",
+                                "focus": ""
+                            },
+                            "settings": {
+                                "spacing_top": "lg"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_jb11",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "md",
+                        "spacing_bottom": "xl"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_jb12",
+                            "type": "cta",
+                            "enabled": true,
+                            "data": {
+                                "variant": "panel",
+                                "title": "Nothing that fits?",
+                                "text": "Send an open application. We read every one and keep it on file.",
+                                "image": "",
+                                "footnote": "",
+                                "button_label": "Say hello",
+                                "button_url": "october://cms-page@link/page?path=contact",
+                                "button_style": "primary",
+                                "second_label": "",
+                                "second_url": ""
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "id": 31,
+        "title": "Customer Story",
+        "slug": "customer-story",
+        "is_enabled": 1,
+        "hide_from_nav": 0,
+        "show_in_footer": 0,
+        "meta_title": "Customer story: Linnea Ceramics",
+        "meta_description": "How Linnea Ceramics rebuilt its pages with the Renick.Content block editor and now launches collections in an afternoon.",
+        "schema_type": "WebPage",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_cs01",
+                    "type": "hero",
+                    "enabled": true,
+                    "data": {
+                        "layout": "split",
+                        "eyebrow": "Customer story",
+                        "title": "Linnea Ceramics found",
+                        "title_accent": "a calmer workflow",
+                        "lead": "A small pottery studio rebuilt its shop pages with blocks. Launches that used to take a sprint now take an afternoon.",
+                        "primary_label": "",
+                        "primary_url": "",
+                        "secondary_label": "",
+                        "secondary_url": "",
+                        "highlights": [],
+                        "media": "image",
+                        "image": "dusk/hands.jpg",
+                        "image_alt": "Hands shaping a clay pot on a potter’s wheel",
+                        "video": "",
+                        "video_poster": "",
+                        "slides": []
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_cs02",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_cs03",
+                            "type": "quote",
+                            "enabled": true,
+                            "data": {
+                                "variant": "centered",
+                                "text": "We used to wait a sprint for every landing page. Now our editors compose, preview and publish the same afternoon.",
+                                "author": "Maya Lindqvist",
+                                "role": "Head of Content, Linnea Ceramics"
+                            },
+                            "settings": {
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs04",
+                            "type": "hero-numbers",
+                            "enabled": true,
+                            "data": {
+                                "items": [
+                                    {
+                                        "number": "3×",
+                                        "label": "Faster launches"
+                                    },
+                                    {
+                                        "number": "1",
+                                        "label": "Afternoon per landing page"
+                                    },
+                                    {
+                                        "number": "0",
+                                        "label": "Developer tickets for copy"
+                                    }
+                                ]
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_cs05",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "narrow",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_cs06",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "Where they started",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs07",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p>Linnea sells hand-thrown tableware from a studio by the sea. Their old site was one long text field per page. Every seasonal collection meant a developer, a ticket and a two-week wait, so most collections launched late or not at all.</p><p>The team wanted three things: pages that look like their brand without effort, photos that load quickly on a phone, and the freedom to try an idea on a Tuesday and take it down on Thursday.</p>"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs08",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "What changed",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_top": "lg",
+                                "spacing_bottom": "xs"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs09",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p>They rebuilt the site in a week with the block editor. Each collection page is now a stack of familiar blocks: a hero, a gallery of the new pieces, a short story and a call to action. The editors learned the whole set in one morning.</p>"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs10",
+                            "type": "gallery",
+                            "enabled": true,
+                            "data": {
+                                "images": [
+                                    {
+                                        "image": "dusk/hands.jpg",
+                                        "alt": "Hands shaping clay on a wheel",
+                                        "caption": "Every piece starts on the wheel."
+                                    },
+                                    {
+                                        "image": "dusk/product.jpg",
+                                        "alt": "A sand-colored bottle on a stone plinth",
+                                        "caption": "The summer collection."
+                                    },
+                                    {
+                                        "image": "dusk/stillife.jpg",
+                                        "alt": "A quiet still life in warm light",
+                                        "caption": "Photographed in the studio."
+                                    }
+                                ],
+                                "captions": "show",
+                                "variant": "simple",
+                                "cols_mobile": "12",
+                                "cols_tablet": "6",
+                                "cols_desktop": "4",
+                                "thumb_width": "420",
+                                "thumb_height": "320"
+                            },
+                            "settings": {
+                                "spacing_top": "sm",
+                                "spacing_bottom": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs11",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "The new launch routine",
+                                "level": "h3"
+                            },
+                            "settings": {
+                                "spacing_top": "md",
+                                "spacing_bottom": "xs"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs12",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<ol><li>Duplicate last season’s collection page.</li><li>Swap the photos in the slider and gallery.</li><li>Rewrite the story and preview it on a phone.</li><li>Schedule it for Friday morning and go home.</li></ol>"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs13",
+                            "type": "slider",
+                            "enabled": true,
+                            "data": {
+                                "per_page": "1",
+                                "type": "fade",
+                                "autoplay": "yes",
+                                "arrows": "",
+                                "pagination": "",
+                                "card_style": ""
+                            },
+                            "settings": {
+                                "spacing_top": "sm",
+                                "spacing_bottom": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_cs14",
+                                    "type": "slide",
+                                    "enabled": true,
+                                    "data": {
+                                        "image": "dusk/meadow.jpg",
+                                        "alt": "A wildflower meadow in soft morning light"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "id": "b_cs15",
+                                    "type": "slide",
+                                    "enabled": true,
+                                    "data": {
+                                        "image": "dusk/sage.jpg",
+                                        "alt": "Sage leaves in warm light"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "id": "b_cs16",
+                                    "type": "slide",
+                                    "enabled": true,
+                                    "data": {
+                                        "image": "dusk/dunes.jpg",
+                                        "alt": "Sand dunes by the sea"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "id": "b_cs17",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "Their editor checklist",
+                                "level": "h3"
+                            },
+                            "settings": {
+                                "spacing_top": "md",
+                                "spacing_bottom": "xs"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs18",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p>Linnea shared the one-page field guide they hand to every new editor. Read it right here, or download it for later.</p>"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs19",
+                            "type": "pdf",
+                            "enabled": true,
+                            "data": {
+                                "file": "dusk/field-guide.pdf",
+                                "title": "Editor field guide"
+                            },
+                            "settings": {
+                                "spacing_top": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs20",
+                            "type": "download",
+                            "enabled": true,
+                            "data": {
+                                "files": [
+                                    {
+                                        "file": "dusk/field-guide.pdf",
+                                        "label": "Editor field guide (PDF)"
+                                    },
+                                    {
+                                        "file": "dusk/stillife.jpg",
+                                        "label": "Press photo, studio still life (JPG)"
+                                    }
+                                ]
+                            },
+                            "settings": {
+                                "spacing_top": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_cs21",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "lg",
+                        "spacing_bottom": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_cs22",
+                            "type": "heading",
+                            "enabled": true,
+                            "data": {
+                                "text": "More from the journal",
+                                "level": "h2"
+                            },
+                            "settings": {
+                                "spacing_bottom": "xs",
+                                "alignment": "center"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs23",
+                            "type": "richtext",
+                            "enabled": true,
+                            "data": {
+                                "html": "<p class=\"dusk-lead\">A Tailor list block pulls the latest posts straight from the blog.</p>"
+                            },
+                            "settings": {
+                                "alignment": "center",
+                                "spacing_bottom": "md"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "b_cs24",
+                            "type": "tailor-list",
+                            "enabled": true,
+                            "data": {
+                                "blueprint": "Dusk\\BlogPost",
+                                "view": "cards",
+                                "mode": "limit",
+                                "per_page": 3,
+                                "sort_column": "published_at",
+                                "sort_direction": "desc",
+                                "thumbnail_column": "cover",
+                                "description_column": "excerpt",
+                                "button_label": "Read the post",
+                                "button_icon": "chevron-right",
+                                "columns_mobile": "12",
+                                "columns_tablet": "6",
+                                "columns_desktop": "4",
+                                "columns_wide": "4"
+                            },
+                            "settings": {
+                                "spacing_top": "sm"
+                            },
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "b_cs25",
+                    "type": "section",
+                    "enabled": true,
+                    "data": {},
+                    "settings": {
+                        "width": "container",
+                        "spacing_top": "md",
+                        "spacing_bottom": "xl"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_cs26",
+                            "type": "anchor",
+                            "enabled": true,
+                            "data": {
+                                "href": "october://cms-page@link/page?path=contact",
+                                "target": "",
+                                "rel_nofollow": "",
+                                "rel_noopener": "",
+                                "rel_noreferrer": "",
+                                "rel_sponsored": "",
+                                "rel_ugc": ""
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_cs27",
+                                    "type": "card",
+                                    "enabled": true,
+                                    "data": {
+                                        "variant": "cover",
+                                        "title": "Want results like these? Tell us about your site.",
+                                        "title_icon": "",
+                                        "image": "dusk/sage.jpg",
+                                        "alt": "",
+                                        "url": "",
+                                        "aspect": "21x9",
+                                        "fit": "cover",
+                                        "focus": ""
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "b_cs28",
+                                            "type": "richtext",
+                                            "enabled": true,
+                                            "data": {
+                                                "html": "<p>We will show you how blocks fit your pages, in a thirty-minute call.</p>"
+                                            },
+                                            "settings": {},
+                                            "visibility": {
+                                                "from": null,
+                                                "until": null,
+                                                "sites": null
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "id": 27,
+        "title": "Imprint",
+        "slug": "imprint",
+        "is_enabled": 1,
+        "hide_from_nav": 1,
+        "show_in_footer": 1,
+        "meta_title": "Imprint",
+        "meta_description": "Sample imprint page shipped with the Dusk theme.",
+        "schema_type": "WebPage",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_im01",
+                    "type": "hero",
+                    "enabled": true,
+                    "data": {
+                        "layout": "centered",
+                        "eyebrow": "Legal",
+                        "title": "Imprint",
+                        "title_accent": "",
+                        "lead": "",
+                        "primary_label": "",
+                        "primary_url": "",
+                        "secondary_label": "",
+                        "secondary_url": "",
+                        "highlights": [],
+                        "media": "none",
+                        "image": "",
+                        "image_alt": "",
+                        "video": "",
+                        "video_poster": "",
+                        "slides": []
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_im02",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p><strong>Dusk Studio, Lda.</strong> (demo company)<br>Rua das Flores 28<br>1200-195 Lisbon, Portugal</p><p>Managing directors: Maya Lindqvist, Jonas Weber<br>Commercial register: Lisbon, 000 000 000<br>VAT ID: PT000000000</p>"
+                    },
+                    "settings": {
+                        "width": "narrow",
+                        "spacing_top": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_im03",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "Contact",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs",
+                        "width": "narrow"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_im04",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Email: <a href=\"mailto:hello@dusk.example\">hello@dusk.example</a><br>Phone: +351 21 000 0000</p>"
+                    },
+                    "settings": {
+                        "width": "narrow"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_im05",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "About this page",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs",
+                        "width": "narrow"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_im06",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>This imprint ships with the Dusk demo theme. Replace every detail with your own before you publish a real site.</p>"
+                    },
+                    "settings": {
+                        "width": "narrow",
+                        "spacing_bottom": "xl"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    },
+    {
+        "id": 28,
+        "title": "Privacy Policy",
+        "slug": "privacy",
+        "is_enabled": 1,
+        "hide_from_nav": 1,
+        "show_in_footer": 1,
+        "meta_title": "Privacy policy",
+        "meta_description": "Sample privacy policy page shipped with the Dusk theme.",
+        "schema_type": "WebPage",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_pv01",
+                    "type": "hero",
+                    "enabled": true,
+                    "data": {
+                        "layout": "centered",
+                        "eyebrow": "Legal",
+                        "title": "Privacy policy",
+                        "title_accent": "",
+                        "lead": "A short, plain-English sample. Replace it with a policy that matches how your site handles data.",
+                        "primary_label": "",
+                        "primary_url": "",
+                        "secondary_label": "",
+                        "secondary_url": "",
+                        "highlights": [],
+                        "media": "none",
+                        "image": "",
+                        "image_alt": "",
+                        "video": "",
+                        "video_poster": "",
+                        "slides": []
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_pv02",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "What we collect",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs",
+                        "width": "narrow"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_pv03",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>When you send a form, we store the fields you fill in so we can reply. We do not sell your data or use it for advertising.</p>"
+                    },
+                    "settings": {
+                        "width": "narrow"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_pv04",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "Embedded media",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs",
+                        "width": "narrow"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_pv05",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Videos and maps load only after you interact with them. Until then, no request reaches the provider.</p>"
+                    },
+                    "settings": {
+                        "width": "narrow"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_pv06",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "Cookies",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs",
+                        "width": "narrow"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_pv07",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>The site sets a session cookie for forms and remembers your light or dark mode choice in your browser. Nothing else.</p>"
+                    },
+                    "settings": {
+                        "width": "narrow"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_pv08",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "Your rights",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs",
+                        "width": "narrow"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_pv09",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>You can ask what we store about you, have it corrected or deleted at any time. Write to <a href=\"mailto:privacy@dusk.example\">privacy@dusk.example</a>.</p>"
+                    },
+                    "settings": {
+                        "width": "narrow",
+                        "spacing_bottom": "xl"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    },
+    {
+        "id": 36,
+        "title": "Studio film",
+        "slug": "studio-film",
+        "is_enabled": 1,
+        "hide_from_nav": 1,
+        "show_in_footer": 0,
+        "meta_title": "Studio film",
+        "meta_description": "A hero with a looping video, shipped with the Dusk theme to show the video media option.",
+        "schema_type": "WebPage",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_sf01",
+                    "type": "hero",
+                    "enabled": true,
+                    "data": {
+                        "layout": "split",
+                        "eyebrow": "Hero video",
+                        "title": "A short film from",
+                        "title_accent": "the dunes.",
+                        "lead": "The hero can loop a muted video from the media library. Visitors who prefer reduced motion get the still poster and a play button.",
+                        "primary_label": "Explore pricing",
+                        "primary_url": "october://cms-page@link/page?path=pricing",
+                        "secondary_label": "Read the journal",
+                        "secondary_url": "october://cms-page@link/blog",
+                        "highlights": [],
+                        "media": "video",
+                        "image": "",
+                        "image_alt": "",
+                        "video": "dusk/hero-loop.mp4",
+                        "video_poster": "dusk/dunes.jpg",
+                        "slides": []
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_sf02",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Upload an mp4 or webm to the media library, pick Video as the hero media and choose a poster image.</p>"
+                    },
+                    "settings": {
+                        "width": "narrow"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    }
+]

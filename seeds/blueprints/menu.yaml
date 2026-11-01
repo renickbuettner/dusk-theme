@@ -1,0 +1,116 @@
+# Multisite global: one menu record per site. menu_items uses repeater groups —
+# `page` is a link, `category` is a label-only disclosure and deliberately NOT a
+# link. Links use the page finder (october:// schema), resolved per site.
+uuid: duskmenu00075a1b8c2d9e3f00000007
+handle: Dusk\Menu
+type: global
+name: Menu
+multisite: all
+
+navigation:
+    parent: Dusk\Page
+    label: 'Menu'
+    icon: icon-bars
+    order: 310
+
+fields:
+    menu_mode:
+        label: 'Menu mode'
+        commentAbove: 'Normal builds the navigation automatically from the page tree. Mega menu lets you compose the structure below — entries with sub-links open as a full-width panel.'
+        type: balloon-selector
+        default: normal
+        options:
+            normal: 'Normal (page tree)'
+            mega: 'Mega menu'
+
+    menu_items:
+        label: 'Menu items'
+        commentAbove: 'Top-level navigation entries. An entry with sub-links gets a chevron and opens a mega panel; without sub-links it is a plain link.'
+        type: repeater
+        titleFrom: label
+        trigger:
+            action: show
+            field: menu_mode
+            condition: value[mega]
+        groups:
+            page:
+                name: 'Page link'
+                description: 'A single navigation link (page finder).'
+                icon: icon-file-text-o
+                fields:
+                    label:
+                        label: 'Label'
+                        comment: 'Falls back to the linked page''s title when empty.'
+                        type: text
+                    link:
+                        label: 'Link'
+                        comment: 'Pick a page, blog post or CMS page — or enter a free URL.'
+                        type: pagefinder
+                    icon:
+                        label: 'Icon'
+                        comment: 'Optional Lucide icon shown in front of the label.'
+                        type: rciconpicker
+            category:
+                name: 'Category (mega panel)'
+                description: 'A label-only entry that opens a panel of sub-links plus an optional content card.'
+                icon: icon-folder-o
+                fields:
+                    label:
+                        label: 'Label'
+                        comment: 'Categories are not links — the label opens the panel.'
+                        type: text
+                    icon:
+                        label: 'Icon'
+                        comment: 'Optional Lucide icon shown in front of the label.'
+                        type: rciconpicker
+                    children:
+                        label: 'Sub-links'
+                        commentAbove: 'The links shown inside this entry''s mega panel.'
+                        type: repeater
+                        titleFrom: label
+                        form:
+                            fields:
+                                label:
+                                    label: 'Label'
+                                    comment: 'Falls back to the linked page''s title when empty.'
+                                    type: text
+                                link:
+                                    label: 'Link'
+                                    comment: 'Pick a page, blog post or CMS page — or enter a free URL.'
+                                    type: pagefinder
+                                description:
+                                    label: 'Description'
+                                    comment: 'Short one-liner shown under the link in the panel (optional).'
+                                    type: text
+                                icon:
+                                    label: 'Icon'
+                                    comment: 'Optional Lucide icon shown in front of the label.'
+                                    type: rciconpicker
+                    content_side:
+                        label: 'Content card side'
+                        commentAbove: 'Where the content card sits on desktop — the sub-links take the other side. On mobile both stack below each other.'
+                        type: balloon-selector
+                        default: right
+                        options:
+                            right: 'Right'
+                            left: 'Left'
+                    content_image:
+                        label: 'Image'
+                        type: mediafinder
+                        mode: image
+                        maxItems: 1
+                        span: left
+                    content_text:
+                        label: 'Text'
+                        comment: 'Short formatted teaser shown on the content card (optional).'
+                        type: richeditor
+                        size: small
+                        span: right
+                    content_button_label:
+                        label: 'Button label'
+                        type: text
+                        span: left
+                    content_button_link:
+                        label: 'Button link'
+                        type: pagefinder
+                        span: right

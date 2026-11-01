@@ -1,0 +1,68 @@
+{# f: field map (kind, type, name, label, required, id, options, ...); without id the label wraps the control only #}
+{% set star = f.required ? ' *' : '' %}
+{% set req = f.required ? 'required' : '' %}
+{% set fid = f.id|default('') %}
+{% set desc = fid and f.comment|default('') ? 'aria-describedby="' ~ fid ~ '-comment"' : '' %}
+{% set labelFor = fid ? ' for="' ~ fid ~ '"' : '' %}
+{% set idAttr = fid ? ' id="' ~ fid ~ '"' : '' %}
+{% if f.kind == 'checkbox' %}
+    <label class="dusk-check{{ f.switch|default(false) ? ' dusk-check--switch' }}"{{ labelFor|raw }}>
+        <input type="checkbox"{{ idAttr|raw }} name="{{ f.name }}" value="1"
+               {% if f.switch|default(false) %}role="switch"{% endif %}
+               {{ req }} {{ desc|raw }}
+               {% if f.privacy|default(false) %}data-rc-privacy{% endif %}>
+        <span>{{ f.label }}{{ star }}</span>
+    </label>
+{% elseif f.kind == 'radio' %}
+    <fieldset class="grid gap-2.5" {{ desc|raw }}>
+        <legend class="dusk-label mb-2"><span>{{ f.label }}{{ star }}</span></legend>
+        {% for option in f.options %}
+            <label class="dusk-check">
+                <input type="radio" name="{{ f.name }}" value="{{ option.value }}" {{ req }}>
+                <span>{{ option.label }}</span>
+            </label>
+        {% endfor %}
+    </fieldset>
+{% elseif f.kind == 'select' %}
+    <label class="dusk-label"{{ labelFor|raw }}>
+        <span>{{ f.label }}{{ star }}</span>
+        <span class="dusk-select">
+            <select class="dusk-field"{{ idAttr|raw }} name="{{ f.name }}" {{ req }} {{ desc|raw }}>
+                {% if not f.required %}<option value=""></option>{% endif %}
+                {% for option in f.options %}
+                    <option value="{{ option.value }}">{{ option.label }}</option>
+                {% endfor %}
+            </select>
+            {{ rc_icon('chevron-down', 18) }}
+        </span>
+    </label>
+{% elseif f.kind == 'textarea' %}
+    <label class="dusk-label"{{ labelFor|raw }}>
+        <span>{{ f.label }}{{ star }}</span>
+        <textarea class="dusk-field min-h-36 resize-y"{{ idAttr|raw }} name="{{ f.name }}" rows="5"
+                  {% if f.maxlength|default('') %}maxlength="{{ f.maxlength }}"{% endif %}
+                  {{ req }} {{ desc|raw }}
+                  {% if f.placeholder|default('') %}placeholder="{{ f.placeholder }}"{% endif %}></textarea>
+    </label>
+{% elseif f.kind == 'file' %}
+    <label class="dusk-label"{{ labelFor|raw }}>
+        <span>{{ f.label }}{{ star }}</span>
+        {# The limits are the server's; repeated so the picker filters and forms.ts refuses before the upload #}
+        <input class="dusk-field dusk-file" type="file"{{ idAttr|raw }} name="{{ f.name }}{{ f.multiple ? '[]' }}"
+               {% if f.accept %}accept="{{ f.accept }}"{% endif %}
+               {% if f.max_files %}data-rc-max-files="{{ f.max_files }}"{% endif %}
+               {% if f.max_kb %}data-rc-max-kb="{{ f.max_kb }}"{% endif %}
+               {{ req }} {{ desc|raw }} {{ f.multiple ? 'multiple' }}>
+    </label>
+{% else %}
+    <label class="dusk-label"{{ labelFor|raw }}>
+        <span>{{ f.label }}{{ star }}</span>
+        <input class="dusk-field" type="{{ f.type }}"{{ idAttr|raw }} name="{{ f.name }}"
+               {% if f.maxlength|default('') %}maxlength="{{ f.maxlength }}"{% endif %}
+               {% if f.step|default('') %}step="{{ f.step }}"{% endif %}
+               {{ req }} {{ desc|raw }}
+               {% if f.placeholder|default('') %}placeholder="{{ f.placeholder }}"{% endif %}
+               {% if f.autocomplete|default('') %}autocomplete="{{ f.autocomplete }}"{% endif %}>
+    </label>
+{% endif %}
+{% if fid and f.comment|default('') %}<p class="rc-form-comment mb-0 text-sm text-muted" id="{{ fid }}-comment">{{ f.comment }}</p>{% endif %}

@@ -1,0 +1,27 @@
+{% set embed = data.source|default('')|rc_embed %}
+{% set autoplay = data.autoplay|default('no') == 'yes' %}
+{# Posters are often camera-size originals; the resizer scales up, so only larger ones are resized #}
+{% set poster = data.poster|default('') %}
+{% set posterDims = poster ? rc_image_size(poster) : null %}
+{% set posterWidth = posterDims and posterDims[0] > 1280 ? 1280 : (posterDims ? posterDims[0] : null) %}
+{% set posterSrc = poster ? (posterDims and posterDims[0] > 1280 ? poster|rc_resize(1280, null, {mode: 'auto'}) : poster|media) : '' %}
+<div {{ attributes|raw }}>
+    {% if embed %}
+        {# Click-to-load facade: only a local poster renders here; youtube.ts creates the provider iframe after a click #}
+        {% set provider = 'youtube-nocookie.com' in embed ? 'youtube' : 'vimeo' %}
+        {% set videoId = embed|split('/')|last %}
+        {% set thumb = posterSrc ?: '/renick-content/thumb/' ~ provider ~ '/' ~ videoId %}
+        <div class="rc-video-facade" data-rc-embed="{{ embed }}"{% if data.title|default('') %} data-rc-title="{{ data.title }}"{% endif %}>
+            <img src="{{ thumb }}" alt="{{ data.title|default(rc_t('block.front.video_alt', {}, locale)) }}" loading="lazy" fetchpriority="low"{% if posterSrc and posterWidth %} width="{{ posterWidth }}" height="{{ (posterDims[1] * posterWidth / posterDims[0])|round }}"{% endif %}>
+            <button type="button" class="rc-video-play" aria-label="{{ rc_t('block.front.video_play', {}, locale) }}"></button>
+            {% if data.consent_note|default('') %}<p class="rc-video-consent-note">{{ data.consent_note }}</p>{% endif %}
+        </div>
+    {% elseif data.source %}
+        {% set showControls = data.controls|default('') != 'no' %}
+        {% set isMuted = autoplay or data.muted|default('') == 'yes' %}
+        {% set isLoop = data.loop|default('') == 'yes' %}
+        {% set isPreload = data.preload|default('') == 'yes' %}
+        <video src="{{ data.source|media }}"{% if showControls %} controls{% endif %}{% if autoplay %} autoplay playsinline{% endif %}{% if isMuted %} muted{% endif %}{% if isLoop %} loop{% endif %}{% if isPreload %} preload="auto"{% endif %}
+               {% if posterSrc %}poster="{{ posterSrc }}"{% endif %}{% if data.title|default('') %} aria-label="{{ data.title }}"{% endif %}></video>
+    {% endif %}
+</div>

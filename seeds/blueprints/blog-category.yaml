@@ -1,0 +1,24 @@
+uuid: duskblogcat00024a1b8c2d9e3f00000002
+handle: Dusk\BlogCategory
+type: structure
+name: Category
+drafts: false
+multisite: all
+
+navigation:
+    parent: Dusk\BlogPost
+    label: 'Categories'
+    icon: icon-folder-open
+    order: 200
+
+fields:
+    title:
+        label: 'Name'
+        type: text
+        required: true
+
+    description:
+        label: 'Description'
+        type: text
+        span: full
+        column: false

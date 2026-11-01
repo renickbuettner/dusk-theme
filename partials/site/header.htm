@@ -1,0 +1,66 @@
+{% set duskBrand = this.theme.brand_name|default('Dusk') %}
+{% set duskShowCta = duskSettings.show_header_cta ?? true %}
+{% set _navLink = 'relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.96875rem] font-medium text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:bg-ink/5' %}
+{# Blur lives on ::before: backdrop-filter on the header would contain the fixed drawer and widen the page once scrolled. Without JS the header stays opaque. #}
+<header class="sticky top-0 z-40 border-b border-transparent transition-[border-color] duration-300 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-bg/85 before:opacity-0 before:backdrop-blur-md before:transition-opacity before:duration-300 before:content-[''] data-[scrolled]:border-line data-[scrolled]:before:opacity-100 nojs:border-line nojs:before:opacity-100" data-dusk-header>
+    <div class="dusk-container flex h-20 items-center justify-between gap-6 nojs:h-auto nojs:flex-wrap nojs:py-3">
+        {% partial 'site/brand' linkClass='flex shrink-0' textClass='text-[1.6rem] leading-none' %}
+
+        <div class="fixed inset-0 z-40 bg-ink/30 opacity-0 data-[open]:opacity-100 transition-opacity duration-300 lg:hidden" data-dusk-nav-backdrop hidden></div>
+
+        <nav id="dusk-nav-menu" class="max-lg:nojs:static max-lg:nojs:w-full max-lg:nojs:translate-x-0 max-lg:nojs:overflow-visible max-lg:nojs:bg-transparent max-lg:nojs:p-0 max-lg:nojs:gap-3 fixed inset-y-0 right-0 z-50 flex w-[min(24rem,88vw)] translate-x-full data-[open]:translate-x-0 flex-col gap-6 overflow-y-auto bg-surface p-6 data-[open]:shadow-lift transition-transform duration-300 ease-[var(--ease-calm)] lg:static lg:z-auto lg:w-auto lg:flex-1 lg:translate-none lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none" aria-label="Primary">
+            <div class="flex items-center justify-between lg:hidden max-lg:nojs:hidden">
+                <span class="font-display text-xl font-semibold">{{ duskBrand }}</span>
+                <button class="inline-flex size-11 items-center justify-center rounded-full hover:bg-ink/5" type="button" data-dusk-nav-close aria-label="Close menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+
+            {# duskMegaItems (Dusk\Menu in mega mode) replaces the page-tree nav, Blog link included. #}
+            <ul class="flex flex-col gap-1 max-lg:nojs:flex-row max-lg:nojs:flex-wrap lg:mx-auto lg:flex-row lg:items-center lg:gap-0.5">
+                {% if duskMegaItems|default([])|length %}
+                    {% for item in duskMegaItems %}
+                        {% if item.children|length %}
+                            {# W3C APG disclosure: the category is a button, never a link. #}
+                            {% set _panelId = 'dusk-mega-' ~ loop.index %}
+                            <li class="lg:static nojs:lg:flex nojs:lg:items-center nojs:lg:gap-1" data-dusk-mega>
+                                <span class="hidden px-3.5 py-2 text-sm font-semibold text-muted nojs:block">{{ item.label }}</span>
+                                <button class="{{ _navLink }} w-full justify-between lg:w-auto nojs:hidden" type="button" data-dusk-mega-toggle aria-controls="{{ _panelId }}" aria-expanded="false">
+                                    <span class="inline-flex items-center gap-1.5">
+                                        {% if item.icon %}{{ rc_icon(item.icon, 16, 'opacity-70')|raw }}{% endif %}
+                                        {{ item.label }}
+                                    </span>
+                                    <svg class="size-3.5 transition-transform duration-200 [[aria-expanded=true]>&]:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                                </button>
+                                {% partial 'site/mega-panel' item=item panelId=_panelId %}
+                            </li>
+                        {% else %}
+                            {% set _active = item.url|trim('/') == duskCurrentUrl|default('')|trim('/') %}
+                            <li><a class="{{ _navLink }}" href="{{ item.url|rc_url }}"{{ _active ? ' aria-current="page"' }}>{% if item.icon %}{{ rc_icon(item.icon, 16, 'opacity-70')|raw }}{% endif %}{{ item.label }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    {% for navPage in duskNavPages|default([]) %}
+                        <li><a class="{{ _navLink }}" href="{{ 'page'|page({ path: navPage.fullslug }) }}"{{ this.param.path == navPage.fullslug ? ' aria-current="page"' }}>{{ navPage.title }}</a></li>
+                    {% endfor %}
+                    {# Blog is a Tailor listing, not part of the Dusk\Page tree. #}
+                    <li><a class="{{ _navLink }}" href="{{ 'blog'|page }}"{{ this.page.id starts with 'blog' ? ' aria-current="page"' }}>Blog</a></li>
+                {% endif %}
+            </ul>
+
+            <div class="mt-auto flex flex-col gap-3 border-t border-line pt-6 max-lg:nojs:mt-0 max-lg:nojs:flex-row max-lg:nojs:flex-wrap max-lg:nojs:border-0 max-lg:nojs:pt-0 lg:mt-0 lg:flex-row lg:items-center lg:border-0 lg:pt-0">
+                {% partial 'site/mode-toggle' %}
+                {% if duskShowCta %}
+                    <a class="dusk-btn dusk-btn-primary" href="{{ duskSettings.header_cta_url|default('page'|page({ path: 'contact' }))|rc_url }}">
+                        {{ duskSettings.header_cta_label|default('Book a visit') }}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <button class="inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-ink/5 lg:hidden nojs:hidden" type="button" data-dusk-nav-toggle aria-expanded="false" aria-controls="dusk-nav-menu" aria-label="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+    </div>
+</header>

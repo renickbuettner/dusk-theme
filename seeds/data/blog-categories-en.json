@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "title": "Guides",
+        "slug": "guides",
+        "is_enabled": 1,
+        "description": "Hands-on walkthroughs for editors and developers."
+    },
+    {
+        "id": 2,
+        "title": "Product",
+        "slug": "product",
+        "is_enabled": 1,
+        "description": "Release notes and the thinking behind them."
+    },
+    {
+        "id": 3,
+        "title": "Design",
+        "slug": "design",
+        "is_enabled": 1,
+        "description": "Color, type, photography and the space between."
+    }
+]

@@ -1,0 +1,1958 @@
+[
+    {
+        "id": 1,
+        "title": "Five habits of calm content teams",
+        "slug": "five-habits-of-calm-content-teams",
+        "is_enabled": 1,
+        "published_at": "2026-07-02 09:00:00",
+        "excerpt": "Calm sites come from calm routines. Five small habits that keep a block-built site tidy long after launch day.",
+        "cover": "dusk/forest.jpg",
+        "meta_title": "Five habits of calm content teams",
+        "meta_description": "Five small editorial habits that keep a block-built October CMS site calm and tidy long after launch.",
+        "category": 1,
+        "tags": [
+            1,
+            4
+        ],
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_p101",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Most messy websites were tidy once. They drift, one rushed update at a time, until nobody remembers why a page looks the way it does. The teams with calm sites are not more talented. They simply share a few habits.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p102",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "1. Give every section one job",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p103",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Introduce, explain, prove or invite. When a section tries to do two of these, split it. Blocks make that cheap: drag a heading and two paragraphs into a new section and you are done.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p104",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "2. Write the lead before the page",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p105",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>A two-sentence lead paragraph is the cheapest design tool there is. If you cannot write it, the page is not ready yet.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p106",
+                    "type": "info-banner",
+                    "enabled": true,
+                    "data": {
+                        "level": "success",
+                        "title": "Small wins add up",
+                        "text": "Teams that review one old page a week rarely need a relaunch. Put it in the calendar like any other meeting.",
+                        "animated": "yes"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p107",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "3. Prefer one strong photo",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p108",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Three average images compete with each other. One good one, cropped with intent, carries the whole section.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p109",
+                    "type": "image",
+                    "enabled": true,
+                    "data": {
+                        "image": "dusk/forest.jpg",
+                        "alt": "A sunlit forest path lined with ferns",
+                        "caption": "One image, one idea: a path that invites you further in.",
+                        "aspect": "21x9",
+                        "fit": "cover",
+                        "focus": ""
+                    },
+                    "settings": {
+                        "spacing_top": "sm",
+                        "spacing_bottom": "sm"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p110",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "4. Reuse instead of copying",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p111",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Shared blocks keep the footer note, the opening hours and the newsletter sign-up in one place. Change them once and every page follows.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p112",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "5. Retire pages on purpose",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p113",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Visibility windows let a seasonal page disappear on its own. Nobody has to remember to take it down in January.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p114",
+                    "type": "quote",
+                    "enabled": true,
+                    "data": {
+                        "variant": "bordered",
+                        "text": "A calm website is not one with less content. It is one where every block knows why it is there.",
+                        "author": "Maya Lindqvist",
+                        "role": "Content design, Dusk"
+                    },
+                    "settings": {
+                        "spacing_top": "md",
+                        "spacing_bottom": "md"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p115",
+                    "type": "accordion",
+                    "enabled": true,
+                    "data": {
+                        "variant": "",
+                        "first_expanded": ""
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_p116",
+                            "type": "accordion-item",
+                            "enabled": true,
+                            "data": {
+                                "title": "How long does a weekly page review take?",
+                                "title_icon": "",
+                                "heading_level": "h3"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_p117",
+                                    "type": "richtext",
+                                    "enabled": true,
+                                    "data": {
+                                        "html": "<p>About fifteen minutes. Read the page on a phone, fix one thing and note the next.</p>"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "id": "b_p118",
+                            "type": "accordion-item",
+                            "enabled": true,
+                            "data": {
+                                "title": "Who should own the habits?",
+                                "title_icon": "",
+                                "heading_level": "h3"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_p119",
+                                    "type": "richtext",
+                                    "enabled": true,
+                                    "data": {
+                                        "html": "<p>One editor per section of the site. Shared ownership usually means no ownership.</p>"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "b_p120",
+                    "type": "cta",
+                    "enabled": true,
+                    "data": {
+                        "variant": "panel",
+                        "title": "Want a second pair of eyes?",
+                        "text": "Book a thirty-minute walkthrough and we will review one of your pages together.",
+                        "image": "",
+                        "footnote": "",
+                        "button_label": "Book a walkthrough",
+                        "button_url": "october://cms-page@link/page?path=appointment",
+                        "button_style": "primary",
+                        "second_label": "",
+                        "second_url": ""
+                    },
+                    "settings": {
+                        "spacing_top": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    },
+    {
+        "id": 2,
+        "title": "Build a landing page in twenty minutes",
+        "slug": "build-a-landing-page-in-twenty-minutes",
+        "is_enabled": 1,
+        "published_at": "2026-07-21 09:00:00",
+        "excerpt": "A timed walkthrough: hero, features, proof and a call to action, composed from blocks without leaving the editor.",
+        "cover": "dusk/studio.jpg",
+        "meta_title": "Build a landing page in twenty minutes",
+        "meta_description": "A timed walkthrough of building a landing page from blocks in the Renick.Content editor for October CMS.",
+        "category": 1,
+        "tags": [
+            1,
+            2,
+            4
+        ],
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_p201",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>We set a timer and built a landing page for a fictional pottery workshop. Here is what happened, minute by minute.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p202",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "Minutes 0 to 5: the hero",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p203",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Drop a hero block, choose the split layout and pick a landscape photo. Write a title that finishes the sentence “Come and…” and add a single primary button.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p204",
+                    "type": "image",
+                    "enabled": true,
+                    "data": {
+                        "image": "dusk/studio.jpg",
+                        "alt": "A sunlit desk with a laptop and notebooks",
+                        "caption": "The editor and the live preview, side by side.",
+                        "aspect": "16x9",
+                        "fit": "cover",
+                        "focus": ""
+                    },
+                    "settings": {
+                        "spacing_top": "sm",
+                        "spacing_bottom": "sm"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p205",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "Minutes 5 to 12: the features",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p206",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>A features block with four items covers the essentials. Keep each text under fifteen words; the icons do the rest.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p207",
+                    "type": "grid",
+                    "enabled": true,
+                    "data": {
+                        "equal_height": "yes",
+                        "centering": ""
+                    },
+                    "settings": {
+                        "spacing_top": "sm"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_p208",
+                            "type": "column",
+                            "enabled": true,
+                            "data": {
+                                "width": "6"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_p209",
+                                    "type": "heading",
+                                    "enabled": true,
+                                    "data": {
+                                        "text": "What worked",
+                                        "level": "h3"
+                                    },
+                                    "settings": {
+                                        "spacing_bottom": "xs"
+                                    },
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "id": "b_p210",
+                                    "type": "richtext",
+                                    "enabled": true,
+                                    "data": {
+                                        "html": "<ul><li>Starting from the photo, not the copy.</li><li>Previewing on a phone after every block.</li></ul>"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "id": "b_p211",
+                            "type": "column",
+                            "enabled": true,
+                            "data": {
+                                "width": "6"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_p212",
+                                    "type": "heading",
+                                    "enabled": true,
+                                    "data": {
+                                        "text": "What we would skip",
+                                        "level": "h3"
+                                    },
+                                    "settings": {
+                                        "spacing_bottom": "xs"
+                                    },
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "id": "b_p213",
+                                    "type": "richtext",
+                                    "enabled": true,
+                                    "data": {
+                                        "html": "<ul><li>A second call to action halfway down.</li><li>Fiddling with spacing; the presets were right.</li></ul>"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "b_p214",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "Minutes 12 to 20: proof and invitation",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p215",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>A testimonial with a portrait, a short gallery of the workshop and a calm call to action close the page. We published at 19:40.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p216",
+                    "type": "gallery",
+                    "enabled": true,
+                    "data": {
+                        "images": [
+                            {
+                                "image": "dusk/hands.jpg",
+                                "alt": "Hands shaping clay on a wheel",
+                                "caption": ""
+                            },
+                            {
+                                "image": "dusk/product.jpg",
+                                "alt": "A sand-colored bottle on a stone plinth",
+                                "caption": ""
+                            },
+                            {
+                                "image": "dusk/sage.jpg",
+                                "alt": "Sage leaves in warm light",
+                                "caption": ""
+                            }
+                        ],
+                        "captions": "hide",
+                        "variant": "simple",
+                        "cols_mobile": "12",
+                        "cols_tablet": "4",
+                        "cols_desktop": "4",
+                        "thumb_width": "420",
+                        "thumb_height": "300"
+                    },
+                    "settings": {
+                        "spacing_top": "sm",
+                        "spacing_bottom": "sm"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p217",
+                    "type": "info-banner",
+                    "enabled": true,
+                    "data": {
+                        "level": "secondary",
+                        "title": "Try it yourself",
+                        "text": "Every block on this page is in the free plan. Set a timer and see how far you get.",
+                        "animated": "yes"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p218",
+                    "type": "cta",
+                    "enabled": true,
+                    "data": {
+                        "variant": "minimal",
+                        "title": "Your turn",
+                        "text": "Every plan includes every block.",
+                        "image": "",
+                        "footnote": "",
+                        "button_label": "See pricing",
+                        "button_url": "october://cms-page@link/page?path=pricing",
+                        "button_style": "outline-primary",
+                        "second_label": "",
+                        "second_url": ""
+                    },
+                    "settings": {
+                        "spacing_top": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    },
+    {
+        "id": 3,
+        "title": "Write your first custom block",
+        "slug": "write-your-first-custom-block",
+        "is_enabled": 1,
+        "published_at": "2026-08-06 09:00:00",
+        "excerpt": "A block is a small contract: a YAML schema and a Twig partial. Here is a complete one in under twenty lines.",
+        "cover": "dusk/sage.jpg",
+        "meta_title": "Write your first custom block",
+        "meta_description": "Create a custom content block for the Renick.Content editor with one YAML schema and one Twig partial.",
+        "category": 1,
+        "tags": [
+            1,
+            2,
+            6
+        ],
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_p301",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>The built-in blocks cover most pages, but every site has one shape of its own. A theme can ship that shape as a block, right next to its templates.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p302",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "The schema",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p303",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Create <code>content-blocks/quote-card/quote-card.yaml</code> in your theme. The fields become the inspector form in the editor.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p304",
+                    "type": "code",
+                    "enabled": true,
+                    "data": {
+                        "code": "handle: quote-card\nname: Quote card\nicon: icon-quote-right\ngroup: Dusk\nfields:\n    text:\n        label: Quote\n        type: textarea\n    author:\n        label: Author\n        type: text",
+                        "mode": "display",
+                        "language": "plain",
+                        "caption": "content-blocks/quote-card/quote-card.yaml"
+                    },
+                    "settings": {
+                        "spacing_top": "sm",
+                        "spacing_bottom": "sm"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p305",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "The template",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p306",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Next to it, <code>quote-card.htm</code> renders the block. Print the renderer attributes on the root element so spacing, width and anchors keep working.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p307",
+                    "type": "code",
+                    "enabled": true,
+                    "data": {
+                        "code": "<figure {{ attributes|raw }}>\n    <blockquote class=\"font-display text-2xl\">\n        {{ data.text }}\n    </blockquote>\n    {% if data.author %}\n        <figcaption class=\"mt-3 text-muted\">\n            {{ data.author }}\n        </figcaption>\n    {% endif %}\n</figure>",
+                        "mode": "display",
+                        "language": "twig",
+                        "caption": "content-blocks/quote-card/quote-card.htm"
+                    },
+                    "settings": {
+                        "spacing_top": "sm",
+                        "spacing_bottom": "sm"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p308",
+                    "type": "info-banner",
+                    "enabled": true,
+                    "data": {
+                        "level": "warning",
+                        "title": "Keep class names literal",
+                        "text": "Tailwind only compiles classes it can find in your files. Never build a class name by joining strings in Twig.",
+                        "animated": "yes"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p309",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "Ship it",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p310",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Reload the editor and the block appears in the picker under your theme’s group. There is no registration step and nothing to compile on the server.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p311",
+                    "type": "spacer",
+                    "enabled": true,
+                    "data": {
+                        "height": "sm"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p312",
+                    "type": "download",
+                    "enabled": true,
+                    "data": {
+                        "files": [
+                            {
+                                "file": "dusk/field-guide.pdf",
+                                "label": "Editor field guide (PDF)"
+                            }
+                        ]
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p313",
+                    "type": "cta",
+                    "enabled": true,
+                    "data": {
+                        "variant": "panel",
+                        "title": "Stuck on a field type?",
+                        "text": "Tell us what you are building and we will point you to the right one.",
+                        "image": "",
+                        "footnote": "",
+                        "button_label": "Ask the team",
+                        "button_url": "october://cms-page@link/page?path=contact",
+                        "button_style": "primary",
+                        "second_label": "",
+                        "second_url": ""
+                    },
+                    "settings": {
+                        "spacing_top": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    },
+    {
+        "id": 4,
+        "title": "Designing with sand and sage",
+        "slug": "designing-with-sand-and-sage",
+        "is_enabled": 1,
+        "published_at": "2026-08-25 09:00:00",
+        "excerpt": "How Dusk got its palette: warm linen surfaces, a sage primary and a deep moss ink that keeps contrast honest.",
+        "cover": "dusk/dunes.jpg",
+        "meta_title": "Designing with sand and sage",
+        "meta_description": "The story behind the Dusk palette: linen surfaces, a sage primary and moss ink, built from design tokens with automatic dark mode.",
+        "category": 3,
+        "tags": [
+            3
+        ],
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_p401",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Dusk began with a single photo: the dunes near Comporta at the end of a summer day. We picked three colors from it and promised ourselves not to add a fourth.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p402",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "Three colors, many tones",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p403",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Linen for surfaces, sage for anything you can click, moss for text. Every other shade is a mix of these, generated from design tokens so dark mode follows automatically.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p404",
+                    "type": "data-table",
+                    "enabled": true,
+                    "data": {
+                        "caption": "The three base tokens and where they appear.",
+                        "header": "Token | Role | Used for",
+                        "rows": [
+                            {
+                                "cells": "Linen | Surface | Page background, cards, panels"
+                            },
+                            {
+                                "cells": "Sage | Primary | Buttons, links, icons, focus rings"
+                            },
+                            {
+                                "cells": "Moss | Ink | Headings and body text"
+                            }
+                        ],
+                        "striped": "yes",
+                        "first_col_header": "yes"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p405",
+                    "type": "quote",
+                    "enabled": true,
+                    "data": {
+                        "variant": "bordered",
+                        "text": "Restraint is a palette too. Every color you leave out makes the remaining ones louder.",
+                        "author": "Jonas Weber",
+                        "role": "Engineering, Dusk"
+                    },
+                    "settings": {
+                        "spacing_top": "md",
+                        "spacing_bottom": "md"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p406",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "Light that feels warm",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p407",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>We chose photography with low, golden light and plenty of negative space. The images sit behind text without fighting it.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p408",
+                    "type": "gallery",
+                    "enabled": true,
+                    "data": {
+                        "images": [
+                            {
+                                "image": "dusk/meadow.jpg",
+                                "alt": "Meadow",
+                                "caption": "A wildflower meadow in morning light"
+                            },
+                            {
+                                "image": "dusk/sage.jpg",
+                                "alt": "Sage",
+                                "caption": "Sage leaves in warm light"
+                            },
+                            {
+                                "image": "dusk/stillife.jpg",
+                                "alt": "Still life",
+                                "caption": "An olive branch on linen"
+                            },
+                            {
+                                "image": "dusk/forest.jpg",
+                                "alt": "Forest",
+                                "caption": "A sunlit forest path lined with ferns"
+                            }
+                        ],
+                        "captions": "show",
+                        "variant": "labels",
+                        "cols_mobile": "12",
+                        "cols_tablet": "6",
+                        "cols_desktop": "6",
+                        "thumb_width": "420",
+                        "thumb_height": "420"
+                    },
+                    "settings": {
+                        "spacing_top": "sm",
+                        "spacing_bottom": "sm"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p409",
+                    "type": "info-banner",
+                    "enabled": true,
+                    "data": {
+                        "level": "secondary",
+                        "title": "Make it yours",
+                        "text": "Change the primary color in the theme customizer and every tint, hover and focus ring follows.",
+                        "animated": "yes"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p410",
+                    "type": "cta",
+                    "enabled": true,
+                    "data": {
+                        "variant": "bookmark",
+                        "title": "See the palette at work",
+                        "text": "The home page uses every token in both light and dark mode.",
+                        "image": "dusk/dunes.jpg",
+                        "footnote": "",
+                        "button_label": "Open the home page",
+                        "button_url": "october://cms-page@link/index",
+                        "button_style": "primary",
+                        "second_label": "",
+                        "second_url": ""
+                    },
+                    "settings": {
+                        "spacing_top": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    },
+    {
+        "id": 5,
+        "title": "What is new in the editor this fall",
+        "slug": "what-is-new-in-the-editor-this-fall",
+        "is_enabled": 1,
+        "published_at": "2026-09-15 09:00:00",
+        "excerpt": "Faster previews, keyboard navigation in the block tree and a calmer inspector. Here is what changed and why.",
+        "cover": "dusk/meadow.jpg",
+        "meta_title": "What is new in the editor this fall",
+        "meta_description": "Release notes for the Renick.Content block editor: faster previews, keyboard navigation in the block tree and a calmer inspector.",
+        "category": 2,
+        "tags": [
+            1,
+            5
+        ],
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_p501",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>This release is about feel. Nothing flashy, just an editor that responds faster and asks less of you.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p502",
+                    "type": "grid",
+                    "enabled": true,
+                    "data": {
+                        "equal_height": "",
+                        "centering": ""
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_p503",
+                            "type": "column",
+                            "enabled": true,
+                            "data": {
+                                "width": "6"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_p504",
+                                    "type": "heading",
+                                    "enabled": true,
+                                    "data": {
+                                        "text": "For editors",
+                                        "level": "h3"
+                                    },
+                                    "settings": {
+                                        "spacing_bottom": "xs"
+                                    },
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "id": "b_p505",
+                                    "type": "richtext",
+                                    "enabled": true,
+                                    "data": {
+                                        "html": "<p>Arrow keys move through the block tree, Enter opens the inspector and Escape closes it. Previews refresh in half the time.</p>"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "id": "b_p506",
+                            "type": "column",
+                            "enabled": true,
+                            "data": {
+                                "width": "6"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_p507",
+                                    "type": "heading",
+                                    "enabled": true,
+                                    "data": {
+                                        "text": "For developers",
+                                        "level": "h3"
+                                    },
+                                    "settings": {
+                                        "spacing_bottom": "xs"
+                                    },
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "id": "b_p508",
+                                    "type": "richtext",
+                                    "enabled": true,
+                                    "data": {
+                                        "html": "<p>Theme blocks reload without a cache clear, and the renderer only loads the scripts the blocks on a page actually use.</p>"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "b_p509",
+                    "type": "image",
+                    "enabled": true,
+                    "data": {
+                        "image": "dusk/meadow.jpg",
+                        "alt": "A wildflower meadow in morning light",
+                        "caption": "Lighter pages, faster previews.",
+                        "aspect": "16x9",
+                        "fit": "cover",
+                        "focus": ""
+                    },
+                    "settings": {
+                        "spacing_top": "sm",
+                        "spacing_bottom": "sm"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p510",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "See it in action",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p511",
+                    "type": "video",
+                    "enabled": true,
+                    "data": {
+                        "source": "https://vimeo.com/76979871",
+                        "title": "Editor release tour",
+                        "poster": "",
+                        "consent_note": "",
+                        "autoplay": "no",
+                        "controls": "",
+                        "muted": "",
+                        "loop": "",
+                        "preload": ""
+                    },
+                    "settings": {
+                        "spacing_top": "sm"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p512",
+                    "type": "info-banner",
+                    "enabled": true,
+                    "data": {
+                        "level": "warning",
+                        "title": "Upgrading from an older release?",
+                        "text": "Run the plugin migrations before you switch themes. Older documents are normalized on first save.",
+                        "animated": "yes"
+                    },
+                    "settings": {
+                        "spacing_top": "md"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p513",
+                    "type": "cta",
+                    "enabled": true,
+                    "data": {
+                        "variant": "hero",
+                        "title": "Upgrade in minutes",
+                        "text": "Update the plugin and your content comes along untouched.",
+                        "image": "dusk/meadow.jpg",
+                        "footnote": "",
+                        "button_label": "Read the journal",
+                        "button_url": "october://cms-page@link/blog",
+                        "button_style": "light",
+                        "second_label": "",
+                        "second_url": ""
+                    },
+                    "settings": {
+                        "spacing_top": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    },
+    {
+        "id": 6,
+        "title": "Choosing images that breathe",
+        "slug": "choosing-images-that-breathe",
+        "is_enabled": 1,
+        "published_at": "2026-09-30 09:00:00",
+        "excerpt": "Negative space, warm light and the right crop. A short guide to photography for calm layouts.",
+        "cover": "dusk/stillife.jpg",
+        "meta_title": "Choosing images that breathe",
+        "meta_description": "A short guide to choosing and cropping photography for calm, block-built layouts in October CMS.",
+        "category": 3,
+        "tags": [
+            3,
+            5
+        ],
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_p601",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>An image that breathes leaves room for the text around it. It has a clear subject, quiet edges and light that matches the page.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p602",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "Crop for the block",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p603",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>The image block can crop to square, 4:3, 16:9 or a wide 21:9 band. Pick the ratio first and the photo second.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p604",
+                    "type": "grid",
+                    "enabled": true,
+                    "data": {
+                        "equal_height": "",
+                        "centering": ""
+                    },
+                    "settings": {
+                        "spacing_top": "sm"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_p605",
+                            "type": "column",
+                            "enabled": true,
+                            "data": {
+                                "width": "6"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_p606",
+                                    "type": "image",
+                                    "enabled": true,
+                                    "data": {
+                                        "image": "dusk/product.jpg",
+                                        "alt": "A sand-colored bottle on a stone plinth",
+                                        "caption": "Square: products and portraits.",
+                                        "aspect": "1x1",
+                                        "fit": "cover",
+                                        "focus": ""
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "id": "b_p607",
+                            "type": "column",
+                            "enabled": true,
+                            "data": {
+                                "width": "6"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_p608",
+                                    "type": "image",
+                                    "enabled": true,
+                                    "data": {
+                                        "image": "dusk/room.jpg",
+                                        "alt": "A linen armchair beside a floor lamp",
+                                        "caption": "Portrait photos crop well to 4:3 when the subject sits low.",
+                                        "aspect": "4x3",
+                                        "fit": "cover",
+                                        "focus": ""
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "b_p609",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "Mind the weight",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p610",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>The editor resizes every image for the screen it lands on, but a 12-megapixel original still slows down your media library. Export at around 2000 pixels on the long edge.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p611",
+                    "type": "info-banner",
+                    "enabled": true,
+                    "data": {
+                        "level": "danger",
+                        "title": "Never skip alt text on meaningful images",
+                        "text": "Describe what the image adds to the page. Leave it empty only when the image is pure decoration.",
+                        "animated": "yes"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p612",
+                    "type": "accordion",
+                    "enabled": true,
+                    "data": {
+                        "variant": "",
+                        "first_expanded": ""
+                    },
+                    "settings": {
+                        "spacing_top": "md"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": [
+                        {
+                            "id": "b_p613",
+                            "type": "accordion-item",
+                            "enabled": true,
+                            "data": {
+                                "title": "Which format should I upload?",
+                                "title_icon": "",
+                                "heading_level": "h3"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_p614",
+                                    "type": "richtext",
+                                    "enabled": true,
+                                    "data": {
+                                        "html": "<p>JPEG for photos, SVG for logos and icons, PNG only when you need transparency.</p>"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "id": "b_p615",
+                            "type": "accordion-item",
+                            "enabled": true,
+                            "data": {
+                                "title": "Can I set a focus point?",
+                                "title_icon": "",
+                                "heading_level": "h3"
+                            },
+                            "settings": {},
+                            "visibility": {
+                                "from": null,
+                                "until": null,
+                                "sites": null
+                            },
+                            "children": [
+                                {
+                                    "id": "b_p616",
+                                    "type": "richtext",
+                                    "enabled": true,
+                                    "data": {
+                                        "html": "<p>Yes. The image and card blocks let you anchor the crop to any edge or corner.</p>"
+                                    },
+                                    "settings": {},
+                                    "visibility": {
+                                        "from": null,
+                                        "until": null,
+                                        "sites": null
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "id": 7,
+        "title": "Schedule blocks with visibility windows",
+        "slug": "schedule-blocks-with-visibility-windows",
+        "is_enabled": 1,
+        "published_at": "2026-10-08 09:00:00",
+        "excerpt": "Let a seasonal banner appear and disappear on its own. Visibility windows work on every block, down to a single paragraph.",
+        "cover": "dusk/hands.jpg",
+        "meta_title": "Schedule blocks with visibility windows",
+        "meta_description": "Schedule any content block in the Renick.Content editor with visibility windows, so seasonal content appears and disappears on its own.",
+        "category": 2,
+        "tags": [
+            1,
+            4,
+            6
+        ],
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_p701",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Every block has a visibility tab with two dates: from and until. Outside that window the block simply is not rendered, and the page cache knows when to refresh.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p702",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "A seasonal call to action",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p703",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>Put a call to action at the top of the shop page, set it to show from the end of November until early December, and forget about it. It arrives on time and leaves on time.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p704",
+                    "type": "code",
+                    "enabled": true,
+                    "data": {
+                        "code": "{\n    \"type\": \"cta\",\n    \"visibility\": {\n        \"from\": \"2026-11-27 00:00:00\",\n        \"until\": \"2026-12-02 23:59:59\"\n    }\n}",
+                        "mode": "display",
+                        "language": "js",
+                        "caption": "The stored block, simplified"
+                    },
+                    "settings": {
+                        "spacing_top": "sm",
+                        "spacing_bottom": "sm"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p705",
+                    "type": "info-banner",
+                    "enabled": true,
+                    "data": {
+                        "level": "secondary",
+                        "title": "Time zones",
+                        "text": "Dates are read in the site’s time zone, so a midnight launch means midnight for your visitors.",
+                        "animated": "yes"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p706",
+                    "type": "quote",
+                    "enabled": true,
+                    "data": {
+                        "variant": "bordered",
+                        "text": "We stopped setting reminders to take banners down. The page does it for us.",
+                        "author": "Maya Lindqvist",
+                        "role": "Head of Content, Linnea Ceramics"
+                    },
+                    "settings": {
+                        "spacing_top": "md",
+                        "spacing_bottom": "md"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_p707",
+                    "type": "cta",
+                    "enabled": true,
+                    "data": {
+                        "variant": "panel",
+                        "title": "Plan your next launch",
+                        "text": "Scheduled visibility is part of the Grow and Studio plans.",
+                        "image": "",
+                        "footnote": "",
+                        "button_label": "Compare plans",
+                        "button_url": "october://cms-page@link/page?path=pricing",
+                        "button_style": "primary",
+                        "second_label": "",
+                        "second_url": ""
+                    },
+                    "settings": {
+                        "spacing_top": "lg"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    }
+]

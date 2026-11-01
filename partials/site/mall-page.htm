@@ -1,0 +1,4 @@
+<div class="{{ narrow|default(false) ? 'dusk-container-narrow' : 'dusk-container' }} py-10 sm:py-14 mall-page mall-page--{{ page }}">
+    <h1 class="mb-8">{{ this.page.title }}</h1>
+    {{ body|raw }}
+</div>

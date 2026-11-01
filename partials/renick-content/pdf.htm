@@ -1,0 +1,37 @@
+{% set path = (data.file|default(''))|trim %}
+{% if path %}
+    {% set url = path|media %}
+    {% set filename = path|split('/')|last %}
+    {% set ext = filename|split('.')|last|lower %}
+    {% set isPdf = ext == 'pdf' %}
+    {% set title = data.title|default(filename) %}
+    <div {{ attributes|raw }}>
+        {# pdf.ts swaps the fallback for its toolbar + canvas; without JS the card stays usable #}
+        <div class="rc-pdf-viewer"{% if isPdf and not preview %} data-rc-pdf="{{ url }}" data-rc-pdf-title="{{ title }}"
+            data-rc-pdf-prev="{{ rc_t('block.front.pdf_prev', {}, locale) }}"
+            data-rc-pdf-next="{{ rc_t('block.front.pdf_next', {}, locale) }}"
+            data-rc-pdf-zoom-out="{{ rc_t('block.front.pdf_zoom_out', {}, locale) }}"
+            data-rc-pdf-zoom-in="{{ rc_t('block.front.pdf_zoom_in', {}, locale) }}"
+            data-rc-pdf-fullscreen="{{ rc_t('block.front.pdf_fullscreen', {}, locale) }}"
+            data-rc-pdf-download="{{ rc_t('block.front.pdf_download_pdf', {}, locale) }}"{% endif %}>
+            <div class="rc-pdf-fallback{% if not isPdf %} rc-pdf-fallback--unsupported{% endif %} dusk-card flex flex-wrap items-center gap-x-5 gap-y-4 p-5 sm:p-6">
+                <span class="dusk-icon-bubble">{{ rc_icon('file-text', 24) }}</span>
+                <div class="min-w-0 flex-1 basis-48">
+                    <strong class="block truncate font-display text-lg font-semibold text-ink">{{ title }}</strong>
+                    <div class="text-sm text-muted">
+                        {%- if isPdf -%}
+                            {{ rc_t('block.front.pdf_document', {}, locale) }}
+                        {%- else -%}
+                            {{ rc_t('block.front.pdf_unsupported', {'ext': ext|upper}, locale) }}
+                        {%- endif -%}
+                    </div>
+                </div>
+                {% if isPdf %}
+                    <a class="dusk-btn dusk-btn-primary dusk-btn-sm" href="{{ url }}" target="_blank" rel="noopener">{{ rc_t('block.front.pdf_open', {}, locale) }}{{ rc_icon('external-link', 16) }}</a>
+                {% else %}
+                    <a class="dusk-btn dusk-btn-soft dusk-btn-sm" href="{{ url }}" download>{{ rc_t('block.front.pdf_download', {}, locale) }}{{ rc_icon('download', 16) }}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endif %}

@@ -1,0 +1,58 @@
+[
+    {
+        "menu_mode": "mega",
+        "menu_items": [
+            {
+                "content_group": "category",
+                "label": "Explore",
+                "icon": "compass",
+                "children": [
+                    {
+                        "label": "Our story",
+                        "link": "october://entry-duskpage00005a1b8c2d9e3f00000005@link/20?cms_page=page",
+                        "description": "The studio behind Dusk",
+                        "icon": "book-open"
+                    },
+                    {
+                        "label": "Customer story",
+                        "link": "october://entry-duskpage00005a1b8c2d9e3f00000005@link/31?cms_page=page",
+                        "description": "Linnea launches in an afternoon",
+                        "icon": "sparkles"
+                    },
+                    {
+                        "label": "Jobs",
+                        "link": "october://entry-duskpage00005a1b8c2d9e3f00000005@link/32?cms_page=page",
+                        "description": "Remote-friendly roles",
+                        "icon": "briefcase"
+                    },
+                    {
+                        "label": "Book a walkthrough",
+                        "link": "october://entry-duskpage00005a1b8c2d9e3f00000005@link/35?cms_page=page",
+                        "description": "Thirty calm minutes",
+                        "icon": "calendar-check"
+                    }
+                ],
+                "content_side": "right",
+                "content_image": "dusk/hands.jpg",
+                "content_text": "<p><strong>Linnea Ceramics launches in an afternoon.</strong> How a small pottery studio rebuilt its pages with blocks.</p>",
+                "content_button_label": "Read the story",
+                "content_button_link": "october://entry-duskpage00005a1b8c2d9e3f00000005@link/31?cms_page=page"
+            },
+            {
+                "content_group": "page",
+                "label": "Pricing",
+                "link": "october://entry-duskpage00005a1b8c2d9e3f00000005@link/21?cms_page=page"
+            },
+            {
+                "content_group": "page",
+                "label": "Journal",
+                "link": "october://cms-page@link/blog"
+            },
+            {
+                "content_group": "page",
+                "label": "Contact",
+                "link": "october://entry-duskpage00005a1b8c2d9e3f00000005@link/22?cms_page=page"
+            }
+        ]
+    }
+]

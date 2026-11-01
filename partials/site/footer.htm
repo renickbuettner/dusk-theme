@@ -1,0 +1,42 @@
+{% set duskBrand = this.theme.brand_name|default('Dusk') %}
+{% set _link = 'text-muted no-underline transition-colors hover:text-ink' %}
+<footer class="mt-auto border-t border-line bg-surface/60">
+    <div class="dusk-container grid gap-10 py-14 md:grid-cols-12">
+        <div class="flex flex-col gap-4 md:col-span-5">
+            {% partial 'site/brand' linkClass='flex self-start' textClass='text-2xl' lazy=true %}
+            <p class="max-w-sm text-muted">Calm pages built from reusable content blocks, edited visually and published in minutes.</p>
+        </div>
+
+        <nav class="md:col-span-3" aria-label="Explore">
+            <p class="dusk-eyebrow mb-4">Explore</p>
+            <ul class="flex flex-col gap-2.5">
+                <li><a class="{{ _link }}" href="{{ 'index'|page }}">Home</a></li>
+                {% for navPage in duskNavPages|default([]) %}
+                    <li><a class="{{ _link }}" href="{{ 'page'|page({ path: navPage.fullslug }) }}">{{ navPage.title }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+
+        <nav class="md:col-span-4" aria-label="More">
+            <p class="dusk-eyebrow mb-4">More</p>
+            <ul class="flex flex-col gap-2.5">
+                <li><a class="{{ _link }}" href="{{ 'blog'|page }}">Blog</a></li>
+                {% for link in duskSettings.footer_links|default([]) %}
+                    <li><a class="{{ _link }}" href="{{ link.url|rc_url }}">{{ link.label }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </div>
+
+    <div class="dusk-container flex flex-col gap-3 border-t border-line py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <span>&copy; {{ "now"|date("Y") }} {{ duskBrand }}. All rights reserved.</span>
+        {% if duskFooterPages|default([])|length %}
+            <span class="flex flex-wrap gap-x-5 gap-y-2">
+                {% for legalPage in duskFooterPages %}
+                    <a class="{{ _link }}" href="{{ 'page'|page({ path: legalPage.fullslug }) }}">{{ legalPage.title }}</a>
+                {% endfor %}
+            </span>
+        {% endif %}
+        <span>Built with Renick.Content for October CMS.</span>
+    </div>
+</footer>
