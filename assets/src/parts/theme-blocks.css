@@ -1,0 +1,194 @@
+@layer components {
+    .dusk-logo {
+        opacity: 0.6;
+        filter: grayscale(1);
+        transition: opacity 0.3s, filter 0.3s;
+    }
+
+    .group:is(:hover, :focus-visible) .dusk-logo {
+        opacity: 1;
+        filter: none;
+    }
+
+    /* Dark single-color logos vanish on dark grounds; brightness(0) invert(1) turns any logo into a light silhouette. */
+    :is([data-mode="dark"], .rc-bg-dark, .rc-bg-primary) .dusk-logo--mono {
+        filter: brightness(0) invert(1);
+    }
+
+    :is([data-mode="dark"], .rc-bg-dark, .rc-bg-primary) .group:is(:hover, :focus-visible) .dusk-logo--mono {
+        filter: brightness(0) invert(1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-mode]) .dusk-logo--mono,
+        :root:not([data-mode]) .group:is(:hover, :focus-visible) .dusk-logo--mono {
+            filter: brightness(0) invert(1);
+        }
+    }
+}
+
+/* Unlayered on purpose: splide.css is inserted unlayered at runtime and beats layered rules. */
+.dusk-blog-slider .splide {
+    padding-bottom: 3.5rem;
+}
+
+.dusk-blog-slider .splide__slide {
+    height: auto;
+}
+
+/* Negative margin gives card shadows room inside the clipping track; !important beats Splide inline padding. */
+.dusk-blog-slider .splide__track,
+.rc-slider--cards .splide__track {
+    margin: -1rem -1rem -2.5rem;
+    padding: 1rem 1rem 2.5rem !important;
+    --bleed: 1rem;
+    mask-image: linear-gradient(to right, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
+}
+
+@media (min-width: 769px) {
+    .dusk-blog-slider .splide__track,
+    .rc-slider--cards .splide__track {
+        margin-inline: -1.5rem;
+        padding-inline: 1.5rem !important;
+        --bleed: 1.5rem;
+    }
+}
+
+/* The blog slider's 768px breakpoint option peeks the next card (padding.right 2.5rem); keep that inside the bleed */
+@media (max-width: 768px) {
+    .dusk-blog-slider .splide__track {
+        padding-right: 3.5rem !important;
+        mask-image: linear-gradient(to right, transparent, #000 var(--bleed));
+    }
+}
+
+.dusk-blog-slider .splide__pagination {
+    bottom: 1rem;
+    padding: 0;
+}
+
+.dusk-blog-slider .splide__pagination__page,
+.dusk-hero__slider .splide__pagination__page {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: 0 0.25rem;
+    background: color-mix(in oklab, var(--dusk-ink) 22%, transparent);
+    opacity: 1;
+    transition: width 0.3s var(--ease-calm), background-color 0.3s;
+}
+
+.dusk-blog-slider .splide__pagination__page.is-active,
+.dusk-hero__slider .splide__pagination__page.is-active {
+    width: 1.5rem;
+    border-radius: 999px;
+    background: var(--dusk-primary-ui);
+    transform: none;
+}
+
+.dusk-hero__slider .splide__pagination {
+    bottom: 1rem;
+}
+
+.dusk-hero__slider .splide__pagination__page {
+    background: rgb(255 255 255 / 0.55);
+}
+
+.dusk-hero__slider .splide__pagination__page.is-active {
+    background: #fff;
+}
+
+/* Arrows, pagination and toggle share one control row under the cards, so nothing covers card text. */
+.dusk-blog-slider .splide__arrow {
+    top: auto;
+    bottom: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--dusk-line);
+    background: var(--dusk-surface);
+    color: var(--dusk-ink);
+    opacity: 1;
+    transform: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.dusk-blog-slider .splide__arrow svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    fill: currentColor;
+    translate: calc(0.9rem * -0.0708);
+}
+
+.dusk-blog-slider .splide__arrow--prev svg {
+    translate: calc(0.9rem * 0.0708);
+}
+
+.dusk-blog-slider .splide__arrow:hover:not(:disabled) {
+    background: var(--dusk-primary-ui);
+    color: var(--dusk-on-primary);
+}
+
+.dusk-blog-slider .splide__arrow--prev {
+    left: auto;
+    right: 3rem;
+}
+
+.dusk-blog-slider .splide__arrow--next {
+    right: 0;
+}
+
+.dusk-blog-slider .splide__toggle {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--dusk-line);
+    border-radius: 999px;
+    left: 0;
+    right: auto;
+    bottom: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--dusk-surface);
+    color: var(--dusk-ink);
+    opacity: 1;
+}
+
+.dusk-hero__slider .splide__toggle,
+.dusk-hero__video-toggle {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.5);
+    color: #fff;
+    cursor: pointer;
+}
+
+.dusk-hero__slider .splide__toggle svg,
+.dusk-hero__video-toggle svg {
+    fill: currentColor;
+}
+
+/* An inline svg sits on the line box's baseline and pushes the icon ~1.5px below the button centre. */
+:is(.dusk-blog-slider, .dusk-hero__slider, .rc-slider) .splide__toggle svg {
+    display: block;
+}
+
+.dusk-hero__video-toggle:not([data-playing]) .dusk-hero__video-pause,
+.dusk-hero__video-toggle[data-playing] .dusk-hero__video-play {
+    display: none;
+}
+
+/* The .is-focus-in selectors out-rank splide.css's `.splide.is-focus-in .splide__arrow:focus` (its #0bf ring is 1.94:1 on the light ground). */
+.dusk-hero__video-toggle:focus-visible,
+:is(.dusk-blog-slider, .dusk-hero__slider) :is(.splide__arrow, .splide__toggle, .splide__pagination__page):focus-visible,
+:is(.dusk-blog-slider, .dusk-hero__slider) .splide.is-focus-in :is(.splide__arrow, .splide__toggle, .splide__pagination__page):focus {
+    outline: 2px solid var(--dusk-primary-ui);
+    outline-offset: 3px;
+}

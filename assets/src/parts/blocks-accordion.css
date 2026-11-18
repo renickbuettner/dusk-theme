@@ -1,0 +1,113 @@
+@layer components {
+    .dusk-acc {
+        interpolate-size: allow-keywords;
+    }
+
+    .dusk-acc-summary {
+        padding-block: 1.25rem;
+        border-radius: var(--dusk-r-field);
+    }
+
+    .dusk-acc-summary:focus-visible {
+        outline-offset: 2px;
+    }
+
+    .dusk-acc-body {
+        padding-bottom: 1.5rem;
+        padding-right: 3.25rem;
+    }
+
+    .dusk-acc-body > :last-child {
+        margin-bottom: 0;
+    }
+
+    /* Height animation needs interpolate-size; elsewhere (Firefox) the panel simply snaps. */
+    @supports (interpolate-size: allow-keywords) {
+        .dusk-acc-item::details-content {
+            block-size: 0;
+            overflow: clip;
+            transition: block-size 0.2s var(--ease-calm), content-visibility 0.2s allow-discrete;
+        }
+
+        .dusk-acc-item[open]::details-content {
+            block-size: auto;
+        }
+
+        .dusk-acc-body {
+            transition: opacity 0.2s var(--ease-calm);
+        }
+
+        .dusk-acc-item:not([open]) .dusk-acc-body {
+            opacity: 0;
+        }
+
+        @starting-style {
+            .dusk-acc-item[open] .dusk-acc-body {
+                opacity: 0;
+            }
+        }
+
+        /* base.css's reduced-motion reset does not match ::details-content */
+        @media (prefers-reduced-motion: reduce) {
+            .dusk-acc-item::details-content,
+            .dusk-acc-body {
+                transition: none;
+            }
+        }
+    }
+
+    .dusk-acc:not(.rc-accordion--faq) > .dusk-acc-item {
+        border-bottom: 1px solid var(--dusk-line);
+    }
+
+    .dusk-acc:not(.rc-accordion--faq) > .dusk-acc-item:first-child {
+        border-top: 1px solid var(--dusk-line);
+    }
+
+    .rc-accordion--faq {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    .rc-accordion--faq > .dusk-acc-item {
+        padding-inline: clamp(1.125rem, 3vw, 1.75rem);
+        border: 1px solid var(--dusk-line);
+        border-radius: var(--dusk-r-card);
+        background: var(--dusk-surface);
+        box-shadow: var(--shadow-soft);
+        transition: border-color 0.2s;
+    }
+
+    .rc-accordion--faq > .dusk-acc-item[open] {
+        border-color: color-mix(in oklab, var(--dusk-primary-ui) 35%, var(--dusk-line));
+    }
+
+    .rc-accordion--faq .dusk-acc-summary::before {
+        content: "?";
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 999px;
+        background: var(--dusk-accent-soft);
+        color: var(--dusk-accent-ink);
+        font-family: var(--dusk-font-display);
+        font-weight: 700;
+    }
+
+    .rc-accordion--faq .dusk-acc-body {
+        padding-left: 3.25rem;
+    }
+
+    @media (max-width: 39.99rem) {
+        .dusk-acc-body,
+        .rc-accordion--faq .dusk-acc-body {
+            padding-right: 0;
+        }
+
+        .rc-accordion--faq .dusk-acc-body {
+            padding-left: 0;
+        }
+    }
+}

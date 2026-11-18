@@ -1,0 +1,99 @@
+/* Unlayered on purpose: leaflet.css is inserted unlayered at runtime; the .rc-map-canvas prefix outranks it. */
+.rc-map-canvas {
+    border: 1px solid var(--dusk-line);
+    border-radius: var(--dusk-r-media);
+    background: var(--dusk-sunken);
+    box-shadow: var(--shadow-soft);
+    font-family: var(--dusk-font-body);
+}
+
+.rc-map-canvas.rc-map-preview {
+    border-style: dashed;
+    box-shadow: none;
+}
+
+.rc-map-canvas .rc-map-preview-note {
+    color: var(--dusk-muted);
+}
+
+.rc-map-canvas .leaflet-container {
+    font-family: var(--dusk-font-body);
+}
+
+.rc-map-canvas .leaflet-bar {
+    border: 0;
+    border-radius: var(--dusk-r-field);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+}
+
+.rc-map-canvas .leaflet-top.leaflet-left {
+    margin: 0.5rem;
+}
+
+.rc-map-canvas .leaflet-bar a,
+.rc-map-canvas .leaflet-bar a:hover {
+    width: 2.25rem;
+    height: 2.25rem;
+    line-height: 2.25rem;
+    border-bottom-color: var(--dusk-line);
+    background: var(--dusk-surface);
+    color: var(--dusk-ink);
+    font-weight: 500;
+}
+
+.rc-map-canvas .leaflet-bar a:hover {
+    background: var(--dusk-primary-soft);
+    color: var(--dusk-primary-ui);
+}
+
+.rc-map-canvas .leaflet-bar a.leaflet-disabled {
+    background: var(--dusk-surface);
+    color: var(--dusk-muted);
+    opacity: 0.6;
+}
+
+.rc-map-canvas .leaflet-control-attribution {
+    margin: 0 0.75rem 0.75rem 0;
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--dusk-r-chip);
+    background: color-mix(in oklab, var(--dusk-surface) 85%, transparent);
+    color: var(--dusk-muted);
+    font-size: 0.6875rem;
+}
+
+.rc-map-canvas .leaflet-control-attribution a {
+    color: inherit;
+}
+
+.rc-map-canvas .leaflet-popup-content-wrapper,
+.rc-map-canvas .leaflet-popup-tip {
+    background: var(--dusk-surface);
+    color: var(--dusk-ink);
+    box-shadow: var(--shadow-lift);
+}
+
+.rc-map-canvas .leaflet-popup-content-wrapper {
+    border-radius: var(--dusk-r-field);
+}
+
+.rc-map-canvas .leaflet-popup-content {
+    margin: 0.75rem 1.1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.rc-map-canvas .leaflet-container a.leaflet-popup-close-button {
+    color: var(--dusk-muted);
+}
+
+/* Leaflet's default pin is blue; nudge it to the sage family */
+.rc-map-canvas .leaflet-marker-icon {
+    filter: hue-rotate(-85deg) saturate(0.55) brightness(0.95);
+}
+
+/* OSM tiles only come light: invert them into a dusk palette in dark mode; per tile, WebKit drops a filter on the 3D-transformed tile pane */
+[data-mode="dark"] .rc-map-canvas .leaflet-tile {
+    filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.45);
+}

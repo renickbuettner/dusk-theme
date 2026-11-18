@@ -1,0 +1,20 @@
+{% set variant = data.variant|default('bordered') %}
+{% if variant not in ['bordered', 'centered'] %}{% set variant = 'bordered' %}{% endif %}
+{% if variant == 'centered' %}
+<div {{ attributes|raw }}>
+    <figure class="rc-quote--centered dusk-card-soft relative mx-auto max-w-[52rem] px-7 py-12 text-center sm:px-14 sm:py-16">
+        <span class="rc-quote-mark static block opacity-100 font-display text-[5.5rem] leading-[0.6] text-accent select-none" aria-hidden="true">&ldquo;</span>
+        <blockquote class="mt-6 mb-0 font-display text-[clamp(1.375rem,2.6vw,2rem)] leading-[1.35] tracking-[-0.015em] text-ink text-balance">{{ data.text }}</blockquote>
+        {% if data.author %}
+        <figcaption class="mt-7 flex flex-col items-center gap-0.5 text-[0.975rem]"><span class="font-semibold text-ink">{{ data.author }}</span>{% if data.role %}<span class="rc-quote-role rc-quote-role--line text-sm text-muted">{{ data.role }}</span>{% endif %}</figcaption>
+        {% endif %}
+    </figure>
+</div>
+{% else %}
+<figure {{ attributes|raw }}>
+    <blockquote class="mb-0 border-l-[3px] border-accent pl-6 font-display text-[clamp(1.25rem,2vw,1.5rem)] leading-[1.45] tracking-[-0.01em] text-ink">{{ data.text }}</blockquote>
+    {% if data.author %}
+    <figcaption class="mt-4 pl-[calc(1.5rem+3px)] text-[0.975rem] text-muted"><span class="font-semibold text-ink">{{ data.author }}</span>{% if data.role %} <span class="rc-quote-role">{{ data.role }}</span>{% endif %}</figcaption>
+    {% endif %}
+</figure>
+{% endif %}

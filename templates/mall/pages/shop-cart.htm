@@ -1,0 +1,15 @@
+url = "/shop/cart"
+layout = "shop"
+title = "Cart"
+
+[cart]
+showTaxes = 0
+==
+{% partial 'site/mall-page' page='cart' body %}
+    {% component 'cart' %}
+    {% if cart.products.count > 0 %}
+        <div class="mt-8 flex justify-end">
+            <a href="{{ 'shop-checkout'|page }}" class="dusk-btn dusk-btn-primary">{{ 'offline.mall::frontend.checkout.begin'|trans }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+    {% endif %}
+{% endpartial %}

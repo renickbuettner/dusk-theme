@@ -1,0 +1,30 @@
+{% set striped = data.striped|default('yes') != 'no' %}
+{% set firstColHeader = data.first_col_header|default('no') == 'yes' %}
+{% set headerCells = data.header|default('')|trim ? data.header|split('|') : [] %}
+<div {{ attributes|raw }}>
+    <div class="overflow-x-auto rounded-card border border-line bg-surface shadow-soft" tabindex="0" role="region" aria-label="{{ data.caption|default('Table') }}">
+        <table class="w-full border-collapse text-left text-[0.9375rem]">
+            {% if data.caption|default('') %}<caption class="caption-bottom border-t border-line px-5 py-3 text-left text-sm text-muted">{{ data.caption }}</caption>{% endif %}
+            {% if headerCells %}
+                <thead class="bg-sunken text-ink">
+                    <tr>
+                        {% for cell in headerCells %}<th scope="col" class="whitespace-nowrap px-5 py-4 font-semibold">{{ cell|trim }}</th>{% endfor %}
+                    </tr>
+                </thead>
+            {% endif %}
+            <tbody>
+                {% for row in data.rows|default([])|filter(r => r.cells|default('')|replace({'|': ''})|trim) %}
+                    <tr class="border-t border-line first:border-t-0 {{ striped ? 'even:bg-sunken/45' : '' }}">
+                        {% for cell in row.cells|default('')|split('|') %}
+                            {% if loop.first and firstColHeader %}
+                                <th scope="row" class="px-5 py-4 font-semibold text-ink">{{ cell|trim }}</th>
+                            {% else %}
+                                <td class="px-5 py-4 text-muted">{{ cell|trim }}</td>
+                            {% endif %}
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

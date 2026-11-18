@@ -1,0 +1,38 @@
+description = "Static page — RainLab.Pages content is edited with the block editor"
+
+[staticPage]
+useContent = 0
+
+[renickContent]
+includeAssets = 0
+==
+function onStart()
+{
+    $duskTheme = $this->controller->getTheme();
+    while ($parentTheme = $duskTheme->getParentTheme()) {
+        $duskTheme = $parentTheme;
+    }
+    require_once $duskTheme->getPath() . '/partials/site/paths.php';
+    dusk_layout_boot($this, $duskTheme);
+}
+==
+<!DOCTYPE html>
+<html lang="{{ this.site.locale|default('en') }}" {% partial 'site/html-attrs' %}>
+<head>
+    {% partial 'site/head' %}
+    {% styles %}
+</head>
+<body class="bg-bg text-ink">
+    {% partial 'site/body-start' %}
+
+    <main id="main" tabindex="-1">
+        {# Static pages run no Twig on their markup: the plugin renders the stored document in place of {% page %}. #}
+        <div class="dusk-container dusk-section">
+            {variable type="contenteditor" name="content" label="Content" tab="Content"}{/variable}
+            {% page %}
+        </div>
+    </main>
+
+    {% partial 'site/body-end' %}
+</body>
+</html>

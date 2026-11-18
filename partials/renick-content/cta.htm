@@ -1,0 +1,106 @@
+{% set variant = data.variant|default('hero') %}
+{% if variant not in ['hero', 'hero-split', 'panel', 'minimal', 'bookmark'] %}{% set variant = 'hero' %}{% endif %}
+{% set palette = ['primary', 'secondary', 'light', 'dark', 'outline-primary', 'outline-light'] %}
+{% set btnStyle = data.button_style|default('primary') in palette ? data.button_style|default('primary') : 'primary' %}
+{% set btnVariants = {
+    'primary': 'dusk-btn-primary',
+    'secondary': 'dusk-btn-soft',
+    'light': 'dusk-btn-light',
+    'dark': 'bg-ink text-bg hover:bg-ink/85',
+    'outline-primary': 'border-primary text-primary hover:bg-primary-soft',
+    'outline-light': 'border-white/70 text-white hover:border-white hover:bg-white/10'
+} %}
+{% set btnCls = 'dusk-btn ' ~ btnVariants[btnStyle] %}
+{% set url = data.button_url|rc_url %}
+{% set url2 = data.second_url|rc_url %}
+{% set hasImage = data.image|default('') != '' %}
+{% set imgDims = hasImage ? rc_image_size(data.image) : null %}
+{% set imgDimAttr = imgDims ? ' width="' ~ imgDims[0] ~ '" height="' ~ imgDims[1] ~ '"' : '' %}
+{% set imgPic = {path: data.image|default(''), src: data.image|media, opts: {quality: 70}, webpOpts: {extension: 'webp', quality: 68}} %}
+{% set imgLoading = priority|default(false) ? '' : ' loading="lazy" fetchpriority="low"' %}
+{# fullBleed block: without a stored width it would run edge to edge; rc-w-container drops its gutter inside a contained parent #}
+{% set contained = 'rc-w-' not in attributes %}
+
+<div {{ attributes|raw }} data-rc-cta="{{ variant }}">
+{% if contained %}<div class="rc-w-container">{% endif %}
+{% if variant == 'hero' %}
+    <div class="rc-cta-hero relative isolate overflow-hidden rounded-card px-6 py-16 text-center sm:px-12 md:py-24{{ hasImage ? ' rc-cta-hero--bg rc-tone-inverted' : ' dusk-card-soft' }}">
+        {# An <img> instead of a CSS background so it gets a srcset and loads lazily; below the scrim #}
+        {% if hasImage %}{{ rc_partial('_picture', imgPic|merge({sizes: '100vw', cls: 'rc-cta-hero-bg -z-20', extra: imgLoading})) }}{% endif %}
+        {% if hasImage %}<div class="absolute inset-0 -z-10 bg-gradient-to-t from-[rgb(16_19_15/0.78)] via-[rgb(16_19_15/0.5)] to-[rgb(16_19_15/0.3)]" aria-hidden="true"></div>{% endif %}
+        <div class="rc-cta-hero-inner mx-auto max-w-[44rem]">
+            {% if data.title %}<h2 class="rc-cta-title font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.06] tracking-[-0.03em]">{{ data.title }}</h2>{% endif %}
+            {% if data.text %}<p class="rc-cta-text dusk-lead mt-5">{{ data.text|nl2br }}</p>{% endif %}
+            {% if data.footnote %}<p class="rc-cta-footnote mt-4 text-sm text-muted">{{ data.footnote }}</p>{% endif %}
+            {% if (data.button_label and url) or (data.second_label and url2) %}
+            <div class="rc-cta-actions mt-9 flex flex-wrap justify-center gap-3">
+                {% if data.button_label and url %}{{ rc_partial('_cta-link', {cls: btnCls ~ ' dusk-btn-lg', href: url, label: data.button_label}) }}{% endif %}
+                {% if data.second_label and url2 %}<a class="dusk-btn dusk-btn-lg {{ hasImage ? 'border-white/70 text-white hover:border-white hover:bg-white/10' : 'dusk-btn-outline' }}" href="{{ url2 }}">{{ data.second_label }}</a>{% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+{% elseif variant == 'hero-split' %}
+    <div class="rc-cta-split grid items-center gap-10 lg:gap-16{{ hasImage ? ' lg:grid-cols-2' : '' }}">
+        <div>
+            {% if data.title %}<h2 class="rc-cta-title font-display text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.06] tracking-[-0.03em]">{{ data.title }}</h2>{% endif %}
+            {% if data.text %}<p class="rc-cta-text dusk-lead mt-5">{{ data.text|nl2br }}</p>{% endif %}
+            {% if data.footnote %}<p class="rc-cta-footnote mt-4 text-sm text-muted">{{ data.footnote }}</p>{% endif %}
+            {% if (data.button_label and url) or (data.second_label and url2) %}
+            <div class="rc-cta-actions mt-8 flex flex-wrap gap-3">
+                {% if data.button_label and url %}{{ rc_partial('_cta-link', {cls: btnCls, href: url, label: data.button_label}) }}{% endif %}
+                {% if data.second_label and url2 %}<a class="dusk-btn dusk-btn-outline" href="{{ url2 }}">{{ data.second_label }}</a>{% endif %}
+            </div>
+            {% endif %}
+        </div>
+        {% if hasImage %}
+        <div>
+            {% set sideSizes = (priority|default(false) ? '' : 'auto, ') ~ '(min-width: 1400px) 660px, (min-width: 992px) 50vw, 100vw' %}
+            {{ rc_partial('_picture', imgPic|merge({sizes: sideSizes, alt: data.title|default(''), cls: 'rc-cta-side-img aspect-[4/3] w-full rounded-media object-cover shadow-soft', extra: imgLoading ~ imgDimAttr})) }}
+        </div>
+        {% endif %}
+    </div>
+{% elseif variant == 'panel' %}
+    <div class="rc-cta-panel dusk-card-soft relative p-0 isolate overflow-hidden{{ hasImage ? ' rc-cta-panel--image' : '' }}">
+        {% if hasImage %}
+        <div class="rc-cta-panel-media h-48 sm:h-56 md:absolute md:inset-y-0 md:right-0 md:-z-10 md:h-auto md:w-[55%] md:[mask-image:linear-gradient(to_right,transparent,#000_45%)]" aria-hidden="true">
+            {% set panelSizes = (priority|default(false) ? '' : 'auto, ') ~ '(min-width: 768px) 55vw, 100vw' %}
+            {{ rc_partial('_picture', imgPic|merge({sizes: panelSizes, alt: '', cls: 'h-full w-full object-cover', extra: imgLoading ~ imgDimAttr})) }}
+        </div>
+        {% endif %}
+        <div class="flex flex-col gap-6 px-7 py-9 sm:px-10 sm:py-11 {{ hasImage ? 'md:max-w-[58%] md:py-14' : 'md:flex-row md:items-center md:justify-between md:gap-10' }}">
+            <div class="max-w-[40rem]">
+                {% if data.title %}<h2 class="rc-cta-title font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.025em]">{{ data.title }}</h2>{% endif %}
+                {% if data.text %}<p class="rc-cta-text mt-3 text-[1.0625rem] leading-relaxed text-muted">{{ data.text|nl2br }}</p>{% endif %}
+            </div>
+            {% if data.button_label and url %}
+            <div class="shrink-0">
+                {{ rc_partial('_cta-link', {cls: btnCls, href: url, label: data.button_label}) }}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+{% elseif variant == 'minimal' %}
+    <div class="rc-cta-minimal dusk-card flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-5 sm:px-8">
+        <span class="rc-cta-text me-auto text-ink">{% if data.title %}<strong class="font-semibold">{{ data.title }}</strong>{% endif %}{% if data.text %} <span class="text-muted">{{ data.text }}</span>{% endif %}</span>
+        {% if data.button_label and url %}{{ rc_partial('_cta-link', {cls: 'rc-cta-link inline-flex items-center gap-2 whitespace-nowrap font-semibold text-primary no-underline hover:underline underline-offset-4', href: url, label: data.button_label}) }}{% endif %}
+    </div>
+{% else %}
+    <div class="rc-cta-bookmark dusk-card p-4 sm:p-5">
+        <div class="grid items-center gap-5 md:gap-8{{ hasImage ? ' md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' : '' }}">
+            {% if hasImage %}
+            <div>
+                <img src="{{ data.image|rc_resize(560, 400, {mode: 'crop'}) }}" alt="{{ data.title|default('') }}"{{ imgLoading|raw }} width="560" height="400" class="rc-cta-thumb aspect-[7/5] w-full rounded-media object-cover">
+            </div>
+            {% endif %}
+            <div class="{{ hasImage ? 'pb-2 md:pb-0 md:pr-4' : 'px-2 py-2 sm:px-4' }}">
+                {% if data.title %}<p class="rc-cta-title font-display text-xl font-bold leading-snug tracking-[-0.015em]">{{ data.title }}</p>{% endif %}
+                {% if data.text %}<p class="rc-cta-text mt-2 text-muted">{{ data.text|nl2br }}</p>{% endif %}
+                {% if data.footnote %}<small class="rc-cta-footnote mt-2 block text-sm text-muted">{{ data.footnote }}</small>{% endif %}
+                {% if data.button_label and url %}{{ rc_partial('_cta-link', {cls: btnCls ~ ' dusk-btn-sm mt-5', href: url, label: data.button_label, rel: 'noopener'}) }}{% endif %}
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% if contained %}</div>{% endif %}
+</div>

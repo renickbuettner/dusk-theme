@@ -1,0 +1,18 @@
+uuid: duskblogtag00014a1b8c2d9e3f00000001
+handle: Dusk\BlogTag
+type: entry
+name: Tag
+drafts: false
+multisite: all
+
+navigation:
+    parent: Dusk\BlogPost
+    label: 'Tags'
+    icon: icon-tags
+    order: 300
+
+fields:
+    title:
+        label: 'Name'
+        type: text
+        required: true

@@ -1,0 +1,47 @@
+handle: logo-cloud
+name: 'Logo cloud'
+icon: icon-star-o
+group: Dusk
+version: 1
+settings: true
+fields:
+  heading:
+    label: 'Heading'
+    type: text
+    commentAbove: 'Small line above the logos, e.g. "Trusted by teams at" (optional).'
+  layout:
+    label: 'Layout'
+    type: dropdown
+    options:
+      row: 'Row (logos only)'
+      tiles: 'Tiles (each logo on a card)'
+    default: row
+  dark_style:
+    label: 'On dark backgrounds'
+    type: dropdown
+    options:
+      mono: 'Light silhouettes'
+      original: 'Original colors'
+    default: mono
+    comment: 'Dark mode and dark or primary sections. Silhouettes keep dark single-color logos visible.'
+  logos:
+    label: 'Logos'
+    type: repeater
+    titleFrom: name
+    fields:
+      image:
+        label: 'Logo'
+        type: mediafinder
+        mode: image
+        maxItems: 1
+      name:
+        label: 'Name'
+        type: text
+        commentAbove: 'Company name, used as alt text.'
+      url:
+        label: 'Link URL'
+        type: pagefinder
+        commentAbove: 'Only used when a name is set.'
+        singleMode: true
+        allowCustomUrl: true
+        translatable: false

@@ -1,0 +1,12 @@
+{% set bgImage = data.background_image|default('') %}
+{% set bgColor = data.background_color|default('') matches '/^#[0-9a-fA-F]{3,8}\\z/' ? data.background_color : '' %}
+{% set fontColor = data.font_color|default('') matches '/^#[0-9a-fA-F]{3,8}\\z/' ? data.font_color : '' %}
+{% set style = '' %}
+{% if bgImage %}{% set style = style ~ "background-image:url('" ~ (bgImage|media|rc_css_url) ~ "');" %}{% endif %}
+{% if bgColor %}{% set style = style ~ 'background-color:' ~ bgColor ~ ';' %}{% endif %}
+{# A custom font colour also drives the token-based ink inside, so headings and prose follow it #}
+{% if fontColor %}{% set style = style ~ 'color:' ~ fontColor ~ ';--dusk-ink:' ~ fontColor ~ ';--dusk-muted:color-mix(in oklab,' ~ fontColor ~ ' 78%,transparent);' %}{% endif %}
+{% set hasBg = bgImage or bgColor %}
+{% set width = settings.width|default('') in ['container', 'narrow', 'full'] ? settings.width : '' %}
+{% set cls = 'relative ' ~ (hasBg ? 'rc-section--bg bg-cover bg-center bg-no-repeat ' : '') %}
+<section {{ rc_partial('_attrs', {attributes: attributes, cls: cls}) }}{% if style %} style="{{ style }}"{% endif %}>{% if width %}<div class="rc-section-inner rc-w-{{ width }}">{{ children|default('')|raw }}</div>{% else %}{{ children|default('')|raw }}{% endif %}</section>

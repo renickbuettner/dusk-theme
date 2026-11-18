@@ -1,0 +1,88 @@
+@layer components {
+    .rc-image picture img {
+        border-radius: 0;
+    }
+
+    /* The plugin's `.rc-image img { height: auto }` outranks its own frame rule in the bundle */
+    .rc-image .rc-frame img {
+        height: 100%;
+    }
+
+    .rc-video video,
+    .rc-video iframe,
+    .rc-video .rc-video-facade {
+        border-radius: var(--dusk-r-media);
+        background: #10130f;
+    }
+
+    .rc-video .rc-video-facade {
+        box-shadow: var(--shadow-soft);
+        isolation: isolate;
+    }
+
+    .rc-video .rc-video-facade img {
+        opacity: 1;
+        color: transparent;
+        transition: transform 0.6s var(--ease-calm), filter 0.3s var(--ease-calm);
+    }
+
+    .rc-video .rc-video-facade:not(.rc-video-facade--active)::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgb(16 19 15 / 0) 45%, rgb(16 19 15 / 0.45));
+        pointer-events: none;
+    }
+
+    .rc-video .rc-video-facade:hover img {
+        transform: scale(1.02);
+    }
+
+    .rc-video .rc-video-play {
+        z-index: 1;
+        width: 4.75rem;
+        height: 4.75rem;
+        border-radius: 999px;
+        background: color-mix(in oklab, var(--dusk-surface) 94%, transparent);
+        box-shadow: var(--shadow-lift);
+        transition: background-color 0.25s var(--ease-calm), transform 0.25s var(--ease-calm);
+    }
+
+    .rc-video .rc-video-play::after {
+        border-width: 0.6rem 0 0.6rem 1rem;
+        border-color: transparent transparent transparent var(--dusk-primary-ui);
+        transform: translate(-35%, -50%);
+    }
+
+    .rc-video .rc-video-facade:hover .rc-video-play,
+    .rc-video .rc-video-play:focus-visible {
+        background: var(--dusk-primary-ui);
+        transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .rc-video .rc-video-facade:hover .rc-video-play::after,
+    .rc-video .rc-video-play:focus-visible::after {
+        border-left-color: var(--dusk-on-primary);
+    }
+
+    .rc-video .rc-video-play:focus-visible {
+        outline: 3px solid var(--dusk-surface);
+        outline-offset: 3px;
+    }
+
+    .rc-video .rc-video-consent-note {
+        z-index: 1;
+        left: 50%;
+        right: auto;
+        bottom: 1rem;
+        width: max-content;
+        max-width: calc(100% - 2rem);
+        transform: translateX(-50%);
+        padding: 0.4rem 0.9rem;
+        border-radius: var(--dusk-r-chip);
+        background: rgb(16 19 15 / 0.72);
+        color: #fbf8f3;
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+}

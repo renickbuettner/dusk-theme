@@ -1,0 +1,20 @@
+{# h2: features usually follow the hero h1 directly #}
+{% set columns = data.columns|default('3') in ['2', '3', '4'] ? data.columns|default('3') : '3' %}
+{% set gridClass = {'2': 'md:grid-cols-2', '3': 'md:grid-cols-2 lg:grid-cols-3', '4': 'sm:grid-cols-2 xl:grid-cols-4'}[columns] %}
+{% set wide = columns == '4' %}
+<div {{ attributes|raw }}>
+    <div class="grid gap-5 {{ gridClass }}">
+        {% for item in data.items|default([])|filter(i => (i.title|default('')|trim) or (i.text|default('')|trim)) %}
+            {% set icon = rc_icon(item.icon|default(''), wide ? 26 : 24) %}
+            <div class="dusk-reveal dusk-card flex h-full gap-5 p-7 {{ wide ? 'flex-col sm:flex-row sm:items-center xl:flex-col xl:items-start' : 'flex-col' }}">
+                {% if icon %}
+                    <span class="dusk-icon-bubble {{ wide ? 'size-16' : '' }} {{ loop.index is even ? 'bg-accent-soft text-accent' : '' }}">{{ icon|raw }}</span>
+                {% endif %}
+                <div class="min-w-0">
+                    {% if item.title|default('') %}<h2 class="mb-2 font-display text-xl font-semibold tracking-tight text-ink">{{ item.title }}</h2>{% endif %}
+                    {% if item.text|default('') %}<p class="m-0 leading-relaxed text-muted">{{ item.text|nl2br }}</p>{% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>

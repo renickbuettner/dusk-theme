@@ -1,0 +1,33 @@
+{% set items = data.files is iterable ? data.files : [] %}
+{% set iconMap = {
+    'pdf': 'file-text', 'doc': 'file-text', 'docx': 'file-text', 'txt': 'file-text', 'md': 'file-text', 'rtf': 'file-text',
+    'zip': 'file-archive', 'rar': 'file-archive', '7z': 'file-archive', 'gz': 'file-archive', 'tar': 'file-archive',
+    'png': 'file-image', 'jpg': 'file-image', 'jpeg': 'file-image', 'gif': 'file-image', 'webp': 'file-image', 'svg': 'file-image', 'avif': 'file-image',
+    'mp3': 'file-music', 'wav': 'file-music', 'flac': 'file-music', 'ogg': 'file-music',
+    'mp4': 'file-play', 'mov': 'file-play', 'webm': 'file-play', 'mkv': 'file-play',
+    'csv': 'file-spreadsheet', 'xls': 'file-spreadsheet', 'xlsx': 'file-spreadsheet',
+    'json': 'file-code', 'js': 'file-code', 'css': 'file-code', 'html': 'file-code', 'xml': 'file-code', 'yaml': 'file-code',
+} %}
+<div {{ attributes|raw }}>
+    <ul class="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-3 p-0">
+        {% for item in items %}
+            {% set path = (item.file|default(''))|trim %}
+            {% if path %}
+                {% set filename = path|split('/')|last %}
+                {% set ext = filename|split('.')|last|lower %}
+                {% set label = (item.label|default(''))|trim ?: filename %}
+                {% set size = rc_filesize(path) %}
+                <li>
+                    <a class="group flex items-center gap-4 rounded-card border border-line bg-surface px-4 py-3.5 text-ink no-underline shadow-soft transition-[border-color,box-shadow] duration-200 ease-[var(--ease-calm)] hover:border-primary/40 hover:shadow-lift sm:px-5 sm:py-4" href="{{ path|media }}" download>
+                        <span class="grid size-12 flex-none place-items-center rounded-full bg-primary-soft text-primary">{{ rc_icon(iconMap[ext]|default('file'), 22) }}</span>
+                        <span class="flex min-w-0 flex-1 flex-col">
+                            <span class="truncate font-semibold">{{ label }}</span>
+                            <span class="text-[0.8125rem] tracking-wide text-muted">{{ ext|upper }}{% if size %} · {{ size }}{% endif %}</span>
+                        </span>
+                        <span class="grid size-10 flex-none place-items-center rounded-full border border-line text-muted transition-colors duration-200 group-hover:border-primary group-hover:bg-primary-fill group-hover:text-on-primary">{{ rc_icon('download', 18) }}</span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</div>

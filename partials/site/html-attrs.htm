@@ -1,0 +1,2 @@
+{# Customizer look on <html>. A forced light/dark default is rendered server-side so the no-JS view and the editor preview match. #}
+data-font="{{ duskLook.font|default('jakarta') }}" data-corners="{{ duskLook.corners|default('round') }}" data-mode-default="{{ duskLook.mode|default('system') }}"{% if duskLook.mode|default('system') != 'system' %} data-mode="{{ duskLook.mode }}"{% endif %}

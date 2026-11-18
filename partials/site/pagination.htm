@@ -1,0 +1,42 @@
+{# Windowed pager (current ±2, first/last, ellipsis); disabled prev/next are not focusable. #}
+{% if paginator.lastPage > 1 %}
+    {% set _win = 2 %}
+    {% set _prevDisabled = paginator.currentPage <= 1 %}
+    {% set _nextDisabled = paginator.currentPage >= paginator.lastPage %}
+    {% set _from = max(1, paginator.currentPage - _win) %}
+    {% set _to = min(paginator.lastPage, paginator.currentPage + _win) %}
+    {% set _pg = 'inline-flex size-11 items-center justify-center rounded-full text-sm font-semibold no-underline transition-colors' %}
+    {% set _pgLink = _pg ~ ' text-ink hover:bg-ink/5' %}
+    {% set _pgOff = _pg ~ ' text-muted/50 pointer-events-none' %}
+    <nav class="mt-14" aria-label="{{ label|default('Pagination') }}">
+        <ul class="flex flex-wrap items-center justify-center gap-1">
+            <li>
+                <a class="{{ _prevDisabled ? _pgOff : _pgLink }} border border-line" href="{{ _prevDisabled ? '#' : paginator.url(paginator.currentPage - 1) }}" rel="prev" aria-label="Previous page"{{ _prevDisabled ? ' aria-disabled="true" tabindex="-1"' }}>
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </a>
+            </li>
+            {% if _from > 1 %}
+                <li><a class="{{ _pgLink }}" href="{{ paginator.url(1) }}">1</a></li>
+                {% if _from > 2 %}<li><span class="{{ _pgOff }}">&hellip;</span></li>{% endif %}
+            {% endif %}
+            {% for page in _from.._to %}
+                <li>
+                    {% if page == paginator.currentPage %}
+                        <span class="{{ _pg }} bg-primary-fill text-on-primary" aria-current="page">{{ page }}</span>
+                    {% else %}
+                        <a class="{{ _pgLink }}" href="{{ paginator.url(page) }}">{{ page }}</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+            {% if _to < paginator.lastPage %}
+                {% if _to < paginator.lastPage - 1 %}<li><span class="{{ _pgOff }}">&hellip;</span></li>{% endif %}
+                <li><a class="{{ _pgLink }}" href="{{ paginator.url(paginator.lastPage) }}">{{ paginator.lastPage }}</a></li>
+            {% endif %}
+            <li>
+                <a class="{{ _nextDisabled ? _pgOff : _pgLink }} border border-line" href="{{ _nextDisabled ? '#' : paginator.url(paginator.currentPage + 1) }}" rel="next" aria-label="Next page"{{ _nextDisabled ? ' aria-disabled="true" tabindex="-1"' }}>
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+            </li>
+        </ul>
+    </nav>
+{% endif %}

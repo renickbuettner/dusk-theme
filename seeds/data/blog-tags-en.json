@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "title": "Block Editor",
+        "slug": "block-editor",
+        "is_enabled": 1
+    },
+    {
+        "id": 2,
+        "title": "October CMS",
+        "slug": "october-cms",
+        "is_enabled": 1
+    },
+    {
+        "id": 3,
+        "title": "Design",
+        "slug": "design",
+        "is_enabled": 1
+    },
+    {
+        "id": 4,
+        "title": "Workflow",
+        "slug": "workflow",
+        "is_enabled": 1
+    },
+    {
+        "id": 5,
+        "title": "Performance",
+        "slug": "performance",
+        "is_enabled": 1
+    },
+    {
+        "id": 6,
+        "title": "Developers",
+        "slug": "developers",
+        "is_enabled": 1
+    }
+]

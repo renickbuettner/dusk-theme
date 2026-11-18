@@ -1,0 +1,47 @@
+url = "/shop/category/:slug*"
+layout = "shop"
+title = "Category"
+
+[products]
+category = ":slug"
+setPageTitle = 1
+includeVariants = 1
+includeChildren = 1
+perPage = 9
+
+[productsFilter]
+category = ":slug"
+showPriceFilter = 1
+==
+<div class="dusk-container py-10 sm:py-14 mall-page mall-page--category">
+    <div class="grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
+        <aside class="mall-filter-aside min-w-0">
+            <div class="mall-filter-backdrop" data-mall-filter-close hidden></div>
+            <div class="mall-filter-offcanvas" id="mall-filter" tabindex="-1" role="dialog" aria-labelledby="mall-filter-title">
+                <div class="mall-filter-offcanvas__head">
+                    <h2 class="mall-filter-offcanvas__title" id="mall-filter-title">Filter</h2>
+                    <button class="mall-filter-offcanvas__close" type="button" data-mall-filter-close aria-label="Close filter">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                    </button>
+                </div>
+                <div class="mall-filter-offcanvas__body">
+                    {% component 'productsFilter' %}
+                </div>
+                <div class="mall-filter-offcanvas__foot">
+                    <button class="mall-btn mall-btn--primary" type="button" data-mall-filter-close>Show products</button>
+                </div>
+            </div>
+        </aside>
+        <div class="min-w-0">
+            <div class="mall-category-head">
+                <h1 class="m-0">{{ products.category.name }}</h1>
+                <button class="mall-btn mall-filter-toggle" type="button" data-mall-filter-open aria-controls="mall-filter" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+                    Filter
+                    <span class="mall-filter-toggle__count" data-mall-filter-count hidden></span>
+                </button>
+            </div>
+            {% component 'products' %}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,88 @@
+@layer properties, theme, base, renick-content, components, utilities;
+
+@import "tailwindcss" source(none);
+
+/* Template sources. Seeds are scanned because blocks can carry a css_class. */
+@source "../../layouts";
+@source "../../pages";
+@source "../../partials";
+@source "../../content-blocks";
+@source "../../templates";
+@source "../js";
+@source "./safelist.txt";
+@source "../../seeds/data";
+
+@import "../../../../plugins/renick/content/assets/frontend/renick-content.css" layer(renick-content);
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./blocks.css";
+@import "./prose.css";
+@import "./parts/blocks-content.css";
+@import "./parts/blocks-accordion.css";
+@import "./parts/blocks-embed.css";
+@import "./parts/blocks-document.css";
+@import "./parts/blocks-slider.css";
+@import "./parts/blocks-map.css";
+@import "./parts/forms.css";
+@import "./parts/entries.css";
+@import "./parts/theme-blocks.css";
+@import "./parts/pages.css";
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+/* The editor preview iframe runs no scripts, so rc-preview-body (set by the plugin) stands in for the js class */
+@custom-variant nojs (html:not(.js):not(:has(.rc-preview-body)) &);
+@custom-variant js (html:is(.js, :has(.rc-preview-body)) &);
+
+@theme inline {
+    --color-bg: var(--dusk-bg);
+    --color-surface: var(--dusk-surface);
+    --color-sunken: var(--dusk-sunken);
+    --color-ink: var(--dusk-ink);
+    --color-muted: var(--dusk-muted);
+    --color-line: var(--dusk-line);
+    --color-accent: var(--dusk-accent);
+    --color-accent-ink: var(--dusk-accent-ink);
+    --color-accent-soft: var(--dusk-accent-soft);
+    --color-on-primary: var(--dusk-on-primary);
+
+    --color-primary: var(--dusk-primary-ui);
+    --color-primary-fill: var(--dusk-primary-fill);
+    --color-primary-50: var(--dusk-primary-50);
+    --color-primary-100: var(--dusk-primary-100);
+    --color-primary-200: var(--dusk-primary-200);
+    --color-primary-300: var(--dusk-primary-300);
+    --color-primary-400: var(--dusk-primary-400);
+    --color-primary-500: var(--dusk-primary);
+    --color-primary-600: var(--dusk-primary-600);
+    --color-primary-700: var(--dusk-primary-700);
+    --color-primary-800: var(--dusk-primary-800);
+    --color-primary-900: var(--dusk-primary-900);
+    --color-primary-soft: var(--dusk-primary-soft);
+
+    --color-success: var(--dusk-success);
+    --color-warning: var(--dusk-warning);
+    --color-danger: var(--dusk-danger);
+    --color-info: var(--dusk-info);
+
+    --font-sans: var(--dusk-font-body);
+    --font-display: var(--dusk-font-display);
+
+    --radius-card: var(--dusk-r-card);
+    --radius-media: var(--dusk-r-media);
+    --radius-btn: var(--dusk-r-btn);
+    --radius-field: var(--dusk-r-field);
+    --radius-chip: var(--dusk-r-chip);
+
+    --shadow-soft: 0 1px 2px rgb(31 42 34 / 0.04), 0 8px 24px -12px rgb(31 42 34 / 0.12);
+    --shadow-lift: 0 2px 4px rgb(31 42 34 / 0.05), 0 18px 40px -18px rgb(31 42 34 / 0.25);
+}
+
+@theme {
+    --container-page: 76rem;
+    --container-prose: 44rem;
+    --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --default-transition-duration: 200ms;
+    --default-transition-timing-function: var(--ease-calm);
+}

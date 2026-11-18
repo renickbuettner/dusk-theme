@@ -1,0 +1,87 @@
+@layer components {
+    :is(.mall-shop, .mall-modal) .mall-signup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
+    :is(.mall-shop, .mall-modal) .mall-signup__signin,
+    :is(.mall-shop, .mall-modal) .mall-signup__signup { --mall-card-pad: 1.5rem; padding: var(--mall-card-pad); }
+    :is(.mall-shop, .mall-modal) .mall-signup__signin[hidden],
+    :is(.mall-shop, .mall-modal) .mall-signup__signup[hidden] { display: none; }
+    /* The heading bleeds out of the card padding to form a full-width header band */
+    :is(.mall-shop, .mall-modal) .mall-signup__heading {
+        position: relative;
+        overflow: hidden;
+        margin: calc(-1 * var(--mall-card-pad)) calc(-1 * var(--mall-card-pad)) 1.25rem;
+        padding: 1.1rem var(--mall-card-pad) .95rem;
+        border-bottom: 1px solid var(--dusk-line);
+        border-radius: calc(var(--dusk-r-card) - 1px) calc(var(--dusk-r-card) - 1px) 0 0;
+        background: var(--dusk-primary-soft);
+        color: var(--dusk-ink);
+        font-size: 1.05rem;
+        line-height: 1.3;
+    }
+    :is(.mall-shop, .mall-modal) .mall-signup__heading::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--dusk-primary-ui); }
+    :is(.mall-shop, .mall-modal) .mall-signup__subheading { margin: 1.25rem 0 .5rem; padding-bottom: .35rem; border-bottom: 1px solid var(--dusk-line); font-size: .95rem; font-weight: 600; }
+    /* Sign in | sign up tab strip, shown only while the script keeps the panels tabbed (< 768px) */
+    :is(.mall-shop, .mall-modal) .mall-signup__tabs { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 3px; border: 1px solid var(--dusk-line); border-radius: 999px; background: var(--mall-surface); }
+    :is(.mall-shop, .mall-modal) .mall-signup[data-tab] { gap: 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-signup[data-tab] .mall-signup__tabs { display: grid; }
+    :is(.mall-shop, .mall-modal) .mall-signup__tab {
+        min-height: 44px;
+        padding: .5rem 1rem;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--dusk-muted);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    :is(.mall-shop, .mall-modal) .mall-signup__tab:hover { background: var(--mall-tint); color: var(--dusk-ink); }
+    :is(.mall-shop, .mall-modal) .mall-signup__tab:focus-visible { outline: 2px solid var(--dusk-primary-ui); outline-offset: -3px; }
+    :is(.mall-shop, .mall-modal) .mall-signup__tab[aria-selected="true"] { background: var(--dusk-primary-ui); color: var(--dusk-on-primary); }
+    :is(.mall-shop, .mall-modal) .mall-signup-terms { font-size: .9rem; }
+    :is(.mall-shop, .mall-modal) .mall-my-account { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    :is(.mall-shop, .mall-modal) .mall-my-account__nav { display: flex; flex-wrap: wrap; gap: .35rem; }
+    :is(.mall-shop, .mall-modal) .mall-my-account__nav-item a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: .5rem 1rem;
+        border-radius: var(--dusk-r-field);
+        color: var(--dusk-ink);
+        font-weight: 600;
+        text-decoration: none;
+    }
+    :is(.mall-shop, .mall-modal) .mall-my-account__nav-item a:hover { background: var(--mall-tint); }
+    :is(.mall-shop, .mall-modal) .mall-my-account__nav-item--active a { background: var(--dusk-primary-ui); color: var(--dusk-on-primary); }
+    :is(.mall-shop, .mall-modal) .mall-orders-list__order { margin-bottom: 1.5rem; }
+    :is(.mall-shop, .mall-modal) .mall-orders-list__details,
+    :is(.mall-shop, .mall-modal) .mall-order-details { padding: 1.25rem; background: var(--mall-tint); }
+    :is(.mall-shop, .mall-modal) .mall-order-details__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding: .35rem 0; border-bottom: 1px solid var(--dusk-line); }
+    :is(.mall-shop, .mall-modal) .mall-order-details__row:last-child { border-bottom: 0; }
+    :is(.mall-shop, .mall-modal) .mall-address-list__table-actions { text-align: right; white-space: nowrap; }
+    :is(.mall-shop, .mall-modal) .mall-address-list__table-actions > * + * { margin-left: .5rem; }
+    :is(.mall-shop, .mall-modal) .mall-switcher { display: inline-flex; padding: 3px; border: 1px solid var(--dusk-line); border-radius: 999px; }
+    :is(.mall-shop, .mall-modal) .mall-switcher__item { padding: .3rem .9rem; border-radius: 999px; font-size: .9rem; cursor: pointer; }
+    :is(.mall-shop, .mall-modal) .mall-switcher__item--active { background: var(--dusk-primary-ui); color: var(--dusk-on-primary); }
+    :is(.mall-shop, .mall-modal) .mall-wishlists { display: grid; gap: 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-wishlist-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-wishlist-item__name { font-weight: 600; }
+    :is(.mall-shop, .mall-modal) .mall-wishlist-item__description { font-size: .9rem; color: var(--dusk-muted); }
+    :is(.mall-shop, .mall-modal) .mall-wishlists-manager__well { padding: 1.25rem; border-radius: var(--dusk-r-card); background: var(--mall-tint); }
+    :is(.mall-shop, .mall-modal) .mall-wishlists-manager__form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; }
+    :is(.mall-shop, .mall-modal) .mall-wishlist-button__popup { margin-top: .75rem; padding: 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-currency-selector { display: inline-block; }
+    @media (min-width: 768px) {
+        :is(.mall-shop, .mall-modal) .mall-signup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        :is(.mall-shop, .mall-modal) .mall-my-account { grid-template-columns: 220px minmax(0, 1fr); }
+        :is(.mall-shop, .mall-modal) .mall-my-account__nav { flex-direction: column; position: sticky; top: calc(var(--mall-nav-h) + 1rem); }
+    }
+    @media (max-width: 40rem) {
+        :is(.mall-shop, .mall-modal) .mall-address-list__table,
+        :is(.mall-shop, .mall-modal) .mall-address-list__table tbody,
+        :is(.mall-shop, .mall-modal) .mall-address-list__table tr,
+        :is(.mall-shop, .mall-modal) .mall-address-list__table td { display: block; }
+        :is(.mall-shop, .mall-modal) .mall-address-list__table tr { padding: .75rem 0; border-bottom: 1px solid var(--dusk-line); }
+        :is(.mall-shop, .mall-modal) .mall-address-list__table td { padding: .25rem 0; border-bottom: 0; }
+        :is(.mall-shop, .mall-modal) .mall-address-list__table-actions { text-align: left; }
+    }
+}

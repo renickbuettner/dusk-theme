@@ -1,0 +1,77 @@
+# Dusk seed instructions: `php artisan theme:seed <theme-folder>` (`renick-dusk` on a Marketplace
+# install, `dusk` in this repo; `php artisan theme:list` prints it).
+# The dusk site must exist first: every content step names it and skips its rows otherwise.
+# Order matters: taxonomy before posts, pages before the menu that links them. Idempotent via update_existing.
+- name: Site
+  class: Renick\Content\Models\SiteDefinitionImport
+  file: seeds/data/sites.json
+  attributes:
+      file_format: json
+
+# Not in seeds/blueprints: a submission blueprint aborts theme:seed before October 4.4.
+# On 4.4+ the step also switches the Submission Forms integration on, so /appointment works out of the box.
+- name: Submission blueprints (October 4.4+)
+  class: Renick\Content\Models\SubmissionBlueprintImport
+  file: seeds/data/submission-blueprints.json
+  attributes:
+      file_format: json
+
+- name: Media (photos, logos + PDF)
+  class: Media\Models\MediaLibraryItemImport
+  file: seeds/data/media.json
+  attributes:
+      file_format: json
+
+- name: Blog Tags
+  class: Renick\Content\Models\SiteAwareRecordImport
+  file: seeds/data/blog-tags-en.json
+  attributes:
+      file_format: json
+      blueprint_uuid: duskblogtag00014a1b8c2d9e3f00000001
+      update_existing: true
+      site: dusk
+
+- name: Blog Categories
+  class: Renick\Content\Models\SiteAwareRecordImport
+  file: seeds/data/blog-categories-en.json
+  attributes:
+      file_format: json
+      blueprint_uuid: duskblogcat00024a1b8c2d9e3f00000002
+      update_existing: true
+      site: dusk
+
+- name: Blog Posts
+  class: Renick\Content\Models\SiteAwareRecordImport
+  file: seeds/data/blog-posts-en.json
+  attributes:
+      file_format: json
+      blueprint_uuid: duskblogpost00034a1b8c2d9e3f00000003
+      update_existing: true
+      site: dusk
+
+- name: Pages
+  class: Renick\Content\Models\SiteAwareRecordImport
+  file: seeds/data/pages-en.json
+  attributes:
+      file_format: json
+      blueprint_uuid: duskpage00005a1b8c2d9e3f00000005
+      update_existing: true
+      site: dusk
+
+- name: Jobs
+  class: Renick\Content\Models\SiteAwareRecordImport
+  file: seeds/data/jobs-en.json
+  attributes:
+      file_format: json
+      blueprint_uuid: duskjobpos00085a1b8c2d9e3f00000008
+      update_existing: true
+      site: dusk
+
+- name: Menu
+  class: Renick\Content\Models\SiteAwareGlobalImport
+  file: seeds/data/menu-en.json
+  attributes:
+      file_format: json
+      blueprint_uuid: duskmenu00075a1b8c2d9e3f00000007
+      update_existing: true
+      site: dusk

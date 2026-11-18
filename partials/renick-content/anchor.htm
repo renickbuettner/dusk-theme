@@ -1,0 +1,10 @@
+{# rel/target are rebuilt from fixed tokens; new-tab links always get noopener (tabnabbing defence) #}
+{% set href = data.href|rc_url %}
+{% set newTab = data.target|default('') == '_blank' %}
+{% set rel = [] %}
+{% if data.rel_nofollow|default('') == 'yes' %}{% set rel = rel|merge(['nofollow']) %}{% endif %}
+{% if data.rel_noopener|default('') == 'yes' or newTab %}{% set rel = rel|merge(['noopener']) %}{% endif %}
+{% if data.rel_noreferrer|default('') == 'yes' %}{% set rel = rel|merge(['noreferrer']) %}{% endif %}
+{% if data.rel_sponsored|default('') == 'yes' %}{% set rel = rel|merge(['sponsored']) %}{% endif %}
+{% if data.rel_ugc|default('') == 'yes' %}{% set rel = rel|merge(['ugc']) %}{% endif %}
+<a {{ rc_partial('_attrs', {attributes: attributes, cls: 'block rounded-card text-inherit no-underline transition-opacity duration-200 hover:opacity-85 '}) }} href="{{ href|default('#') }}"{% if newTab %} target="_blank"{% endif %}{% if rel is not empty %} rel="{{ rel|join(' ') }}"{% endif %}>{{ children|default('')|raw }}</a>

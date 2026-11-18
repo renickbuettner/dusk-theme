@@ -1,0 +1,37 @@
+handle: data-table
+name: 'Data table'
+icon: icon-table
+group: Dusk
+version: 1
+settings: true
+fields:
+  caption:
+    label: 'Caption'
+    type: text
+    commentAbove: 'Optional table caption (shown below the table).'
+  header:
+    label: 'Header row'
+    type: text
+    commentAbove: 'Pipe-separated column headers, e.g. "Plan | Sites | Support".'
+  rows:
+    label: 'Rows'
+    type: repeater
+    fields:
+      cells:
+        label: 'Cells'
+        type: text
+        commentAbove: 'Pipe-separated cells, e.g. "Starter | 1 | Community".'
+  striped:
+    label: 'Striped rows'
+    type: dropdown
+    options:
+      'yes': 'Yes'
+      'no': 'No'
+    default: 'yes'
+  first_col_header:
+    label: 'First column as header'
+    type: dropdown
+    options:
+      'no': 'No'
+      'yes': 'Yes'
+    default: 'no'
