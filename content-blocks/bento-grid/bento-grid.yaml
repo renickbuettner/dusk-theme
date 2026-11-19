@@ -1,0 +1,59 @@
+handle: bento-grid
+name: 'Bento grid'
+icon: icon-cubes
+group: Dusk
+version: 1
+settings: true
+fields:
+  tiles:
+    label: 'Tiles'
+    type: repeater
+    titleFrom: title
+    maxItems: 6
+    commentAbove: 'Three to six tiles work best. Tiles back-fill gaps; mix sizes so each row adds up to three columns.'
+    fields:
+      size:
+        label: 'Size'
+        type: dropdown
+        options:
+          small: 'Small'
+          wide: 'Wide (two columns)'
+          tall: 'Tall (two rows)'
+        default: small
+      tone:
+        label: 'Tone'
+        type: dropdown
+        options:
+          surface: 'Surface'
+          soft: 'Sand (warm accent)'
+          primary: 'Primary'
+        default: surface
+      icon:
+        label: 'Icon'
+        type: iconpicker
+      title:
+        label: 'Title'
+        type: text
+      text:
+        label: 'Text'
+        type: textarea
+        size: small
+      image:
+        label: 'Image'
+        type: mediafinder
+        mode: image
+        maxItems: 1
+      image_alt:
+        label: 'Image alt text'
+        type: text
+        commentAbove: 'Leave empty for a decorative image.'
+      link_label:
+        label: 'Link label'
+        type: text
+        commentAbove: 'Defaults to "Learn more" when a link URL is set.'
+      link_url:
+        label: 'Link URL'
+        type: pagefinder
+        singleMode: true
+        allowCustomUrl: true
+        translatable: false

@@ -1,0 +1,63 @@
+{% set count = data.count|default('6') %}
+{% if count not in ['3', '6', '9', '12'] %}{% set count = '6' %}{% endif %}
+{% set layout = data.layout|default('grid') == 'list' ? 'list' : 'grid' %}
+{% set cols = data.columns|default('3') %}
+{% if cols not in ['2', '3', '4'] %}{% set cols = '3' %}{% endif %}
+{% set gridClass = { '2': 'md:grid-cols-2', '3': 'md:grid-cols-2 lg:grid-cols-3', '4': 'sm:grid-cols-2 lg:grid-cols-4' }[cols] %}
+{% set showImage = (data.show_image ?? true) is same as(true) or data.show_image in [1, '1', 'true', 'yes'] %}
+{% set showMeta = (data.show_meta ?? true) is same as(true) or data.show_meta in [1, '1', 'true', 'yes'] %}
+{% set active = rc_entries('Dusk\\JobsPosition', { limit: count, order: 'published_at_date', direction: 'desc', valid_through: 'active' }) %}
+{% set types = { FULL_TIME: 'Full-time', PART_TIME: 'Part-time', CONTRACTOR: 'Contractor', TEMPORARY: 'Temporary', INTERN: 'Internship' } %}
+{% set workplaces = { onsite: 'On-site', hybrid: 'Hybrid', remote: 'Remote' } %}
+
+{% macro meta(p, types, workplaces) %}
+    {% set where = p.workplace_type == 'remote' ? (p.applicant_location ? 'Remote · ' ~ p.applicant_location : 'Remote') : ([p.job_city, workplaces[p.workplace_type] ?? null]|filter(v => v)|join(' · ')) %}
+    {% if types[p.employment_type] is defined or where %}
+        <ul class="m-0 flex flex-wrap gap-x-5 gap-y-1.5 p-0 text-sm text-muted">
+            {% if types[p.employment_type] is defined %}<li class="inline-flex items-center gap-1.5">{{ rc_icon('clock', 15, 'text-primary')|raw }}{{ types[p.employment_type] }}</li>{% endif %}
+            {% if where %}<li class="inline-flex items-center gap-1.5">{{ rc_icon('map-pin', 15, 'text-primary')|raw }}{{ where }}</li>{% endif %}
+        </ul>
+    {% endif %}
+{% endmacro %}
+
+<div {{ rc_partial('_attrs', {attributes: attributes, cls: 'dusk-jobs '}) }}>
+    {% if active|length == 0 %}
+        {% if data.empty_text %}
+            <p class="flex items-center justify-center gap-3 rounded-card border border-dashed border-line px-6 py-10 text-center text-muted">{{ rc_icon('briefcase', 20)|raw }}{{ data.empty_text }}</p>
+        {% elseif preview %}
+            <div class="rc-pv-placeholder">Jobs listing: no active positions yet.</div>
+        {% endif %}
+    {% else %}
+        <div class="{{ layout == 'list' ? 'flex flex-col gap-4' : 'grid gap-5 ' ~ gridClass }}">
+            {% for p in active %}
+                {% set url = preview ? '' : rc_page_url('job', { slug: p.slug }) %}
+                {% set image = showImage and p.cover %}
+                <article class="dusk-reveal group relative flex overflow-hidden rounded-card border border-line bg-surface shadow-soft transition-shadow duration-300 hover:shadow-lift {{ layout == 'list' ? 'flex-col sm:flex-row sm:items-stretch' : 'h-full flex-col' }}">
+                    {% if image %}
+                        <div class="flex-none overflow-hidden bg-sunken {{ layout == 'list' ? 'aspect-[16/9] sm:aspect-auto sm:w-64' : 'aspect-[16/9]' }}">
+                            {% set opts = {mode: 'crop', ratio: 360 / 640} %}
+                            {% set plain = rc_srcset(p.cover, [320, 480, 640, 800], opts) %}
+                            {% set webp = rc_srcset(p.cover, [320, 480, 640, 800], opts|merge({extension: 'webp'})) %}
+                            {% set sizes = 'auto, ' ~ (layout == 'list' ? '(min-width: 640px) 256px, 100vw' : '(min-width: 1024px) ' ~ (100 / cols)|round ~ 'vw, (min-width: 768px) 50vw, 100vw') %}
+                            <picture>
+                                {%- if webp and webp != plain %}<source srcset="{{ webp }}" sizes="{{ sizes }}" type="image/webp">{% endif -%}
+                                <img class="size-full object-cover transition-transform duration-500 ease-[var(--ease-calm)] group-hover:scale-[1.03]" src="{{ p.cover|rc_resize(640, 360, { mode: 'crop' }) }}"{% if plain %} srcset="{{ plain }}" sizes="{{ sizes }}"{% endif %} alt="" loading="lazy" width="640" height="360">
+                            </picture>
+                        </div>
+                    {% endif %}
+                    <div class="flex flex-1 gap-4 p-6 {{ layout == 'list' ? 'flex-col sm:flex-row sm:items-center sm:gap-6 sm:p-7' : 'flex-col' }}">
+                        <div class="flex min-w-0 flex-1 flex-col gap-2.5">
+                            {% if showMeta and p.department %}<span class="dusk-eyebrow">{{ p.department }}</span>{% endif %}
+                            <h3 class="m-0 font-display text-xl font-semibold leading-snug tracking-tight text-ink">
+                                {% if url %}<a class="no-underline text-inherit after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary" href="{{ url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}
+                            </h3>
+                            {% if p.excerpt %}<p class="m-0 text-muted {{ layout == 'grid' ? 'line-clamp-3' : '' }}">{{ p.excerpt }}</p>{% endif %}
+                            {% if showMeta %}{{ _self.meta(p, types, workplaces) }}{% endif %}
+                        </div>
+                        <span class="inline-flex size-11 flex-none items-center justify-center self-end rounded-full bg-primary-soft text-primary transition-transform duration-300 group-hover:translate-x-0.5 {{ layout == 'list' ? 'sm:self-center' : 'mt-auto' }}" aria-hidden="true">{{ rc_icon('arrow-right', 18)|raw }}</span>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>

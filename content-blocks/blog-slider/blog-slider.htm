@@ -1,0 +1,63 @@
+{# The preview iframe runs no JS, so it gets a static card row instead of the carousel. #}
+{% set count = data.count|default('6') in ['3', '6', '9'] ? data.count|default('6') : '6' %}
+{% set showExcerpt = (data.show_excerpt ?? true) is same as(true) or data.show_excerpt in [1, '1', 'true', 'yes'] %}
+{% set posts = rc_entries('Dusk\\BlogPost', { limit: count, order: 'published_at_date', direction: 'desc', with: ['category'] }) %}
+
+{% macro card(post, url, showExcerpt) %}
+    <article class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-soft transition-shadow duration-300 hover:shadow-lift">
+        <div class="aspect-[16/10] overflow-hidden bg-sunken">
+            {% if post.cover %}
+                {% set opts = {mode: 'crop', quality: 72} %}
+                {{ rc_partial('_picture', {path: post.cover, widths: [360, 540, 720], opts: opts|merge({ratio: 450 / 720}), src: post.cover|rc_resize(720, 450, opts), sizes: '(min-width: 1024px) 380px, (min-width: 768px) 50vw, 85vw',
+                    cls: 'size-full object-cover transition-transform duration-500 ease-[var(--ease-calm)] group-hover:scale-[1.03]', extra: ' loading="lazy" fetchpriority="low" decoding="async" width="720" height="450"'}) }}
+            {% endif %}
+        </div>
+        <div class="flex flex-1 flex-col gap-3 p-6">
+            {% if post.category %}<span class="dusk-eyebrow">{{ post.category.title }}</span>{% endif %}
+            <h3 class="m-0 font-display text-xl font-semibold leading-snug tracking-tight text-ink">
+                {% if url %}<a class="no-underline text-inherit after:absolute after:inset-0 focus-visible:outline-none after:rounded-card focus-visible:after:ring-2 focus-visible:after:ring-primary" href="{{ url }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}
+            </h3>
+            {% if showExcerpt and post.excerpt %}<p class="m-0 line-clamp-3 text-muted">{{ post.excerpt }}</p>{% endif %}
+            {% if post.published_at_date %}<time class="mt-auto pt-2 text-sm text-muted" datetime="{{ post.published_at_date|date('Y-m-d') }}">{{ post.published_at_date|date('M j, Y') }}</time>{% endif %}
+        </div>
+    </article>
+{% endmacro %}
+
+<div {{ attributes|replace({'class="': 'class="dusk-blog-slider '})|raw }}>
+    {% if posts|length == 0 %}
+        {% if data.empty_text|default('') %}
+            <p class="flex items-center justify-center gap-3 rounded-card border border-dashed border-line px-6 py-10 text-center text-muted">{{ rc_icon('newspaper', 20)|raw }}{{ data.empty_text }}</p>
+        {% elseif preview %}
+            <div class="rc-pv-placeholder">Blog slider: no published posts yet.</div>
+        {% endif %}
+    {% elseif preview %}
+        <div class="grid gap-6 md:grid-cols-3">
+            {% for post in posts|slice(0, 3) %}{{ _self.card(post, '', showExcerpt) }}{% endfor %}
+        </div>
+    {% else %}
+        {% set many = posts|length > 3 %}
+        {% set splide = {
+            type: many ? 'loop' : 'slide', perPage: 3, gap: '1.5rem', autoplay: many, arrows: many, pagination: true,
+            breakpoints: {
+                1024: {perPage: 2, arrows: posts|length > 2},
+                768: {perPage: 1, gap: '1rem', padding: {right: '2.5rem'}, arrows: false}
+            },
+            i18n: {play: rc_t('block.front.slider_play', {}, locale), pause: rc_t('block.front.slider_pause', {}, locale)}
+        } %}
+        <div class="splide" data-rc-splide="{{ splide|json_encode }}" aria-label="Latest blog posts">
+            <div class="splide__track">
+                <ul class="splide__list">
+                    {% for post in posts %}
+                        <li class="splide__slide">{{ _self.card(post, rc_page_url('blog-post', { slug: post.slug }), showExcerpt) }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% if many %}
+                <button class="splide__toggle" type="button">
+                    <span class="splide__toggle__play">{{ rc_icon('play', 16) }}</span>
+                    <span class="splide__toggle__pause">{{ rc_icon('pause', 16) }}</span>
+                </button>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>

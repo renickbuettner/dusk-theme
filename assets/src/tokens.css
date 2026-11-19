@@ -1,0 +1,105 @@
+:root {
+    --dusk-primary: #4f6b52;
+
+    --dusk-bg: #f5f0e8;
+    --dusk-surface: #fbf8f3;
+    --dusk-sunken: #ece4d7;
+    --dusk-ink: #1f2a22;
+    --dusk-muted: #5f675c;
+    --dusk-line: #e1d7c8;
+    --dusk-accent: #b98a5e;
+    --dusk-accent-ink: #745f43;
+    --dusk-accent-soft: #efe2d2;
+    --dusk-soft: #ece4d7b3;
+    /* ui/on/brand-ink come from look.php (WCAG-derived per primary color); the fallbacks fit the default. */
+    --dusk-on-primary: var(--dusk-on-l, #ffffff);
+
+    --dusk-primary-ui: var(--dusk-ui-l, var(--dusk-primary));
+    --dusk-primary-fill: var(--dusk-fill-l, var(--dusk-primary));
+    --dusk-primary-50: color-mix(in oklab, var(--dusk-primary) 6%, white);
+    --dusk-primary-100: color-mix(in oklab, var(--dusk-primary) 13%, white);
+    --dusk-primary-200: color-mix(in oklab, var(--dusk-primary) 27%, white);
+    --dusk-primary-300: color-mix(in oklab, var(--dusk-primary) 45%, white);
+    --dusk-primary-400: color-mix(in oklab, var(--dusk-primary) 70%, white);
+    --dusk-primary-600: color-mix(in oklab, var(--dusk-primary) 85%, black);
+    --dusk-primary-700: color-mix(in oklab, var(--dusk-primary) 70%, black);
+    --dusk-primary-800: color-mix(in oklab, var(--dusk-primary) 55%, black);
+    --dusk-primary-900: color-mix(in oklab, var(--dusk-primary) 40%, black);
+    --dusk-primary-soft: color-mix(in oklab, var(--dusk-primary) 14%, var(--dusk-surface));
+
+    --dusk-success: #3f7a4c;
+    --dusk-warning: #a86a12;
+    --dusk-danger: #b4432f;
+    --dusk-info: #3b6a8a;
+
+    --dusk-font-body: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --dusk-font-display: var(--dusk-font-body);
+
+    --dusk-gutter: clamp(1.25rem, 4vw, 2.5rem);
+    --dusk-gap: clamp(1.25rem, 3vw, 2rem);
+
+    --dusk-r-card: 2rem;
+    --dusk-r-media: 1.75rem;
+    --dusk-r-btn: 999px;
+    --dusk-r-field: 1rem;
+    --dusk-r-chip: 999px;
+
+    color-scheme: light;
+}
+
+[data-font="fraunces"] {
+    --dusk-font-body: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
+    --dusk-font-display: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
+}
+[data-font="instrument"] {
+    --dusk-font-body: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+    --dusk-font-display: var(--dusk-font-body);
+}
+
+[data-corners="soft"] {
+    --dusk-r-card: 1rem;
+    --dusk-r-media: 0.875rem;
+    --dusk-r-btn: 0.75rem;
+    --dusk-r-field: 0.625rem;
+    --dusk-r-chip: 0.5rem;
+}
+[data-corners="sharp"] {
+    --dusk-r-card: 0.25rem;
+    --dusk-r-media: 0.125rem;
+    --dusk-r-btn: 0.25rem;
+    --dusk-r-field: 0.25rem;
+    --dusk-r-chip: 0.125rem;
+}
+
+@utility dusk-palette-dark {
+    --dusk-bg: #141813;
+    --dusk-surface: #1c211b;
+    --dusk-sunken: #10130f;
+    --dusk-ink: #ece5d9;
+    --dusk-muted: #a9ae9f;
+    --dusk-line: #2e352c;
+    --dusk-accent: #d6a878;
+    --dusk-accent-ink: #d6a878;
+    --dusk-accent-soft: #2f271e;
+    --dusk-soft: #242b23;
+    --dusk-primary-ui: var(--dusk-ui-d, color-mix(in oklab, var(--dusk-primary) 62%, white));
+    --dusk-primary-fill: var(--dusk-primary-ui);
+    --dusk-on-primary: var(--dusk-on-d, #10130f);
+    --dusk-primary-soft: color-mix(in oklab, var(--dusk-primary) 26%, var(--dusk-surface));
+    --dusk-success: #7fbf8a;
+    --dusk-warning: #e0a750;
+    --dusk-danger: #e98a76;
+    --dusk-info: #8ab8d6;
+}
+
+[data-mode="dark"] {
+    @apply dusk-palette-dark;
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-mode]) {
+        @apply dusk-palette-dark;
+        color-scheme: dark;
+    }
+}

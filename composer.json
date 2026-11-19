@@ -1,0 +1,25 @@
+{
+    "name": "renick/dusk-theme",
+    "type": "october-theme",
+    "description": "Renick Dusk — a calm Tailwind CSS showcase theme for the Renick.Content block editor for October CMS",
+    "keywords": ["octobercms", "october-cms", "theme", "dusk", "tailwind", "content", "blocks"],
+    "homepage": "https://www.renick.io/en/content-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Renick",
+            "homepage": "https://www.renick.io"
+        }
+    ],
+    "support": {
+        "docs": "https://www.renick.io/en/content-plugin",
+        "issues": "https://www.renick.io/en/kontakt"
+    },
+    "require": {
+        "composer/installers": "^1.0 || ^2.0",
+        "renick/content-plugin": "^1.1.5"
+    },
+    "extra": {
+        "installer-name": "dusk"
+    }
+}

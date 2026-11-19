@@ -1,0 +1,70 @@
+name: 'Renick.Dusk'
+description: 'A calm, warm showcase theme for the Renick.Content block editor. Tailwind CSS v4, light and dark mode, Tailor-powered blog, jobs and shop. Branded "Dusk" in the frontend.'
+author: 'Renick'
+authorCode: Renick
+homepage: 'https://github.com/renickbuettner/dusk-theme'
+code: dusk
+
+require:
+    - 'Renick.Content'
+
+form:
+    fields:
+        brand_name:
+            tab: Branding
+            label: Brand name
+            comment: Shown in the header, footer and page titles.
+            type: text
+            span: left
+            default: 'Dusk'
+        brand_logo:
+            tab: Branding
+            label: Logo
+            comment: Replaces the leaf mark and brand name in header and footer. The brand name stays the accessible label.
+            type: mediafinder
+            mode: image
+            span: right
+        primary_color:
+            tab: Look
+            label: Primary color
+            commentAbove: Buttons, links and accents. Shades and readable text colors are derived from it.
+            type: colorpicker
+            span: left
+            default: '#4f6b52'
+        corner_style:
+            tab: Look
+            label: Corners
+            type: balloon-selector
+            span: right
+            default: round
+            options:
+                sharp: Sharp
+                soft: Soft
+                round: Round
+        font_pair:
+            tab: Look
+            label: Typefaces
+            type: dropdown
+            span: left
+            default: jakarta
+            options:
+                jakarta: 'Plus Jakarta Sans'
+                fraunces: 'Fraunces + Figtree'
+                instrument: 'Instrument Sans'
+        color_mode:
+            tab: Look
+            label: Default color mode
+            comment: Visitors can still switch with the toggle in the header.
+            type: balloon-selector
+            span: right
+            default: system
+            options:
+                system: Follow system
+                light: Light
+                dark: Dark
+        view_transitions:
+            tab: Behavior
+            label: Page view transitions
+            comment: Cross-fade between pages in browsers that support the View Transitions API.
+            type: checkbox
+            default: true

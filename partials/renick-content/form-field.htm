@@ -1,0 +1,32 @@
+{% set type = data.field_type|default('text') %}
+{% if type not in ['text', 'email', 'tel', 'number', 'url', 'date', 'time', 'password', 'hidden', 'textarea', 'select', 'checkbox', 'switch'] %}{% set type = 'text' %}{% endif %}
+{% set label = data.label|default('') %}
+{% set fname = data.name|default('')|trim %}
+{% if fname == '' %}{% set fname = label|lower|replace({' ': '_', 'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss'})|replace({'-': '_'}) %}{% endif %}
+{% set fname = fname|replace({'[': '', ']': '', '"': '', "'": ''}) %}
+{% set required = data.required|default(false) is same as(true) or data.required|default(false) in [1, '1', 'true', 'yes'] %}
+{% set isPrivacy = data.is_privacy|default(false) is same as(true) or data.is_privacy|default(false) in [1, '1', 'true', 'yes'] %}
+{% set half = data.half_width|default(false) is same as(true) or data.half_width|default(false) in [1, '1', 'true', 'yes'] %}
+
+{% if type == 'hidden' %}
+<input type="hidden" name="{{ fname }}" value="{{ data.placeholder|default('') }}">
+{% else %}
+<div {{ rc_partial('_attrs', {attributes: attributes, cls: 'min-w-0 ' ~ (half ? 'sm:col-span-1 ' : 'sm:col-span-2 ')}) }}>
+    {% set kind = type == 'switch' ? 'checkbox' : (type in ['checkbox', 'textarea', 'select'] ? type : 'input') %}
+    {% set options = (data.options|default('')|split("\n"))|map(line => (line ~ '')|split('|', 2))|filter(parts => parts[0]|trim != '')|map(parts => {value: parts[0]|trim, label: parts[1] is defined ? parts[1]|trim : parts[0]|trim}) %}
+    {{ rc_partial('_form-control', {f: {
+        kind: kind,
+        type: type,
+        name: fname,
+        label: label,
+        required: required,
+        placeholder: data.placeholder|default(''),
+        maxlength: kind == 'textarea' ? 5000 : 500,
+        options: options,
+        privacy: isPrivacy,
+        privacy_link: isPrivacy,
+        switch: type == 'switch',
+        autocomplete: type == 'email' ? 'email' : (fname == 'name' ? 'name' : (type == 'tel' ? 'tel' : ''))
+    }}) }}
+</div>
+{% endif %}

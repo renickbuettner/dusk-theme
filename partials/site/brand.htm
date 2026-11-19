@@ -1,0 +1,10 @@
+{% set _brand = this.theme.brand_name|default('Dusk') %}
+{% set _logo = this.theme.brand_logo|default('') %}
+<a class="{{ linkClass }} items-center gap-2.5 text-ink no-underline" href="{{ 'index'|page }}">
+    {% if _logo %}
+        <img class="h-9 w-auto" src="{{ _logo|media }}" alt="{{ _brand }}" height="36"{{ lazy ? ' loading="lazy"' }}>
+    {% else %}
+        {% partial 'site/mark' %}
+        <span class="font-display font-semibold tracking-tight {{ textClass }}">{{ _brand }}</span>
+    {% endif %}
+</a>

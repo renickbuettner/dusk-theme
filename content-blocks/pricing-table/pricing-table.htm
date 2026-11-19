@@ -1,0 +1,36 @@
+{# The featured card borrows rc-bg-primary, which re-maps the tokens inside it. #}
+{% set tiers = data.tiers|default([])|filter(t => (t.name|default('')|trim) or (t.price|default('')|trim) or (t.tagline|default('')|trim) or (t.features|default('')|trim)) %}
+{% set gridClass = tiers|length >= 4 ? 'md:grid-cols-2 xl:grid-cols-4' : (tiers|length == 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2 max-w-4xl mx-auto') %}
+<div {{ attributes|raw }}>
+    <div class="grid items-stretch gap-5 {{ gridClass }}">
+        {% for tier in tiers %}
+            {% set isFeatured = tier.featured|default('no') == 'yes' %}
+            {% set url = tier.cta_url|default('')|rc_url %}
+            <div class="dusk-reveal flex flex-col rounded-card p-8 {{ isFeatured ? 'rc-bg-primary shadow-lift' : 'border border-line bg-surface shadow-soft' }}">
+                {% if tier.name|default('') %}<div class="dusk-eyebrow mb-4">{{ tier.name }}</div>{% endif %}
+                {% if tier.price|default('') %}<div class="mb-1 font-display text-5xl font-semibold leading-none tracking-tight text-ink">{{ tier.price }}</div>{% endif %}
+                {% if tier.period|default('') %}<div class="text-muted {{ tier.tagline|default('') ? 'mb-1' : 'mb-6' }}">{{ tier.period }}</div>{% endif %}
+                {% if tier.tagline|default('') %}<div class="mb-6 text-muted">{{ tier.tagline }}</div>{% endif %}
+                {% set features = [] %}
+                {% for line in tier.features|default('')|split("\n") %}
+                    {% if line|trim %}{% set features = features|merge([line|trim]) %}{% endif %}
+                {% endfor %}
+                {% if features %}
+                    <ul class="mb-8 flex flex-col gap-3 border-t border-line pt-6">
+                        {% for feature in features %}
+                            <li class="flex items-start gap-3">
+                                <span class="mt-0.5 inline-flex size-5 flex-none items-center justify-center rounded-full bg-primary-soft text-primary">{{ rc_icon('check', 13)|raw }}</span>
+                                <span>{{ feature }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                {% if tier.cta_label|default('') and url %}
+                    <a class="dusk-btn mt-auto w-full {{ isFeatured ? 'dusk-btn-primary' : 'dusk-btn-outline' }}" href="{{ url }}">{{ tier.cta_label }}</a>
+                {% endif %}
+            </div>
+        {% else %}
+            {% if preview %}<div class="rc-pv-placeholder col-span-full">Pricing table: add tiers.</div>{% endif %}
+        {% endfor %}
+    </div>
+</div>

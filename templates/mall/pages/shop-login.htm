@@ -1,0 +1,19 @@
+url = "/shop/login"
+layout = "shop"
+title = "Login"
+
+[session]
+security = "guest"
+redirect = "shop-account"
+
+[signUp]
+==
+// Mall's signUp redirect is a URL, not a page name; resolve it so a login lands on the account page
+function onInit()
+{
+    $this->signUp->setProperty('redirect', $this->pageUrl('shop-account'));
+}
+==
+{% partial 'site/mall-page' page='login' body %}
+    {% component 'signUp' %}
+{% endpartial %}

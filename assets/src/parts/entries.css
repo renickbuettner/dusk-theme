@@ -1,0 +1,45 @@
+@layer components {
+    .dusk-entries-grid {
+        display: grid;
+        grid-template-columns: repeat(var(--per-row-mobile, 1), minmax(0, 1fr));
+        gap: var(--dusk-gap);
+    }
+
+    @media (min-width: 48rem) {
+        .dusk-entries-grid { grid-template-columns: repeat(var(--per-row-tablet, 2), minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 64rem) {
+        .dusk-entries-grid { grid-template-columns: repeat(var(--per-row-desktop, 3), minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 87.5rem) {
+        .dusk-entries-grid { grid-template-columns: repeat(var(--per-row-wide, 3), minmax(0, 1fr)); }
+    }
+
+    .dusk-pager-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.75rem;
+        height: 2.75rem;
+        padding-inline: 0.75rem;
+        border: 1px solid var(--dusk-line);
+        border-radius: var(--dusk-r-btn);
+        color: var(--dusk-ink);
+        font-weight: 600;
+        text-decoration: none;
+        transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+
+    .dusk-pager-link:hover {
+        border-color: var(--dusk-primary-ui);
+        color: var(--dusk-primary-ui);
+    }
+
+    .dusk-pager-link.is-current {
+        border-color: var(--dusk-primary-ui);
+        background: var(--dusk-primary-ui);
+        color: var(--dusk-on-primary);
+    }
+}

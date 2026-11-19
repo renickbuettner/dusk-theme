@@ -1,0 +1,23 @@
+handle: blog-slider
+name: 'Blog posts slider'
+icon: icon-newspaper-o
+group: Dusk
+version: 1
+settings: true
+fields:
+  count:
+    label: 'Number of posts'
+    type: dropdown
+    options:
+      '3': '3'
+      '6': '6'
+      '9': '9'
+    default: '6'
+  show_excerpt:
+    label: 'Show excerpts'
+    type: switch
+    default: true
+  empty_text:
+    label: 'Empty message'
+    type: text
+    comment: 'Shown when there are no published posts. Leave empty to hide the block entirely.'

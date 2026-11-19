@@ -1,0 +1,50 @@
+handle: pricing-table
+name: 'Pricing table'
+icon: icon-money
+group: Dusk
+version: 1
+settings: true
+fields:
+  tiers:
+    label: 'Tiers'
+    type: repeater
+    titleFrom: name
+    fields:
+      name:
+        label: 'Name'
+        type: text
+        commentAbove: 'Plan name, e.g. "Starter".'
+      price:
+        translatable: false
+        label: 'Price'
+        type: text
+        commentAbove: 'The amount, e.g. "€19".'
+      period:
+        label: 'Period'
+        type: text
+        commentAbove: 'Shown under the amount, e.g. "per month". Optional.'
+      tagline:
+        label: 'Tagline'
+        type: text
+        commentAbove: 'Short line instead of / after the period, e.g. "For side projects".'
+      features:
+        label: 'Features'
+        type: textarea
+        size: small
+        commentAbove: 'One feature per line — each gets a checkmark.'
+      cta_label:
+        label: 'Button label'
+        type: text
+      cta_url:
+        label: 'Button URL'
+        type: pagefinder
+        singleMode: true
+        allowCustomUrl: true
+        translatable: false
+      featured:
+        label: 'Featured'
+        type: dropdown
+        options:
+          'no': 'No'
+          'yes': 'Yes (highlighted card)'
+        default: 'no'

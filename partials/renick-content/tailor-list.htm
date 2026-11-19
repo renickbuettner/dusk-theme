@@ -1,0 +1,97 @@
+{% set view = data.view in ['list', 'cards', 'grid'] ? data.view : 'cards' %}
+{% set mode = data.mode in ['limit', 'pagination', 'infinite'] ? data.mode : 'limit' %}
+{% set items = data.items is iterable ? data.items : [] %}
+{% set pager = data.pager is iterable ? data.pager : {page: 1, last_page: 1, total: 0, prev_url: '', next_url: '', pages: []} %}
+{% set gridView = view != 'list' %}
+{% set fragment = data.fragment|default('') == 'items' %}
+{% set label = (data.button_label|default(''))|trim %}
+{% if label == '' %}{% set label = rc_t('block.front.tailor_list_more', {}, locale) %}{% endif %}
+{# `is defined` on purpose: an absent key takes the default, an explicitly cleared picker stays iconless #}
+{% set icon = data.button_icon is defined ? (data.button_icon ~ '')|trim : 'chevron-right' %}
+{% set btnIcon = rc_icon(icon, 16, 'transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none') %}
+{% set thumbSize = data.thumb_size is iterable ? data.thumb_size : [640, 360] %}
+{# data.columns holds Bootstrap spans per breakpoint (12 = one per row); the grid wants items per row #}
+{% set spans = data.columns is iterable ? data.columns : {} %}
+{% set perRow = {
+    mobile: (12 / max(1, spans.mobile|default(12)))|round,
+    tablet: (12 / max(1, spans.tablet|default(6)))|round,
+    desktop: (12 / max(1, spans.desktop|default(4)))|round,
+    wide: (12 / max(1, spans.wide|default(4)))|round
+} %}
+
+{% set itemsHtml %}
+    {% for item in items %}
+        <li class="rc-entries-item group">
+            {% if view == 'cards' %}
+                <article class="dusk-card flex w-full min-w-0 flex-col overflow-hidden transition duration-300 ease-[var(--ease-calm)] hover:-translate-y-1 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+            {% elseif view == 'grid' %}
+                <article class="flex w-full min-w-0 flex-col">
+            {% else %}
+                <article class="flex w-full min-w-0 flex-col gap-4 sm:flex-row sm:gap-6">
+            {% endif %}
+            {% if item.thumb %}
+                {% set mediaClass = view == 'cards' ? 'aspect-video' : (view == 'grid' ? 'mb-4 aspect-square rounded-media' : 'aspect-video rounded-media sm:aspect-[4/3] sm:w-44 sm:flex-none') %}
+                {% if item.url %}<a class="block overflow-hidden bg-sunken {{ mediaClass }}" href="{{ item.url|rc_url }}" tabindex="-1" aria-hidden="true">{% else %}<span class="block overflow-hidden bg-sunken {{ mediaClass }}">{% endif %}
+                    <img class="size-full object-cover transition-transform duration-500 ease-[var(--ease-calm)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100" src="{{ item.thumb }}" alt="" width="{{ thumbSize[0] }}" height="{{ thumbSize[1] }}" loading="lazy" decoding="async">
+                {% if item.url %}</a>{% else %}</span>{% endif %}
+            {% endif %}
+            <div class="flex min-w-0 flex-1 flex-col gap-2{{ view == 'cards' ? ' p-6 sm:p-7' }}">
+                <h3 class="m-0 font-display font-semibold tracking-tight text-ink {{ view == 'grid' ? 'text-base' : 'text-xl' }}">{% if item.url %}<a class="text-ink no-underline transition-colors hover:text-primary" href="{{ item.url|rc_url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+                {% if item.excerpt %}<p class="m-0 flex-1 text-muted{{ view == 'grid' ? ' line-clamp-2 text-[0.9375rem]' }}">{{ item.excerpt }}</p>{% endif %}
+                {% if item.url %}
+                    <a class="mt-auto inline-flex items-center gap-1.5 self-start pt-1 font-semibold text-primary no-underline hover:underline{{ view == 'grid' ? ' text-[0.9375rem]' }}" href="{{ item.url|rc_url }}">{{ label }}{% if btnIcon %} {{ btnIcon|raw }}{% endif %}</a>
+                {% endif %}
+            </div>
+            </article>
+        </li>
+    {% endfor %}
+{% endset %}
+
+{% if fragment %}
+    {{ itemsHtml|raw }}
+{% else %}
+<div {{ attributes|raw }}>
+    {% if data.error|default('') %}
+        {% if preview %}<div class="rc-pv-placeholder">{{ rc_t('block.front.tailor_list_' ~ data.error, {}, locale) }}</div>{% else %}<!-- tailor-list: {{ data.error }} -->{% endif %}
+    {% elseif items is empty %}
+        {% if preview %}<div class="rc-pv-placeholder">{{ rc_t('block.front.tailor_list_empty', {}, locale) }}</div>{% endif %}
+    {% else %}
+        <div class="rc-entries rc-entries--{{ view }}"
+             {% if mode == 'infinite' and not preview and data.payload|default('') %}
+             data-rc-tailor-list
+             data-rc-handler="tailorList::onLoadMore"
+             data-rc-payload="{{ data.payload }}"
+             data-rc-page="{{ pager.page }}"
+             data-rc-last="{{ pager.last_page }}"
+             data-rc-loading="{{ rc_t('block.front.tailor_list_loading', {}, locale) }}"
+             data-rc-error="{{ rc_t('block.front.tailor_list_load_failed', {}, locale) }}"
+             {% endif %}>
+            {% if gridView %}
+                <ul class="rc-entries-items dusk-entries-grid" role="list" style="--per-row-mobile: {{ perRow.mobile }}; --per-row-tablet: {{ perRow.tablet }}; --per-row-desktop: {{ perRow.desktop }}; --per-row-wide: {{ perRow.wide }};">{{ itemsHtml|raw }}</ul>
+            {% else %}
+                <ul class="rc-entries-items divide-y divide-line [&>li]:py-6 [&>li:first-child]:pt-0 [&>li:last-child]:pb-0" role="list">{{ itemsHtml|raw }}</ul>
+            {% endif %}
+            {% if mode == 'pagination' and pager.last_page > 1 %}
+                <nav class="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label="{{ rc_t('block.front.tailor_list_pager', {}, locale) }}">
+                    {% if pager.prev_url %}<a class="dusk-pager-link gap-1.5 px-4" href="{{ pager.prev_url }}" rel="prev">{{ rc_icon('chevron-left', 16) }}<span>{{ rc_t('block.front.tailor_list_prev', {}, locale) }}</span></a>{% endif %}
+                    {% for entry in pager.pages %}
+                        {% if entry.n is null %}
+                            <span class="px-1 text-muted" aria-hidden="true">…</span>
+                        {% elseif entry.current %}
+                            <span class="dusk-pager-link is-current" aria-current="page">{{ entry.n }}</span>
+                        {% else %}
+                            <a class="dusk-pager-link" href="{{ entry.url }}" aria-label="{{ rc_t('block.front.tailor_list_page', {n: entry.n}, locale) }}">{{ entry.n }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    {% if pager.next_url %}<a class="dusk-pager-link gap-1.5 px-4" href="{{ pager.next_url }}" rel="next"><span>{{ rc_t('block.front.tailor_list_next', {}, locale) }}</span>{{ rc_icon('chevron-right', 16) }}</a>{% endif %}
+                </nav>
+            {% elseif mode == 'infinite' and pager.next_url %}
+                <div class="rc-entries-more">
+                    <a class="dusk-btn dusk-btn-outline aria-disabled:pointer-events-none aria-disabled:opacity-60" href="{{ pager.next_url }}" data-rc-more rel="next">{{ rc_t('block.front.tailor_list_load_more', {}, locale) }}</a>
+                    <p class="rc-entries-status" role="status" aria-live="polite"></p>
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endif %}

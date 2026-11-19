@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 7 32 32" fill="none">
+  <style>.c{color:#4f6b52}@media (prefers-color-scheme:dark){.c{color:#9dba98}}</style>
+  <g class="c">
+    <path d="M20 35c0-10 3-18 12-25-11 1-17 7-18 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M18.5 33C11 31 7 24 9 14c6 3 10 8 9.5 19Z" fill="currentColor" opacity=".9"/>
+    <path d="M21 26c2-7 6-12 12-16-1 9-5 14-12 16Z" fill="currentColor" opacity=".55"/>
+  </g>
+</svg>
