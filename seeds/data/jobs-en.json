@@ -1,0 +1,602 @@
+[
+    {
+        "id": 1,
+        "title": "Senior PHP engineer (October CMS)",
+        "slug": "senior-php-engineer",
+        "is_enabled": 1,
+        "published_at": "2026-09-01 09:00:00",
+        "valid_through": "2026-12-31 00:00:00",
+        "department": "Engineering",
+        "excerpt": "Own the renderer and the REST API behind the block editor. Laravel, October CMS and a love for boring, reliable code.",
+        "cover": "dusk/studio.jpg",
+        "employment_type": "FULL_TIME",
+        "workplace_type": "remote",
+        "applicant_location": "Europe",
+        "job_city": "",
+        "job_region": "",
+        "job_country": "",
+        "salary_min": 62000,
+        "salary_max": 82000,
+        "salary_currency": "EUR",
+        "salary_unit": "YEAR",
+        "hiring_org_name": "Dusk Studio",
+        "apply_url": "october://cms-page@link/page?path=contact",
+        "meta_title": "Senior PHP engineer (October CMS)",
+        "meta_description": "Own the renderer and REST API of the Renick.Content block editor. Remote within Europe.",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_j101",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "About the role",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j102",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>You look after the parts of the editor nobody sees: the renderer, the caches and the REST API. When they work, editors never think about them, and that is the goal.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j103",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "What you will do",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j104",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<ul><li>Design and ship renderer features end to end.</li><li>Keep the block document format stable and well tested.</li><li>Review pull requests with care and kindness.</li></ul>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j105",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "What you bring",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j106",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<ul><li>Several years of PHP, ideally with Laravel or October CMS.</li><li>A habit of writing tests before fixing bugs.</li><li>Clear written English.</li></ul>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j107",
+                    "type": "info-banner",
+                    "enabled": true,
+                    "data": {
+                        "level": "secondary",
+                        "title": "How to apply",
+                        "text": "Send a short note and one thing you are proud of. No cover letter template needed.",
+                        "animated": "yes"
+                    },
+                    "settings": {
+                        "spacing_top": "md"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    },
+    {
+        "id": 2,
+        "title": "Product designer",
+        "slug": "product-designer",
+        "is_enabled": 1,
+        "published_at": "2026-09-01 09:00:00",
+        "valid_through": "2026-12-31 00:00:00",
+        "department": "Design",
+        "excerpt": "Shape the editor and the demo themes, from the inspector panel to the first page a new user sees.",
+        "cover": "dusk/team.jpg",
+        "employment_type": "FULL_TIME",
+        "workplace_type": "hybrid",
+        "applicant_location": "",
+        "job_city": "Lisbon",
+        "job_region": "Lisbon",
+        "job_country": "PT",
+        "salary_min": 48000,
+        "salary_max": 64000,
+        "salary_currency": "EUR",
+        "salary_unit": "YEAR",
+        "hiring_org_name": "Dusk Studio",
+        "apply_url": "october://cms-page@link/page?path=contact",
+        "meta_title": "Product designer",
+        "meta_description": "Design the Renick.Content editor and its demo themes. Hybrid in Lisbon.",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_j201",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "About the role",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j202",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>You design the editor and the themes that show it off. You care about calm interfaces, sensible defaults and the details that make a tool feel quiet.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j203",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "What you will do",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j204",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<ul><li>Design new blocks and their inspector forms.</li><li>Evolve the Dusk and Dawn design systems.</li><li>Run small usability sessions with real editors.</li></ul>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j205",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "What you bring",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j206",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<ul><li>A portfolio with product work, not only marketing pages.</li><li>Comfort with design tokens and responsive layouts.</li><li>Curiosity about how editors actually work.</li></ul>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j207",
+                    "type": "info-banner",
+                    "enabled": true,
+                    "data": {
+                        "level": "secondary",
+                        "title": "How to apply",
+                        "text": "Send a short note and one thing you are proud of. No cover letter template needed.",
+                        "animated": "yes"
+                    },
+                    "settings": {
+                        "spacing_top": "md"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    },
+    {
+        "id": 3,
+        "title": "Content strategist (part-time)",
+        "slug": "content-strategist",
+        "is_enabled": 1,
+        "published_at": "2026-09-01 09:00:00",
+        "valid_through": "2026-12-31 00:00:00",
+        "department": "Content",
+        "excerpt": "Write the guides, release notes and demo copy that teach people to build calm pages.",
+        "cover": "dusk/sage.jpg",
+        "employment_type": "PART_TIME",
+        "workplace_type": "onsite",
+        "applicant_location": "",
+        "job_city": "Lisbon",
+        "job_region": "Lisbon",
+        "job_country": "PT",
+        "salary_min": "",
+        "salary_max": "",
+        "salary_currency": "",
+        "salary_unit": "YEAR",
+        "hiring_org_name": "Dusk Studio",
+        "apply_url": "october://cms-page@link/page?path=contact",
+        "meta_title": "Content strategist (part-time)",
+        "meta_description": "Write guides, release notes and demo copy for the Renick.Content editor. Part-time in Lisbon.",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_j301",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "About the role",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j302",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>You write the words around the product: the blog, the field guide and every line of demo content. Three days a week, in the studio.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j303",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "What you will do",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j304",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<ul><li>Plan and write two blog posts a month.</li><li>Keep the demo content fresh and useful.</li><li>Turn support questions into guides.</li></ul>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j305",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "What you bring",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j306",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<ul><li>A portfolio of clear, warm writing.</li><li>Experience with a CMS, any CMS.</li><li>Fluent English; Portuguese is a bonus.</li></ul>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j307",
+                    "type": "info-banner",
+                    "enabled": true,
+                    "data": {
+                        "level": "secondary",
+                        "title": "How to apply",
+                        "text": "Send a short note and one thing you are proud of. No cover letter template needed.",
+                        "animated": "yes"
+                    },
+                    "settings": {
+                        "spacing_top": "md"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    },
+    {
+        "id": 4,
+        "title": "Customer care lead",
+        "slug": "customer-care-lead",
+        "is_enabled": 1,
+        "published_at": "2026-09-01 09:00:00",
+        "valid_through": "2026-12-31 00:00:00",
+        "department": "Support",
+        "excerpt": "Answer questions from editors and developers, and turn every ticket into a better default.",
+        "cover": "dusk/hands.jpg",
+        "employment_type": "FULL_TIME",
+        "workplace_type": "remote",
+        "applicant_location": "Europe",
+        "job_city": "",
+        "job_region": "",
+        "job_country": "",
+        "salary_min": 45000,
+        "salary_max": 58000,
+        "salary_currency": "EUR",
+        "salary_unit": "YEAR",
+        "hiring_org_name": "Dusk Studio",
+        "apply_url": "october://cms-page@link/page?path=contact",
+        "meta_title": "Customer care lead",
+        "meta_description": "Lead customer care for the Renick.Content block editor. Remote within Europe.",
+        "content": {
+            "blocks": [
+                {
+                    "id": "b_j401",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "About the role",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j402",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<p>You are the first person our customers talk to. You answer with patience, reproduce problems carefully and bring what you learn back to the team.</p>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j403",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "What you will do",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j404",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<ul><li>Answer support emails within one working day.</li><li>Reproduce bugs and write clear reports.</li><li>Grow the help center with the team.</li></ul>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j405",
+                    "type": "heading",
+                    "enabled": true,
+                    "data": {
+                        "text": "What you bring",
+                        "level": "h2"
+                    },
+                    "settings": {
+                        "spacing_top": "lg",
+                        "spacing_bottom": "xs"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j406",
+                    "type": "richtext",
+                    "enabled": true,
+                    "data": {
+                        "html": "<ul><li>Experience in customer support for a software product.</li><li>Enough technical curiosity to read a stack trace.</li><li>Calm under pressure.</li></ul>"
+                    },
+                    "settings": {},
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "b_j407",
+                    "type": "info-banner",
+                    "enabled": true,
+                    "data": {
+                        "level": "secondary",
+                        "title": "How to apply",
+                        "text": "Send a short note and one thing you are proud of. No cover letter template needed.",
+                        "animated": "yes"
+                    },
+                    "settings": {
+                        "spacing_top": "md"
+                    },
+                    "visibility": {
+                        "from": null,
+                        "until": null,
+                        "sites": null
+                    },
+                    "children": []
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,23 @@
+/* noUiSlider (price range). Unlayered on purpose: its own stylesheet is unlayered and would otherwise win. */
+:is(.mall-shop, .mall-modal) .noUi-target { border: 0; border-radius: 999px; background: var(--dusk-line); box-shadow: none; height: 6px; }
+:is(.mall-shop, .mall-modal) .noUi-connect { background: var(--dusk-primary-ui); }
+/* noUiSlider's `.noUi-horizontal .noUi-handle` loads after this file; the extra class keeps the handle round */
+:is(.mall-shop, .mall-modal) .noUi-horizontal .noUi-handle,
+:is(.mall-shop, .mall-modal) .noUi-handle {
+    width: 18px;
+    height: 18px;
+    top: -6px;
+    right: -9px;
+    border: 2px solid var(--dusk-primary-ui);
+    border-radius: 50%;
+    background: var(--mall-surface);
+    box-shadow: 0 1px 3px color-mix(in oklab, var(--dusk-ink) 18%, transparent);
+    cursor: grab;
+}
+:is(.mall-shop, .mall-modal) .noUi-handle:active { cursor: grabbing; }
+:is(.mall-shop, .mall-modal) .noUi-handle::before,
+:is(.mall-shop, .mall-modal) .noUi-handle::after { display: none; }
+:is(.mall-shop, .mall-modal) .noUi-handle:focus-visible { outline: 2px solid var(--dusk-primary-ui); outline-offset: 2px; }
+/* noUiSlider prints its scale labels in #999 (2.8:1) */
+:is(.mall-shop, .mall-modal) .noUi-value { color: var(--dusk-muted); font-size: .8rem; }
+:is(.mall-shop, .mall-modal) .noUi-marker { background: var(--dusk-line); }

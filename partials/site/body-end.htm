@@ -1,0 +1,6 @@
+{% partial 'site/footer' %}
+
+<script src="{{ duskScripts }}" defer></script>
+{# `turbo` is required: plain {% framework %} omits the router and leaves the view-transition meta inert. #}
+{% framework turbo %}
+{% scripts %}

@@ -1,0 +1,12 @@
+{# Starts with the marker accordion.htm splits on; keep `<details data-rc-acc ` first #}
+{% set hl = data.heading_level|default('h2') %}
+{% set hl = hl in ['h2', 'h3', 'h4', 'h5', 'h6'] ? hl : 'h2' %}
+<details data-rc-acc name="__RC_ACC__" {{ rc_partial('_attrs', {attributes: attributes, cls: 'dusk-acc-item group/acc '}) }}>
+    <summary class="dusk-acc-summary flex cursor-pointer list-none items-center gap-4 [&::-webkit-details-marker]:hidden">
+        <{{ hl }} class="m-0 flex flex-1 items-center font-display text-lg font-semibold leading-snug tracking-normal text-ink transition-colors duration-200 group-open/acc:text-primary">
+            {{- rc_icon(data.title_icon|default(''), 18, 'rc-acc-icon') }}{{ data.title|default('') -}}
+        </{{ hl }}>
+        <span class="grid size-9 flex-none place-items-center rounded-full bg-primary-soft text-primary transition-transform duration-300 ease-[var(--ease-calm)] group-open/acc:rotate-45" aria-hidden="true">{{ rc_icon('plus', 18) }}</span>
+    </summary>
+    <div class="dusk-acc-body text-muted">{{ children|default('')|raw }}</div>
+</details>

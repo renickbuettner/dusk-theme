@@ -1,0 +1,52 @@
+{% set variant = (data.variant in ['plain']) ? data.variant : 'cards' %}
+
+{% set columns = (data.columns|default('2')) ~ '' %}
+{% set columns = (columns in ['1', '2', '3']) ? columns : '2' %}
+{% set gridCls = {'1': 'grid-cols-1', '2': 'grid-cols-1 md:grid-cols-2', '3': 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}[columns] %}
+{% set wide = columns == '1' %}
+{% set cards = variant == 'cards' %}
+{# Drawn star: the Dusk body fonts carry no ★ glyph #}
+{% set star = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>' %}
+
+{% set items = (data.items is iterable ? data.items : [])|filter(i => (i.quote|default('')|trim) or (i.author|default('')|trim)) %}
+<div {{ attributes|raw }}>
+    <div class="rc-testimonials-grid grid gap-[clamp(1.25rem,3vw,2rem)] {{ gridCls }}">
+        {% for item in items %}
+            {% set quote = (item.quote|default(''))|trim %}
+            {% set author = (item.author|default(''))|trim %}
+            {% set role = (item.role|default(''))|trim %}
+            {% set avatar = (item.avatar|default(''))|trim %}
+            {% set rating = (item.rating|default('')) ~ '' %}
+            {% set rating = (rating matches '/^[1-5]$/') ? (rating + 0) : 0 %}
+            {% set portrait = wide and avatar %}
+            <div class="rc-testimonial-col min-w-0">
+                <figure class="rc-testimonial relative m-0 h-full{{ cards ? ' rc-testimonial--cards dusk-card-soft p-7 sm:p-9' : ' border-t border-line pt-7' }}{{ portrait ? ' grid items-center gap-x-7 gap-y-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:grid-rows-[1fr_auto_auto_1fr] sm:gap-x-10 sm:gap-y-0' : ' flex flex-col' }}">
+                    {% if portrait %}
+                        <img src="{{ avatar|rc_resize(400, 400, {mode: 'crop', quality: 70}) }}" alt="{{ author }}" width="200" height="200" loading="lazy" fetchpriority="low" class="rc-testimonial-avatar size-28 rounded-full object-cover sm:row-span-4 sm:size-44 lg:size-52">
+                    {% endif %}
+                    {# h-auto beats the plugin's .rc-testimonial-body height: 100%, which would push the figcaption out of the card #}
+                    <div class="rc-testimonial-body flex h-auto flex-col gap-5{{ portrait ? ' sm:col-start-2 sm:row-start-2' }}">
+                        <div class="flex items-start justify-between gap-4">
+                            <span class="rc-quote-mark font-display text-[4.5rem] leading-[0.55] text-accent/70 select-none{{ wide ? '' : ' -mb-4' }}" aria-hidden="true">&ldquo;</span>
+                            {% if rating > 0 %}
+                                <div class="rc-testimonial-rating flex gap-0.5 text-base leading-none text-accent-ink" role="img" aria-label="{{ rc_t('block.front.testimonials_rating', {'rating': rating}, locale) }}">
+                                    {% for i in 1..5 %}<span class="rc-star{% if i > rating %} rc-star--empty text-line{% endif %}" aria-hidden="true">{{ star|raw }}</span>{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        {% if quote %}<blockquote class="rc-testimonial-quote font-display text-ink tracking-[-0.01em] {{ wide ? 'text-[clamp(1.375rem,2.4vw,1.875rem)] leading-[1.35]' : 'text-[1.1875rem] leading-[1.5]' }}"><p>{{ quote }}</p></blockquote>{% endif %}
+                    </div>
+                    {% if author or role or (avatar and not wide) %}
+                        <figcaption class="rc-testimonial-cite flex items-center gap-3.5{{ portrait ? ' pt-1 sm:col-start-2 sm:row-start-3 sm:pt-6' : ' mt-auto pt-6' }}">
+                            {% if avatar and not wide %}<img src="{{ avatar|rc_resize(96, 96, {mode: 'crop'}) }}" alt="{{ author }}" width="96" height="96" loading="lazy" fetchpriority="low" class="rc-testimonial-avatar size-12 flex-none rounded-full object-cover">{% endif %}
+                            <span class="rc-testimonial-meta flex flex-col leading-snug">
+                                {% if author %}<span class="rc-testimonial-author font-semibold text-ink">{{ author }}</span>{% endif %}
+                                {% if role %}<cite class="rc-testimonial-role text-sm not-italic text-muted">{{ role }}</cite>{% endif %}
+                            </span>
+                        </figcaption>
+                    {% endif %}
+                </figure>
+            </div>
+        {% endfor %}
+    </div>
+</div>

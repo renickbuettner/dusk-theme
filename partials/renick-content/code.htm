@@ -1,0 +1,20 @@
+{# Execute mode emits data.code with |raw by design (trusted editors only); do not add sanitization #}
+{% set execute = data.mode|default('display') == 'execute' %}
+{% if execute %}
+{# The root shares the plugin's .rc-code class, which sets a monospace font #}
+<div {{ rc_partial('_attrs', {attributes: attributes, cls: 'font-sans text-base '}) }}>{{ data.code|default('')|raw }}</div>
+{% else %}
+{% set lang = data.language|default('plain') %}
+{% set lang = lang in ['html', 'css', 'js', 'php', 'twig', 'plain'] ? lang : 'plain' %}
+<figure {{ rc_partial('_attrs', {attributes: attributes, cls: 'font-sans text-base '}) }}>
+    {# rc-bg-dark re-maps the tokens: code stays on a dark surface in both colour modes #}
+    <div class="rc-code-window rc-bg-dark overflow-hidden rounded-media border border-line shadow-soft">
+        <div class="flex items-center gap-1.5 border-b border-line px-5 py-3" aria-hidden="true">
+            <span class="size-2.5 rounded-full bg-ink/20"></span><span class="size-2.5 rounded-full bg-ink/20"></span><span class="size-2.5 rounded-full bg-ink/20"></span>
+            <span class="ms-auto font-sans text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-muted">{{ lang }}</span>
+        </div>
+        <pre class="rc-code-pre overflow-x-auto rounded-none bg-transparent text-ink px-5 py-4 font-mono text-[0.875rem] leading-relaxed sm:px-6 sm:py-5" data-lang="{{ lang }}"><code class="rc-code" data-lang="{{ lang }}">{{ data.code|default('') }}</code></pre>
+    </div>
+    {% if data.caption %}<figcaption class="rc-code-caption mt-3 text-sm text-muted">{{ data.caption }}</figcaption>{% endif %}
+</figure>
+{% endif %}

@@ -1,0 +1,199 @@
+@layer components {
+    .dusk-form {
+        --bs-success-bg-subtle: var(--dusk-primary-soft);
+        --bs-success-text-emphasis: var(--dusk-ink);
+        --bs-success: var(--dusk-primary-ui);
+        --bs-danger: var(--dusk-danger);
+        --bs-danger-bg-subtle: color-mix(in oklab, var(--dusk-danger) 12%, var(--dusk-surface));
+        --bs-danger-text-emphasis: var(--dusk-danger);
+    }
+
+    .dusk-form .rc-form-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem 1rem;
+        min-width: 0;
+    }
+
+    @media (min-width: 40rem) {
+        .rc-form .rc-form-fields {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .dusk-form.rc-form-sent .rc-form-fields {
+        display: none;
+    }
+
+    .dusk-form .rc-form-success {
+        scroll-margin-top: calc(16rem + var(--dusk-bar));
+        padding: 1.5rem;
+        border: 1px solid var(--dusk-line);
+        border-radius: var(--dusk-r-card);
+        background: var(--dusk-surface);
+        box-shadow: var(--shadow-soft);
+        color: var(--dusk-ink);
+        font-size: 1.0625rem;
+        font-weight: 500;
+    }
+
+    .dusk-form .rc-form-error {
+        margin-bottom: 1.25rem;
+        border-radius: var(--dusk-r-field);
+        font-weight: 500;
+    }
+
+    .dusk-form .rc-form-comment {
+        margin-top: 0.5rem;
+    }
+
+    .dusk-label {
+        display: grid;
+        gap: 0.5rem;
+        color: var(--dusk-ink);
+    }
+
+    .dusk-label > span:first-child {
+        display: block;
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+
+    .dusk-check {
+        display: inline-flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        line-height: 1.5;
+        cursor: pointer;
+    }
+
+    .dusk-check input {
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-top: 0.1rem;
+        accent-color: var(--dusk-primary-ui);
+        cursor: pointer;
+    }
+
+    .dusk-check input:focus-visible,
+    .dusk-file:focus-visible::file-selector-button {
+        outline: 2px solid var(--dusk-primary-ui);
+        outline-offset: 2px;
+    }
+
+    .dusk-check--switch input {
+        appearance: none;
+        position: relative;
+        width: 2.5rem;
+        height: 1.4rem;
+        margin-top: 0;
+        border-radius: 999px;
+        background: var(--dusk-line);
+        transition: background-color 0.2s var(--ease-calm);
+    }
+
+    .dusk-check--switch input::after {
+        content: "";
+        position: absolute;
+        top: 0.2rem;
+        left: 0.2rem;
+        width: 1rem;
+        height: 1rem;
+        border-radius: 999px;
+        background: var(--dusk-surface);
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+        transition: transform 0.2s var(--ease-calm);
+    }
+
+    .dusk-check--switch input:checked {
+        background: var(--dusk-primary-ui);
+    }
+
+    .dusk-check--switch input:checked::after {
+        transform: translateX(1.1rem);
+    }
+
+    .dusk-select {
+        position: relative;
+        display: block;
+    }
+
+    .dusk-select select {
+        appearance: none;
+        padding-inline-end: 2.75rem;
+        cursor: pointer;
+    }
+
+    .dusk-select > svg {
+        position: absolute;
+        top: 50%;
+        right: 1rem;
+        transform: translateY(-50%);
+        color: var(--dusk-muted);
+        pointer-events: none;
+    }
+
+    .dusk-file {
+        padding-block: 0.55rem;
+        font-size: 0.9375rem;
+        color: var(--dusk-muted);
+        cursor: pointer;
+    }
+
+    .dusk-file::file-selector-button {
+        margin-inline-end: 0.9rem;
+        padding: 0.45rem 1rem;
+        border: 0;
+        border-radius: var(--dusk-r-btn);
+        background: var(--dusk-primary-soft);
+        color: var(--dusk-primary-ui);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s var(--ease-calm);
+    }
+
+    .dusk-file:hover::file-selector-button {
+        background: color-mix(in oklab, var(--dusk-primary-ui) 22%, var(--dusk-surface));
+    }
+
+    /* The captcha input is created by forms.ts with Bootstrap's class name. */
+    .dusk-form .form-control {
+        display: block;
+        width: 100%;
+        min-height: 3rem;
+        padding: 0.7rem 1rem;
+        border: 1px solid var(--dusk-line);
+        border-radius: var(--dusk-r-field);
+        background: var(--dusk-surface);
+        color: var(--dusk-ink);
+        font: inherit;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .dusk-form .form-control:focus {
+        outline: none;
+        border-color: var(--dusk-primary-ui);
+        box-shadow: 0 0 0 4px color-mix(in oklab, var(--dusk-primary-ui) 18%, transparent);
+    }
+
+    .dusk-form .rc-form-captcha {
+        margin: 0;
+    }
+
+    .dusk-form .rc-form-captcha label {
+        gap: 0.5rem;
+    }
+
+    .dusk-form .rc-form-captcha-label {
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+
+    .dusk-form .rc-form-field-error {
+        font-weight: 500;
+    }
+}

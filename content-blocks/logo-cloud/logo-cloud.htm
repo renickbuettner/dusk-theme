@@ -1,0 +1,33 @@
+{% set tiles = data.layout|default('row') == 'tiles' %}
+{% set mono = data.dark_style|default('mono') != 'original' %}
+{% set logos = [] %}
+{% for logo in data.logos|default([]) %}
+    {% if logo.image|default('') %}{% set logos = logos|merge([logo]) %}{% endif %}
+{% endfor %}
+{% set imgClass = 'dusk-logo h-9 w-auto max-w-40 object-contain sm:h-10' ~ (mono ? ' dusk-logo--mono' : '') %}
+<div {{ attributes|raw }}>
+    {% if logos %}
+        {% if data.heading|default('') %}<p class="mb-8 text-center text-[0.9375rem] font-medium text-muted">{{ data.heading }}</p>{% endif %}
+        <ul class="m-0 grid list-none p-0 {{ tiles ? 'grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]' : 'grid-cols-2 items-center gap-x-10 gap-y-8 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-14' }}">
+            {% for logo in logos %}
+                {% set url = logo.name|default('') ? logo.url|default('')|rc_url : '' %}
+                {% set box = tiles ? 'flex h-24 items-center justify-center rounded-media border border-line bg-surface px-6' : 'flex items-center justify-center' %}
+                {% set dims = rc_image_size(logo.image) %}
+                {% set img %}<img class="{{ imgClass }}" src="{{ logo.image|media }}" alt="{{ logo.name|default('') }}"{% if dims %} width="{{ dims[0] }}" height="{{ dims[1] }}"{% else %} width="200" height="60"{% endif %} loading="lazy" fetchpriority="low">{% endset %}
+                <li class="flex justify-center">
+                    {% if url %}
+                        <a class="group {{ box }} w-full rounded-chip focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" href="{{ url }}">
+                            {{ img }}
+                        </a>
+                    {% else %}
+                        <span class="group {{ box }} w-full">
+                            {{ img }}
+                        </span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% elseif preview %}
+        <div class="rc-pv-placeholder">Logo cloud: add logos from the media library.</div>
+    {% endif %}
+</div>

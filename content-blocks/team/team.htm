@@ -1,0 +1,53 @@
+{% set cards = data.layout|default('grid') == 'cards' %}
+{% set columns = data.columns|default('3') in ['2', '3', '4'] ? data.columns|default('3') : '3' %}
+{% set gridClass = { '2': 'sm:grid-cols-2', '3': 'sm:grid-cols-2 lg:grid-cols-3', '4': 'sm:grid-cols-2 lg:grid-cols-4' }[columns] %}
+{% set linkedinIcon %}<svg class="rc-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></svg>{% endset %}
+<div {{ attributes|raw }}>
+    {% if data.heading|default('') or data.lead|default('') %}
+        <div class="mx-auto mb-12 max-w-2xl text-center">
+            {% if data.heading|default('') %}<h2 class="mb-4 font-display text-[clamp(2rem,3.6vw,2.75rem)] font-semibold leading-tight tracking-tight text-ink">{{ data.heading }}</h2>{% endif %}
+            {% if data.lead|default('') %}<p class="dusk-lead m-0">{{ data.lead|nl2br }}</p>{% endif %}
+        </div>
+    {% endif %}
+    {% set members = data.members|default([])|filter(m => (m.name|default('')|trim) or (m.role|default('')|trim) or (m.bio|default('')|trim) or m.photo|default('')) %}
+    {% if members %}
+        <ul class="m-0 grid list-none gap-6 p-0 {{ gridClass }} {{ cards ? '' : 'gap-y-12' }}">
+            {% for member in members %}
+                {% set email = member.email|default('')|trim %}
+                {% set links = [] %}
+                {% if email matches '/^[A-Za-z0-9._+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}$/' %}{% set links = links|merge([{ url: 'mailto:' ~ email, label: 'Email', icon: rc_icon('mail', 16) }]) %}{% endif %}
+                {% set li = member.linkedin|default('')|rc_url %}
+                {% if li starts with 'http' %}{% set links = links|merge([{ url: li, label: 'LinkedIn', icon: linkedinIcon }]) %}{% endif %}
+                {% set web = member.website|default('')|rc_url %}
+                {% if web starts with 'http' %}{% set links = links|merge([{ url: web, label: 'Website', icon: rc_icon('globe', 16) }]) %}{% endif %}
+                <li class="dusk-reveal {{ cards ? 'flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-soft' : 'flex flex-col items-center text-center' }}">
+                    {% if member.photo|default('') %}
+                        {% if cards %}
+                            <img class="aspect-[4/5] w-full object-cover" src="{{ member.photo|rc_resize(640, 800, { mode: 'crop' }) }}" alt="" loading="lazy" fetchpriority="low" width="640" height="800">
+                        {% else %}
+                            <img class="mb-6 size-40 rounded-full object-cover ring-8 ring-sunken" src="{{ member.photo|rc_resize(320, 320, { mode: 'crop' }) }}" alt="" loading="lazy" fetchpriority="low" width="320" height="320">
+                        {% endif %}
+                    {% else %}
+                        <span class="inline-flex items-center justify-center bg-sunken font-display text-4xl font-semibold text-muted {{ cards ? 'aspect-[4/5] w-full' : 'mb-6 size-40 rounded-full' }}" aria-hidden="true">{{ member.name|default('?')|first|upper }}</span>
+                    {% endif %}
+                    <div class="flex flex-1 flex-col {{ cards ? 'gap-2 p-6' : 'items-center gap-1.5' }}">
+                        {% if member.name|default('') %}<h3 class="m-0 font-display text-xl font-semibold tracking-tight text-ink">{{ member.name }}</h3>{% endif %}
+                        {% if member.role|default('') %}<p class="m-0 text-sm font-semibold text-primary">{{ member.role }}</p>{% endif %}
+                        {% if member.bio|default('') %}<p class="m-0 mt-1.5 leading-relaxed text-muted {{ cards ? '' : 'max-w-xs' }}">{{ member.bio|nl2br }}</p>{% endif %}
+                        {% if links %}
+                            <ul class="m-0 mt-auto flex list-none gap-2 p-0 pt-4 {{ cards ? '' : 'justify-center' }}">
+                                {% for link in links %}
+                                    <li>
+                                        <a class="inline-flex size-9 items-center justify-center rounded-full bg-primary-soft text-primary transition-colors hover:bg-primary-fill hover:text-on-primary" href="{{ link.url }}" aria-label="{{ link.label }}: {{ member.name|default('') }}" {% if link.url starts with 'http' %}rel="noopener"{% endif %}>{{ link.icon|raw }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% elseif preview %}
+        <div class="rc-pv-placeholder">Team: add members.</div>
+    {% endif %}
+</div>

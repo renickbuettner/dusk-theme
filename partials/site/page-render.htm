@@ -1,0 +1,6 @@
+{# No outer container: blocks set their own width; rootWidth gives root blocks the editor's container. #}
+{% if entry %}
+    <article class="rc-document">
+        {% component 'renickContent' document=entry.content rootWidth='container' %}
+    </article>
+{% endif %}

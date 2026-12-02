@@ -1,0 +1,123 @@
+handle: hero
+name: 'Hero header'
+icon: icon-flag
+group: Dusk
+version: 1
+settings: true
+fullBleed: true
+fields:
+  layout:
+    label: 'Layout'
+    type: dropdown
+    options:
+      split: 'Split (text left, media right)'
+      left: 'Text left'
+      centered: 'Centered'
+    default: split
+  eyebrow:
+    label: 'Eyebrow'
+    type: text
+    commentAbove: 'Small badge line above the title (optional).'
+  title:
+    label: 'Title'
+    type: text
+  title_accent:
+    label: 'Title accent'
+    type: text
+    commentAbove: 'Rendered after the title in the primary color (optional).'
+  lead:
+    label: 'Lead text'
+    type: textarea
+    size: small
+  primary_label:
+    label: 'Primary button label'
+    type: text
+  primary_url:
+    label: 'Primary button URL'
+    type: pagefinder
+    singleMode: true
+    allowCustomUrl: true
+    translatable: false
+  secondary_label:
+    label: 'Secondary button label'
+    type: text
+  secondary_url:
+    label: 'Secondary button URL'
+    type: pagefinder
+    singleMode: true
+    allowCustomUrl: true
+    translatable: false
+  highlights:
+    label: 'Highlights'
+    type: repeater
+    titleFrom: label
+    maxItems: 4
+    commentAbove: 'Small icon + label row under the buttons, e.g. "Evidence-informed" (optional).'
+    fields:
+      icon:
+        label: 'Icon'
+        type: iconpicker
+      label:
+        label: 'Label'
+        type: text
+  media:
+    label: 'Media'
+    type: dropdown
+    options:
+      none: 'None'
+      image: 'Image'
+      video: 'Video (media library file, loops muted)'
+      slider: 'Image slider'
+    default: none
+  image:
+    label: 'Image'
+    type: mediafinder
+    mode: image
+    maxItems: 1
+    trigger:
+      action: show
+      field: media
+      condition: value[image]
+  image_alt:
+    label: 'Image alt text'
+    type: text
+    commentAbove: 'Describes the image for screen readers. Leave empty for a decorative image.'
+    trigger:
+      action: show
+      field: media
+      condition: value[image]
+  video:
+    label: 'Video file'
+    type: mediafinder
+    maxItems: 1
+    commentAbove: 'An mp4/webm from the media library; plays muted in a loop.'
+    trigger:
+      action: show
+      field: media
+      condition: value[video]
+  video_poster:
+    label: 'Video poster'
+    type: mediafinder
+    mode: image
+    maxItems: 1
+    trigger:
+      action: show
+      field: media
+      condition: value[video]
+  slides:
+    label: 'Slides'
+    type: repeater
+    titleFrom: alt
+    trigger:
+      action: show
+      field: media
+      condition: value[slider]
+    fields:
+      image:
+        label: 'Image'
+        type: mediafinder
+        mode: image
+        maxItems: 1
+      alt:
+        label: 'Alt text'
+        type: text

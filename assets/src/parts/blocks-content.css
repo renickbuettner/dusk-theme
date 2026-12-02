@@ -1,0 +1,84 @@
+@layer components {
+    /* Centered grid: a 12-track grid cannot centre a short row, so it flows as wrapping flex with the same spans. */
+    .rc-row.rc-grid--center {
+        --rc-g: var(--rc-gap, var(--dusk-gap));
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .rc-row.rc-grid--center > * {
+        flex: 0 0 100%;
+    }
+
+    @media (min-width: 48rem) {
+        .rc-row.rc-grid--center > .col-md { flex: 1 1 0; }
+        .rc-row.rc-grid--center > .rc-col-1 { flex-basis: calc((100% - 11 * var(--rc-g)) / 12); }
+        .rc-row.rc-grid--center > .rc-col-2 { flex-basis: calc((100% - 11 * var(--rc-g)) / 6 + var(--rc-g)); }
+        .rc-row.rc-grid--center > .rc-col-3 { flex-basis: calc((100% - 3 * var(--rc-g)) / 4); }
+        .rc-row.rc-grid--center > .rc-col-4 { flex-basis: calc((100% - 2 * var(--rc-g)) / 3); }
+        .rc-row.rc-grid--center > .rc-col-5 { flex-basis: calc((100% - 11 * var(--rc-g)) * 5 / 12 + 4 * var(--rc-g)); }
+        .rc-row.rc-grid--center > .rc-col-6 { flex-basis: calc((100% - var(--rc-g)) / 2); }
+        .rc-row.rc-grid--center > .rc-col-7 { flex-basis: calc((100% - 11 * var(--rc-g)) * 7 / 12 + 6 * var(--rc-g)); }
+        .rc-row.rc-grid--center > .rc-col-8 { flex-basis: calc((100% - 2 * var(--rc-g)) * 2 / 3 + var(--rc-g)); }
+        .rc-row.rc-grid--center > .rc-col-9 { flex-basis: calc((100% - 3 * var(--rc-g)) * 3 / 4 + 2 * var(--rc-g)); }
+        .rc-row.rc-grid--center > .rc-col-10 { flex-basis: calc((100% - 11 * var(--rc-g)) * 10 / 12 + 9 * var(--rc-g)); }
+        .rc-row.rc-grid--center > .rc-col-11 { flex-basis: calc((100% - 11 * var(--rc-g)) * 11 / 12 + 10 * var(--rc-g)); }
+    }
+
+    .rc-grid--equal > .rc-column > .rc-column-inner {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .rc-grid--equal > .rc-column > .rc-column-inner > .rc-card {
+        flex: 1 1 auto;
+    }
+
+    .rc-info-banner-box::before {
+        inset: 0;
+        width: auto;
+        border-radius: inherit;
+        background: none;
+        box-shadow: inset 0 0 0 1.5px currentColor;
+        opacity: 0.3;
+    }
+
+    .rc-code-window .rc-code-pre::before {
+        content: none;
+    }
+
+    .rc-quote .rc-quote-role--line::before {
+        content: none;
+    }
+
+    .rc-card-grid .rc-row > .rc-column > .rc-column-inner:not(:has(> .rc-card)) {
+        height: auto;
+        padding: clamp(1.5rem, 2.6vw, 2rem);
+        border: 1px solid var(--dusk-line);
+        border-radius: var(--dusk-r-card);
+        background: var(--dusk-surface);
+        box-shadow: var(--shadow-soft);
+        color: var(--dusk-ink);
+    }
+
+    .rc-card-grid .rc-grid--equal > .rc-column > .rc-column-inner:not(:has(> .rc-card)) {
+        height: 100%;
+    }
+}
+
+@layer components {
+    /* Scroll cue: the edge with more content gets a shadow (background-attachment local). No 8-digit hex here: the asset combiner mangles it */
+    .dusk-scroll-x {
+        background-image:
+            linear-gradient(to right, var(--dusk-surface) 30%, transparent),
+            linear-gradient(to left, var(--dusk-surface) 30%, transparent),
+            radial-gradient(farthest-side at 0 50%, color-mix(in oklab, var(--dusk-ink) 30%, transparent), transparent),
+            radial-gradient(farthest-side at 100% 50%, color-mix(in oklab, var(--dusk-ink) 30%, transparent), transparent);
+        background-position: left center, right center, left center, right center;
+        background-size: 2.5rem 100%, 2.5rem 100%, 1.25rem 100%, 1.25rem 100%;
+        background-repeat: no-repeat;
+        background-attachment: local, local, scroll, scroll;
+    }
+}

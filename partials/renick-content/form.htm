@@ -1,0 +1,30 @@
+<div {{ attributes|raw }}>
+    {% if preview and rc_form_recipient_missing() %}<p class="rc-form-preview-note mb-4 text-sm text-muted" data-rc-recipient-missing>{{ rc_t('block.front.form_preview_no_recipient', {}, locale) }}</p>{% endif %}
+    <form class="rc-form-el dusk-form"
+          method="post"
+          data-rc-form
+          data-endpoint="/renick-content/form"
+          novalidate>
+        <div class="rc-form-success" role="status" aria-live="polite">
+            <span class="dusk-icon-bubble size-11" aria-hidden="true">{{ rc_icon('check', 22) }}</span>
+            <span class="min-w-0">{{ data.success_message|default(rc_t('block.front.form_success', {}, locale))|nl2br }}</span>
+        </div>
+        <div class="rc-form-error" role="alert" hidden></div>
+        <div class="rc-form-fields">
+            <input type="hidden" name="_form" value="{{ data.form_name|default('Contact') }}">
+            <div class="rc-form-hp" aria-hidden="true">
+                <label>{{ rc_t('block.front.form_honeypot', {}, locale) }}
+                    <input type="text" name="website" tabindex="-1" autocomplete="off">
+                </label>
+            </div>
+            {{ children|default('')|raw }}
+            {# forms.ts fetches the captcha challenge at init; a server-rendered one would be frozen by the render cache #}
+            <div class="rc-form-captcha sm:col-span-2" data-rc-captcha
+                 data-captcha-label="{{ rc_t('block.front.form_captcha_label', {}, locale) }}"
+                 data-captcha-error="{{ rc_t('block.front.form_captcha_error', {}, locale) }}"></div>
+            <div class="sm:col-span-2">
+                <button type="submit" class="dusk-btn dusk-btn-primary rc-form-submit">{{ data.submit_label|default(rc_t('block.front.form_submit', {}, locale)) }}{{ rc_icon('arrow-right', 18) }}</button>
+            </div>
+        </div>
+    </form>
+</div>

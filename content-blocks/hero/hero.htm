@@ -1,0 +1,110 @@
+{% set layout = data.layout|default('split') %}
+{% if layout not in ['split', 'left', 'centered'] %}{% set layout = 'split' %}{% endif %}
+{% set media = data.media|default('none') %}
+{% if media not in ['none', 'image', 'video', 'slider'] %}{% set media = 'none' %}{% endif %}
+{% if media == 'image' and not data.image %}{% set media = 'none' %}{% endif %}
+{% if media == 'video' and not data.video %}{% set media = 'none' %}{% endif %}
+{% if media == 'slider' and (data.slides|default([])|length) == 0 %}{% set media = 'none' %}{% endif %}
+{% set url1 = data.primary_url|rc_url %}
+{% set url2 = data.secondary_url|rc_url %}
+{% set split = layout == 'split' and media != 'none' %}
+{% set centered = layout == 'centered' %}
+{% set highlights = [] %}
+{% for item in data.highlights|default([]) %}
+    {% if item.label|default('') %}{% set highlights = highlights|merge([item]) %}{% endif %}
+{% endfor %}
+{% set hasContent = data.eyebrow or data.title or data.title_accent or data.lead or highlights or media != 'none' or (data.primary_label and url1) or (data.secondary_label and url2) %}
+{% set heroH = split ? 896 : 630 %}
+{% set heroSizes = split ? '(min-width: 1024px) 52vw, 100vw' : '(min-width: 1280px) 1200px, 100vw' %}
+{% macro picture(path, alt, h, sizes, cls, priority) %}
+    {% set opts = {mode: 'crop', quality: 72} %}
+    {{ rc_partial('_picture', {path: path, widths: [480, 800, 1120], opts: opts|merge({ratio: h / 1120}), src: path|rc_resize(1120, h, opts), sizes: sizes, alt: alt, cls: cls, picCls: 'block',
+        extra: (priority == 'high' ? ' loading="eager" fetchpriority="high"' : ' loading="lazy" fetchpriority="low" decoding="async"') ~ ' width="1120" height="' ~ h ~ '"'}) }}
+{% endmacro %}
+{% set mediaClass = split ? 'aspect-[4/3] lg:aspect-[5/4]' : 'aspect-[16/9]' %}
+
+{% if hasContent %}
+<section {{ attributes|replace({'class="': 'class="dusk-hero relative isolate overflow-hidden '})|raw }} data-hero-layout="{{ layout }}">
+    <span class="dusk-hero__leaf pointer-events-none absolute -left-24 top-24 -z-10 h-80 w-56 rotate-[-28deg] rounded-[100%_0] bg-sunken opacity-70" aria-hidden="true"></span>
+    <div class="dusk-container {{ media == 'none' ? 'py-16 lg:py-24' : 'pt-8 pb-16 lg:pt-12 lg:pb-24' }}">
+        <div class="{{ split ? 'grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-14' : 'flex flex-col gap-12' }}">
+            <div class="{{ centered ? 'mx-auto flex max-w-3xl flex-col items-center text-center' : (split ? 'flex flex-col' : 'flex max-w-3xl flex-col') }}">
+                {% if data.eyebrow %}<span class="dusk-chip mb-6 {{ centered ? '' : 'self-start' }}">{{ data.eyebrow }}</span>{% endif %}
+                {% if data.title or data.title_accent %}
+                    <h1 class="dusk-display mb-6 text-balance text-ink {{ media == 'none' ? 'text-[clamp(2.5rem,5vw,4rem)]' : '' }}">
+                        {{- data.title -}}
+                        {%- if data.title_accent %} <span class="text-primary">{{ data.title_accent }}</span>{% endif -%}
+                    </h1>
+                {% endif %}
+                {% if data.lead %}<p class="dusk-lead mb-8 max-w-xl text-pretty">{{ data.lead|nl2br }}</p>{% endif %}
+                {% if (data.primary_label and url1) or (data.secondary_label and url2) %}
+                    <div class="flex flex-wrap gap-3 {{ centered ? 'justify-center' : '' }}">
+                        {% if data.primary_label and url1 %}
+                            <a class="dusk-btn dusk-btn-primary dusk-btn-lg" href="{{ url1 }}">{{ data.primary_label }}{{ rc_icon('arrow-right', 18)|raw }}</a>
+                        {% endif %}
+                        {% if data.secondary_label and url2 %}
+                            <a class="dusk-btn dusk-btn-outline dusk-btn-lg" href="{{ url2 }}">{{ data.secondary_label }}</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+                {% if highlights %}
+                    <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[0.9375rem] text-muted {{ centered ? 'justify-center' : '' }}">
+                        {% for item in highlights %}
+                            <li class="inline-flex items-center gap-2.5">
+                                {% set icon = rc_icon(item.icon|default(''), 22, 'text-primary') %}
+                                {% if icon %}{{ icon|raw }}{% endif %}
+                                {{ item.label }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+            {% if media != 'none' %}
+                <div class="{{ split ? '' : 'w-full' }}">
+                    {% if media == 'image' %}
+                        {{ _self.picture(data.image, data.image_alt|default(''), heroH, heroSizes, mediaClass ~ ' w-full rounded-media object-cover shadow-lift', 'high') }}
+                    {% elseif media == 'video' %}
+                        <div class="relative">
+                            <video class="dusk-hero__video {{ mediaClass }} w-full rounded-media object-cover shadow-lift" autoplay muted loop playsinline
+                                   {% if data.video_poster %}poster="{{ data.video_poster|media }}"{% endif %}
+                                   {% if not preview %}data-dusk-hero-video{% endif %}>
+                                <source src="{{ data.video|media }}">
+                            </video>
+                            {% if not preview %}
+                                <button class="dusk-hero__video-toggle" type="button" data-dusk-hero-video-toggle>
+                                    <span class="dusk-hero__video-play">{{ rc_icon('play', 16) }}<span class="sr-only">Play video</span></span>
+                                    <span class="dusk-hero__video-pause">{{ rc_icon('pause', 16) }}<span class="sr-only">Pause video</span></span>
+                                </button>
+                            {% endif %}
+                        </div>
+                    {% elseif media == 'slider' %}
+                        <div class="dusk-hero__slider overflow-hidden rounded-media shadow-lift">
+                            {% set splide = {
+                                type: 'loop', perPage: 1, gap: '1rem', autoplay: true, arrows: false, pagination: true,
+                                i18n: {play: rc_t('block.front.slider_play', {}, locale), pause: rc_t('block.front.slider_pause', {}, locale)}
+                            } %}
+                            <div class="splide" data-rc-splide="{{ splide|json_encode }}" aria-label="{{ data.title|default('Hero slider') }}">
+                                <div class="splide__track">
+                                    <ul class="splide__list">
+                                        {% for slide in data.slides|filter(s => s.image) %}
+                                            <li class="splide__slide">
+                                                {{ _self.picture(slide.image, slide.alt|default(''), heroH, heroSizes, mediaClass ~ ' w-full object-cover', loop.first ? 'high' : 'low') }}
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                <button class="splide__toggle" type="button">
+                                    <span class="splide__toggle__play">{{ rc_icon('play', 16) }}</span>
+                                    <span class="splide__toggle__pause">{{ rc_icon('pause', 16) }}</span>
+                                </button>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% elseif preview %}
+<div class="rc-pv-placeholder">Hero: add a title, text or media.</div>
+{% endif %}

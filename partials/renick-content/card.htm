@@ -1,0 +1,44 @@
+{% set variant = data.variant|default('top') in ['top', 'cover'] ? data.variant|default('top') : 'top' %}
+{% set aspect = data.aspect|default('') in ['1x1', '4x3', '16x9', '21x9'] ? data.aspect : (variant == 'cover' ? '4x3' : '') %}
+{% set fit = data.fit|default('cover') in ['cover', 'contain'] ? data.fit|default('cover') : 'cover' %}
+{% set focus = data.focus|default('') in ['top', 'bottom', 'left', 'right', 'top-left', 'top-right', 'bottom-left', 'bottom-right'] ? data.focus : '' %}
+{% set frameCls = aspect ? ' rc-frame rc-aspect-' ~ aspect ~ ' rc-fit-' ~ fit ~ (focus ? ' rc-focus-' ~ focus : '') : '' %}
+{% set url = data.url|rc_url %}
+{% set hasImage = data.image|default('') != '' %}
+{% set imgDims = hasImage ? rc_image_size(data.image) : null %}
+{% set imgSrcset = hasImage ? rc_srcset(data.image, [480, 800, 1200]) : '' %}
+{% set imgAttrs = (imgSrcset ? ' srcset="' ~ imgSrcset ~ '" sizes="auto, (min-width: 768px) 50vw, 100vw"' : '') ~ (imgDims ? ' width="' ~ imgDims[0] ~ '" height="' ~ imgDims[1] ~ '"' : '') %}
+{% set hover = url ? ' transition-[transform,box-shadow] duration-300 ease-[var(--ease-calm)] hover:-translate-y-1 hover:shadow-lift focus-within:shadow-lift' : '' %}
+{% set linkCls = 'text-inherit no-underline after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary' %}
+<div {{ attributes|raw }}>
+    {% if variant == 'cover' and hasImage %}
+    {# Picture and overlay share one grid cell so long content grows the card; self-end keeps the scrim dense behind every line #}
+    <div class="rc-card-inner rc-card--cover relative isolate grid h-full overflow-hidden rounded-card bg-sunken shadow-soft{{ hover }}">
+        <picture class="col-start-1 row-start-1 block{{ frameCls }}">
+            <img src="{{ data.image|media }}"{{ imgAttrs|raw }} alt="{{ data.alt|default(data.title|default('')) }}" loading="lazy" fetchpriority="low" class="absolute inset-0 -z-10 block h-full w-full">
+        </picture>
+        <div class="rc-card-overlay rc-tone-inverted col-start-1 row-start-1 self-end bg-[linear-gradient(to_bottom,transparent,rgb(16_19_15/0.74)_2.5rem,rgb(16_19_15/0.8))] p-6 pt-14 sm:p-7 sm:pt-14">
+            {% if data.title %}
+                <h3 class="rc-card-title flex items-center gap-2 font-display text-xl leading-snug tracking-[-0.015em]">{{ rc_icon(data.title_icon|default(''), 20, 'rc-card-icon')|raw }}{% if url %}<a href="{{ url }}" class="{{ linkCls }}">{{ data.title }}</a>{% else %}{{ data.title }}{% endif %}</h3>
+            {% endif %}
+            {% if children %}<div class="rc-card-body mt-2 text-[0.975rem]">{{ children|raw }}</div>{% endif %}
+        </div>
+    </div>
+    {% else %}
+    {% set titleIcon = hasImage ? '' : rc_icon(data.title_icon|default(''), 26, 'rc-card-icon') %}
+    <div class="rc-card-inner dusk-card relative flex h-full flex-col overflow-hidden{{ hover }}">
+        {% if hasImage %}
+        <picture class="block{{ frameCls }}">
+            <img src="{{ data.image|media }}"{{ imgAttrs|raw }} alt="{{ data.alt|default(data.title|default('')) }}" loading="lazy" fetchpriority="low" class="block w-full {{ aspect ? 'h-full' : 'h-auto' }}">
+        </picture>
+        {% endif %}
+        <div class="rc-card-body flex flex-1 flex-col p-6 sm:p-7">
+            {% if titleIcon %}<span class="dusk-icon-bubble mb-5">{{ titleIcon|raw }}</span>{% endif %}
+            {% if data.title %}
+                <h3 class="rc-card-title flex items-center gap-2 font-display text-xl leading-snug tracking-[-0.015em]">{% if hasImage %}{{ rc_icon(data.title_icon|default(''), 20, 'rc-card-icon')|raw }}{% endif %}{% if url %}<a href="{{ url }}" class="{{ linkCls }}">{{ data.title }}</a>{% else %}{{ data.title }}{% endif %}</h3>
+            {% endif %}
+            {% if children %}<div class="rc-card-content{{ data.title ? ' mt-2' : '' }} text-muted [&_.dusk-prose]:text-muted">{{ children|raw }}</div>{% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>

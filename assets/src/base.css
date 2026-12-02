@@ -1,0 +1,115 @@
+@layer base {
+    /* renick-content.css styles some blocks through Bootstrap variables; point them at Dusk tokens. */
+    :root,
+    [data-mode] {
+        --bs-body-color: var(--dusk-ink);
+        --bs-body-bg: var(--dusk-surface);
+        --bs-heading-color: var(--dusk-ink);
+        --bs-link-color: var(--dusk-primary-ui);
+        --bs-primary: var(--dusk-primary-ui);
+        --bs-light: var(--dusk-sunken);
+        --bs-dark: #1f2a22;
+        --bs-secondary-color: var(--dusk-muted);
+        --bs-secondary-bg: var(--dusk-sunken);
+        --bs-border-color: var(--dusk-line);
+        --bs-border-radius: var(--dusk-r-field);
+        --bs-border-radius-lg: var(--dusk-r-card);
+        --rc-secondary-color: var(--dusk-muted);
+    }
+
+    /* renick-content.css gives block cards color: var(--bs-body-color); re-resolve it against the remapped section tokens. */
+    :is(.rc-bg-dark, .rc-bg-primary, .rc-tone-inverted) {
+        --bs-body-color: var(--dusk-ink);
+        --bs-heading-color: var(--dusk-ink);
+        --bs-link-color: var(--dusk-primary-ui);
+        --bs-secondary-color: var(--dusk-muted);
+    }
+
+    html {
+        background: var(--dusk-bg);
+        color: var(--dusk-ink);
+        font-family: var(--dusk-font-body);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    /* Not scroll-padding on html: Chromium scrolls focused sticky-header items out of that zone. */
+    [id] {
+        scroll-margin-top: calc(6rem + var(--dusk-bar));
+    }
+
+    body {
+        min-height: calc(100dvh - var(--dusk-bar));
+        display: flex;
+        flex-direction: column;
+        background: var(--dusk-bg);
+        font-size: 1.0625rem;
+        line-height: 1.65;
+    }
+
+    main {
+        flex: 1;
+    }
+
+    main:focus {
+        outline: none;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--dusk-font-display);
+        color: var(--dusk-ink);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+    }
+
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+    h2 { font-size: clamp(2rem, 3.6vw, 2.875rem); }
+    h3 { font-size: clamp(1.5rem, 2.4vw, 1.875rem); }
+    h4 { font-size: 1.375rem; }
+    h5 { font-size: 1.125rem; }
+    h6 { font-size: 1rem; letter-spacing: 0; }
+
+    [data-font="fraunces"] :is(h1, h2, h3, h4) {
+        font-weight: 560;
+        letter-spacing: -0.02em;
+        font-variation-settings: "SOFT" 50, "WONK" 0;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    a {
+        color: inherit;
+    }
+
+    ::selection {
+        background: var(--dusk-primary-200);
+        color: var(--dusk-ink);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--dusk-primary-ui);
+        outline-offset: 3px;
+    }
+
+    img, video {
+        max-width: 100%;
+        height: auto;
+    }
+
+    hr {
+        border-color: var(--dusk-line);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}

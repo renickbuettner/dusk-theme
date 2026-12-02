@@ -1,0 +1,44 @@
+handle: jobs-listing
+name: 'Job listings'
+icon: icon-briefcase
+group: Dusk
+version: 1
+settings: true
+fields:
+  layout:
+    label: 'Layout'
+    type: dropdown
+    options:
+      grid: 'Grid'
+      list: 'List'
+    default: grid
+  columns:
+    label: 'Columns (grid)'
+    type: dropdown
+    options:
+      '2': '2'
+      '3': '3'
+      '4': '4'
+    default: '3'
+  count:
+    label: 'Number of positions'
+    type: dropdown
+    options:
+      '3': '3'
+      '6': '6'
+      '9': '9'
+      '12': '12'
+    default: '6'
+  show_image:
+    label: 'Show preview image'
+    type: switch
+    default: true
+  show_meta:
+    label: 'Show department and details'
+    comment: 'Department, employment type and location.'
+    type: switch
+    default: true
+  empty_text:
+    label: 'Empty message'
+    type: text
+    comment: 'Shown when there are no active positions. Leave empty to hide the block entirely.'

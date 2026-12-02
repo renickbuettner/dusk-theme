@@ -1,0 +1,24 @@
+url = "/"
+layout = "default"
+title = "Home"
+is_hidden = 0
+==
+function onStart()
+{
+    require_once dusk_path('partials/site/preview.php');
+    $entry = dusk_preview_entry('Dusk\\Page')
+        ?: \Tailor\Models\EntryRecord::inSection('Dusk\\Page')
+            ->applyPublishedStatus()
+            ->whereNull('parent_id')
+            ->where('slug', 'home')
+            ->first();
+
+    if ($entry) {
+        $this['entry'] = $entry;
+
+        require_once dusk_path('partials/site/page-seo.php');
+        dusk_page_seo($this, $entry, dusk_locale());
+    }
+}
+==
+{% partial 'site/page-render' entry=entry %}

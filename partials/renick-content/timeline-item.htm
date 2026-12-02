@@ -1,0 +1,9 @@
+{% set icon = rc_icon(data.icon|default(''), 18) %}
+<div class="rc-tl-row">
+    <div class="rc-tl-marker{{ icon ? ' rc-tl-marker--icon' : '' }}" aria-hidden="true">{{ icon|raw }}</div>
+    <div {{ rc_partial('_attrs', {attributes: attributes, cls: 'rc-tl-content '}) }}>
+        {% if data.meta|default('') %}<div class="rc-tl-meta">{{ data.meta }}</div>{% endif %}
+        {% if data.title|default('') %}<h3 class="rc-tl-title text-xl leading-snug">{{ data.title }}</h3>{% endif %}
+        {{ children|default('')|raw }}
+    </div>
+</div>

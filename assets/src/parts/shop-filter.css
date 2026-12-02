@@ -1,0 +1,152 @@
+@layer components {
+    :is(.mall-shop, .mall-modal) .mall-filter-toggle { gap: .5rem; padding: .55rem 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-filter-toggle[aria-expanded="true"] { border-color: var(--dusk-primary-ui); color: var(--dusk-primary-ui); }
+    :is(.mall-shop, .mall-modal) .mall-filter-toggle__count {
+        display: inline-grid;
+        place-items: center;
+        min-width: 1.35rem;
+        height: 1.35rem;
+        padding: 0 .4rem;
+        border-radius: 999px;
+        background: var(--dusk-primary-ui);
+        color: var(--dusk-on-primary);
+        font-size: .75rem;
+        line-height: 1;
+    }
+    :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .85rem 1rem .85rem 1.25rem;
+        border-bottom: 1px solid var(--dusk-line);
+    }
+    :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__title { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: var(--dusk-r-field);
+        background: transparent;
+        color: var(--dusk-muted);
+        cursor: pointer;
+        transition: color .18s ease, background .18s ease;
+    }
+    :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__close:hover,
+    :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__close:focus-visible { color: var(--dusk-ink); background: var(--dusk-primary-soft); }
+    :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__body { padding: 1rem 1.25rem 1.5rem; overscroll-behavior: contain; }
+    :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__foot {
+        padding: .75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--dusk-line);
+        background: var(--mall-surface);
+    }
+    :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__foot .mall-btn { width: 100%; }
+    :is(.mall-shop, .mall-modal) .mall-filter-offcanvas .mall-filter__option { min-height: 44px; padding: .45rem .9rem; }
+    :is(.mall-shop, .mall-modal) .mall-filter__option .mall-color-swatch {
+        width: 18px !important;
+        height: 18px !important;
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--dusk-ink) 15%, transparent);
+    }
+    :is(.mall-shop, .mall-modal) .mall-filter__option--selected .mall-color-swatch { box-shadow: 0 0 0 2px var(--mall-surface); }
+    :is(.mall-shop, .mall-modal) .mall-products-filter { display: grid; gap: 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-property-group { padding-top: 1rem; border-top: 1px solid var(--dusk-line); }
+    :is(.mall-shop, .mall-modal) .mall-property-group:first-child { padding-top: 0; border-top: 0; }
+    :is(.mall-shop, .mall-modal) .mall-property-group__name {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: .6rem;
+        font-size: .8rem;
+        font-weight: 600;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--dusk-muted);
+    }
+    :is(.mall-shop, .mall-modal) .mall-property-group__description { margin-bottom: .5rem; font-size: .85rem; color: var(--dusk-muted); }
+    :is(.mall-shop, .mall-modal) .mall-property { margin-bottom: 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-property__label { display: flex; justify-content: space-between; gap: .5rem; margin-bottom: .45rem; font-size: .92rem; font-weight: 600; }
+    :is(.mall-shop, .mall-modal) .mall-property__clear-filter,
+    :is(.mall-shop, .mall-modal) .js-mall-clear-filter { font-size: .8rem; font-weight: 500; color: var(--dusk-primary-ui); }
+    :is(.mall-shop, .mall-modal) .mall-filter--set { display: flex; flex-wrap: wrap; gap: .4rem; }
+    :is(.mall-shop, .mall-modal) .mall-filter__option {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: .3rem .75rem;
+        border: 1px solid var(--dusk-line);
+        border-radius: 999px;
+        background: var(--mall-surface);
+        font-size: .88rem;
+        cursor: pointer;
+        user-select: none;
+        transition: border-color .15s ease, background-color .15s ease;
+    }
+    :is(.mall-shop, .mall-modal) .mall-filter__option:hover { border-color: var(--dusk-primary-ui); }
+    :is(.mall-shop, .mall-modal) .mall-filter__option--selected { border-color: var(--dusk-primary-ui); background: var(--dusk-primary-ui); color: var(--dusk-on-primary); }
+    /* Side padding ≥ half a handle so the end handles and scale labels stay inside the sidebar */
+    :is(.mall-shop, .mall-modal) .mall-filter--range { padding: .75rem 1.1rem 0; margin-bottom: 3.25rem; }
+    :is(.mall-shop, .mall-modal) .mall-filter-category-list { margin: 0; padding: 0; list-style: none; }
+    :is(.mall-shop, .mall-modal) .mall-filter-category-list .mall-filter-category-list { padding-left: 1rem; }
+    :is(.mall-shop, .mall-modal) .mall-filter-category-list a { display: inline-block; padding: .25rem 0; color: var(--dusk-ink); text-decoration: none; }
+    :is(.mall-shop, .mall-modal) .mall-filter-category-list a:hover { color: var(--dusk-primary-ui); }
+    :is(.mall-shop, .mall-modal) .mall-filter .mall-form-control { margin-bottom: 0; }
+    @media (max-width: 63.98rem) {
+        /* The aside is only a column from lg; on phones the fixed panel must not leave an empty gutter row */
+        :is(.mall-shop, .mall-modal) .mall-filter-aside { display: contents; }
+        /* The drawer: visibility (not display) keeps Mall's DOM-ready sliders measurable while closed */
+        html.js :is(.mall-shop, .mall-modal) .mall-filter-offcanvas {
+            position: fixed;
+            inset-block: var(--dusk-bar) 0;
+            left: 0;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            width: min(86vw, 360px);
+            border-right: 1px solid var(--dusk-line);
+            background: var(--mall-surface);
+            box-shadow: var(--shadow-lift);
+            transform: translateX(-100%);
+            visibility: hidden;
+            transition: transform .3s var(--ease-calm), visibility 0s linear .3s;
+        }
+        html.js :is(.mall-shop, .mall-modal) .mall-filter-offcanvas.is-open { transform: none; visibility: visible; transition: transform .3s var(--ease-calm); }
+        html.js :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__body { flex: 1; overflow-y: auto; }
+        :is(.mall-shop, .mall-modal) .mall-filter-backdrop { position: fixed; inset: var(--dusk-bar) 0 0; z-index: 55; background: rgb(16 19 15 / .4); opacity: 0; transition: opacity .3s var(--ease-calm); }
+        :is(.mall-shop, .mall-modal) .mall-filter-backdrop.is-open { opacity: 1; }
+        /* No JS: the panel renders inline above the products, without drawer chrome */
+        html:not(.js) :is(.mall-shop, .mall-modal) .mall-filter-aside { display: block; width: 100%; }
+        html:not(.js) :is(.mall-shop, .mall-modal) .mall-filter-offcanvas {
+            position: static;
+            visibility: visible;
+            width: auto;
+            transform: none;
+            transition: none;
+            padding: 1.25rem;
+            border: 1px solid var(--dusk-line);
+            border-radius: var(--dusk-r-card);
+            box-shadow: none;
+        }
+        html:not(.js) :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__head,
+        html:not(.js) :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__foot,
+        html:not(.js) :is(.mall-shop, .mall-modal) .mall-filter-toggle { display: none; }
+    }
+    @media (min-width: 64rem) {
+        :is(.mall-shop, .mall-modal) .mall-filter-toggle { display: none; }
+        :is(.mall-shop, .mall-modal) .mall-filter-backdrop { display: none; }
+        :is(.mall-shop, .mall-modal) .mall-filter-offcanvas {
+            position: sticky;
+            top: calc(var(--mall-nav-h) + 1rem);
+            max-height: calc(100vh - var(--mall-nav-h) - 2rem);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            box-shadow: none;
+        }
+        :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__head,
+        :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__foot { display: none; }
+        :is(.mall-shop, .mall-modal) .mall-filter-offcanvas__body { padding: 0 .25rem 0 0; }
+        :is(.mall-shop, .mall-modal) .mall-filter-offcanvas .mall-filter__option { min-height: 36px; padding: .3rem .75rem; }
+    }
+}

@@ -1,0 +1,5 @@
+1.0.0: First version of Renick Dusk.
+1.0.1: Editor preview shows the collapsed header, gallery card links keep their visible caption in the accessible name, and the mega panel and the nojs/js variants follow the plugin preview marker. Works with Renick.Content 1.1.4.
+1.0.2: Info banner icons use the renamed Lucide names, mega menu teasers follow the id and name clobbering rule, and the build uses Tailwind CSS 4.3.5. Requires Renick.Content 1.1.5.
+1.0.3: One tap opens mobile menu links, posts and jobs without a publish date sort and show their creation date, empty blocks show a placeholder in the preview, and the consent checkbox links the privacy page. Requires Renick.Content 1.1.5.
+1.0.4: Frontend editing support and header, preview, plan table and demo fixes.

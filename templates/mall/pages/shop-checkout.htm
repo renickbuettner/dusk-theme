@@ -1,0 +1,16 @@
+url = "/shop/checkout/:step?"
+layout = "shop"
+title = "Checkout"
+
+[signUp]
+
+[checkout]
+step = "{{ :step }}"
+==
+{% partial 'site/mall-page' page='checkout' body %}
+    {% if not user %}
+        {% component 'signUp' %}
+    {% else %}
+        {% component 'checkout' %}
+    {% endif %}
+{% endpartial %}

@@ -1,0 +1,45 @@
+{% set action = data.action_url|default('')|trim|rc_url %}
+{% set active = action starts with 'https://' or (action starts with '/' and not (action starts with '//')) %}
+{% set fieldName = data.email_field|default('')|trim %}
+{% if not (fieldName matches '/^[A-Za-z0-9_\\-\\[\\]]{1,64}$/') %}{% set fieldName = 'EMAIL' %}{% endif %}
+{% set newTab = data.new_tab|default(false) is same as(true) or data.new_tab|default(false) in [1, '1', 'true', 'yes'] %}
+{% set centered = data.layout|default('split') == 'centered' %}
+{% set hidden = [] %}
+{% for line in data.hidden_fields|default('')|split("\n") %}
+    {% set pair = line|trim|split('=', 2) %}
+    {% if pair|length == 2 and pair[0]|trim matches '/^[A-Za-z0-9_\\-\\[\\]]{1,64}$/' %}{% set hidden = hidden|merge([{ name: pair[0]|trim, value: pair[1]|trim }]) %}{% endif %}
+{% endfor %}
+{% set band = settings.background|default('') in ['primary', 'dark'] %}
+{% set uid = blockId|default('nl')|replace({' ': ''}) %}
+
+{% if active or preview %}
+<div {{ attributes|raw }}>
+    <div class="rounded-card {{ band ? 'bg-ink/5' : 'bg-sunken' }} px-6 py-10 sm:px-10 lg:px-14 lg:py-14 {{ centered ? 'text-center' : 'grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14' }}">
+        <div class="{{ centered ? 'mx-auto mb-8 max-w-xl' : '' }}">
+            <span class="dusk-icon-bubble mb-5">{{ rc_icon('mail', 24)|raw }}</span>
+            {% if data.heading|default('') %}<h2 class="mb-3 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-tight tracking-tight text-ink">{{ data.heading }}</h2>{% endif %}
+            {% if data.text|default('') %}<p class="m-0 text-lg leading-relaxed text-muted">{{ data.text|nl2br }}</p>{% endif %}
+        </div>
+        <div class="{{ centered ? 'mx-auto w-full max-w-xl' : '' }}">
+            {% if not active %}
+                <p class="mb-4 rounded-field border border-dashed border-warning/60 bg-surface px-4 py-3 text-left text-sm text-warning">Set a form action URL from your newsletter provider to activate this form. Until then it is hidden on the live site.</p>
+            {% endif %}
+            <form class="flex flex-col gap-4 text-left" method="post" {% if active %}action="{{ action }}"{% endif %} {% if newTab %}target="_blank" rel="noopener"{% endif %}>
+                <fieldset class="m-0 flex flex-col gap-3 border-0 p-0 sm:flex-row" {% if not active %}disabled{% endif %}>
+                    <label class="sr-only" for="{{ uid }}-email">Email address</label>
+                    <input class="dusk-field min-w-0 flex-1 rounded-btn px-5 disabled:opacity-60 {{ band ? 'bg-white/10' : '' }}" id="{{ uid }}-email" type="email" name="{{ fieldName }}" placeholder="{{ data.placeholder|default('') ?: 'Your email address' }}" autocomplete="email" required>
+                    <button class="dusk-btn dusk-btn-primary disabled:cursor-not-allowed disabled:opacity-60" type="submit">{{ data.button_label|default('') ?: 'Subscribe' }}{{ rc_icon('arrow-right', 18)|raw }}</button>
+                </fieldset>
+                {% for field in hidden %}<input type="hidden" name="{{ field.name }}" value="{{ field.value }}">{% endfor %}
+                {% if data.consent_label|default('') %}
+                    <label class="flex items-start gap-3 text-sm text-muted">
+                        <input class="mt-0.5 size-4 flex-none accent-[var(--dusk-primary-ui)]" type="checkbox" required {% if not active %}disabled{% endif %}>
+                        <span>{{ data.consent_label }}</span>
+                    </label>
+                {% endif %}
+                {% if data.privacy_note|default('') %}<p class="m-0 flex items-center gap-2 text-sm text-muted {{ centered ? 'justify-center' : '' }}">{{ rc_icon('lock', 14)|raw }}{{ data.privacy_note }}</p>{% endif %}
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}

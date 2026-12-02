@@ -1,0 +1,90 @@
+url = "/jobs/:slug"
+layout = "default"
+title = "Job position"
+is_hidden = 0
+
+[section]
+handle = "Dusk\JobsPosition"
+isDefault = 1
+==
+function onStart()
+{
+    // [section] only binds the page-finder target (see pages/page.htm); routing stays manual.
+    $slug = $this->param('slug');
+
+    require_once dusk_path('partials/site/preview.php');
+    $position = dusk_preview_entry('Dusk\JobsPosition')
+        ?: \Tailor\Models\EntryRecord::inSection('Dusk\JobsPosition')
+            ->applyPublishedStatus()
+            ->where('slug', $slug)
+            ->first();
+
+    if (!$position) {
+        $this->setStatusCode(404);
+        return $this->controller->run('404');
+    }
+
+    $this['position'] = $position;
+
+    require_once dusk_path('partials/site/job-seo.php');
+    dusk_job_seo($this, $position, dusk_locale());
+
+    $employment = [
+        'FULL_TIME' => 'Full-time',
+        'PART_TIME' => 'Part-time',
+        'CONTRACTOR' => 'Contractor',
+        'TEMPORARY' => 'Temporary',
+        'INTERN' => 'Internship',
+    ];
+    $workplace = ['onsite' => 'On-site', 'hybrid' => 'Hybrid', 'remote' => 'Remote'];
+    $emp = strtoupper((string) $position->employment_type);
+    $work = (string) $position->workplace_type;
+    $this['employmentLabel'] = $employment[$emp] ?? '';
+    $this['workplaceLabel'] = $workplace[$work] ?? '';
+
+    $parts = array_filter([
+        trim((string) $position->job_city),
+        trim((string) $position->job_country),
+    ]);
+    $this['locationLabel'] = $work === 'remote'
+        ? 'Remote'
+        : ($parts ? implode(', ', $parts) : trim((string) $position->applicant_location));
+}
+==
+{% if position %}
+<article>
+    <header class="dusk-container pt-10 pb-10 md:pt-16 md:pb-14">
+        <div class="mx-auto max-w-3xl text-center">
+            {% set _jobsUrl = 'page'|page({ path: 'jobs' }) %}
+            {% partial 'site/back-link' href=_jobsUrl label='All positions' %}
+            {% if position.department %}
+                <span class="dusk-eyebrow mt-8 block text-primary">{{ position.department }}</span>
+            {% endif %}
+            <h1 class="mt-3 mb-6 font-display text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.03em]">{{ position.title }}</h1>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                {% if employmentLabel %}<span class="dusk-chip">{{ employmentLabel }}</span>{% endif %}
+                {% if workplaceLabel and workplaceLabel != locationLabel %}<span class="dusk-chip">{{ workplaceLabel }}</span>{% endif %}
+                {% if locationLabel %}
+                    <span class="dusk-chip">
+                        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        {{ locationLabel }}
+                    </span>
+                {% endif %}
+                {% if position.published_at_date %}
+                    <time class="ml-1 text-sm text-muted" datetime="{{ position.published_at_date|date('Y-m-d') }}">Posted {{ position.published_at_date|date('F j, Y') }}</time>
+                {% endif %}
+            </div>
+            {% if position.apply_url %}
+                <a class="dusk-btn dusk-btn-primary dusk-btn-lg mt-8" href="{{ position.apply_url|rc_url }}">
+                    Apply now
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                </a>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="dusk-container-narrow dusk-article pb-20 md:pb-28">
+        {% component 'renickContent' document=position.content %}
+    </div>
+</article>
+{% endif %}
